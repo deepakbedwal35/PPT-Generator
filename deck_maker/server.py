@@ -14,6 +14,7 @@ from deck_maker.config import MAX_PDF, PPTX_TYPE, PUBLIC, settings
 from deck_maker.converter import convert_pdf
 from deck_maker.exceptions import AppError
 from deck_maker.generator import generate_latex
+from deck_maker.image_search import decode_images, encode_images, fetch_slide_images
 
 COMPILE_LOCK = threading.Lock()
 CONVERT_LOCK = threading.Lock()
@@ -57,9 +58,9 @@ class Handler(SimpleHTTPRequestHandler):
             raise AppError(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "The request is too large.")
         return self.rfile.read(length)
 
-    def read_json(self) -> dict:
+    def read_json(self, max_size: int = 256 * 1024) -> dict:
         try:
-            value = json.loads(self.read_body("application/json", 256 * 1024))
+            value = json.loads(self.read_body("application/json", max_size))
         except (json.JSONDecodeError, UnicodeDecodeError) as error:
             raise AppError(HTTPStatus.BAD_REQUEST, "Send a valid JSON object.") from error
         if not isinstance(value, dict):
@@ -86,18 +87,29 @@ class Handler(SimpleHTTPRequestHandler):
             endpoint = self.path.split("?", 1)[0]
             if endpoint == "/api/latex":
                 payload = self.read_json()
-                self.send_json(
-                    HTTPStatus.OK,
-                    {"latex": generate_latex(payload.get("brief"), payload.get("slideCount"))},
+                include_images = bool(payload.get("includeImages"))
+                latex_source = generate_latex(
+                    payload.get("brief"),
+                    payload.get("slideCount"),
+                    include_images=include_images,
                 )
+                response_data: dict = {"latex": latex_source}
+                if include_images:
+                    images = fetch_slide_images(latex_source)
+                    if images:
+                        response_data["images"] = encode_images(images)
+                self.send_json(HTTPStatus.OK, response_data)
                 return
 
             if endpoint == "/api/compile":
-                payload = self.read_json()
+                payload = self.read_json(max_size=16 * 1024 * 1024)
+                images = None
+                if payload.get("images") and isinstance(payload["images"], dict):
+                    images = decode_images(payload["images"])
                 if not COMPILE_LOCK.acquire(blocking=False):
                     raise AppError(429, "Another deck is compiling. Try again shortly.")
                 try:
-                    pdf = compile_latex(payload.get("latex"))
+                    pdf = compile_latex(payload.get("latex"), images=images)
                 finally:
                     COMPILE_LOCK.release()
                 self.send_binary(HTTPStatus.OK, "application/pdf", pdf)

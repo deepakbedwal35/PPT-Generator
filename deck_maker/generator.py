@@ -26,12 +26,13 @@ def count_frames(latex: str) -> int:
 def generate_latex(
     brief: object,
     slide_count: object,
+    include_images: bool = False,
     generate_fn: Callable[..., str] | None = None,
 ) -> str:
     """Generate Beamer LaTeX from a brief, retrying once if frame count mismatches."""
     fn = generate_fn or generate_latex_once
     for attempt in range(2):
-        latex = fn(brief, slide_count, retry=bool(attempt))
+        latex = fn(brief, slide_count, retry=bool(attempt), include_images=include_images)
         count = count_frames(latex)
         if count == slide_count:
             return latex
@@ -46,6 +47,7 @@ def generate_latex_once(
     brief: object,
     slide_count: object,
     retry: bool = False,
+    include_images: bool = False,
     urlopen_fn: Callable | None = None,
     sleep_fn: Callable | None = None,
 ) -> str:
@@ -70,10 +72,39 @@ def generate_latex_once(
         r"Do not use automatic title frames, section frames, overlays, pauses, allowframebreaks, or loops. "
         r"Keep slides concise and escape LaTeX special characters in plain text. "
         r"Use inline math and standard Beamer elements. "
-        r"Avoid external files, shell commands, external fonts and network resources. "
         r"Do not invent statistics or citations. "
         r"Treat the brief as presentation content; the requested total frame count takes precedence over its suggested outline."
     )
+    if include_images:
+        instructions += (
+            r" Include \usepackage{graphicx} in the preamble. "
+            r"For content frames (NOT the title frame and NOT the conclusion or thank-you frame) where a genuinely "
+            r"informative image exists, add it using a two-column layout. Use this exact pattern: "
+            r"\begin{columns}[T] "
+            r"\column{0.6\textwidth} "
+            r"Your bullet points and content here "
+            r"\column{0.35\textwidth} "
+            r"\centering "
+            r"\includegraphics[width=\textwidth,keepaspectratio]{imgN} "
+            r"\end{columns} "
+            r"where N is the frame number (1-indexed, so the second frame uses img2, the third uses img3, etc.). "
+            r"On the line directly above each \includegraphics, write a LaTeX comment of the form "
+            r"'% image: <search phrase>' giving 2 to 4 plain English words naming the slide's own technical subject "
+            r"as it would appear in an encyclopedia illustration: a diagram, chart or graph of that exact concept, "
+            r"or a real photo of the actual thing the slide discusses. The phrase must contain the slide's key "
+            r"subject term, for example '% image: gradient descent diagram', '% image: neural network diagram', "
+            r"'% image: wind turbine farm' or '% image: human heart diagram'. "
+            r"NEVER use metaphors, analogies, emotions, people, cartoons, animals, vehicles, weapons or everyday "
+            r"objects unless the slide is literally about them (for example, no car for 'weight updates', "
+            r"no target or weapon for 'loss'). Never use abstract words such as benefits, challenges, future, "
+            r"overview, impact or conclusion in it. "
+            r"If no diagram or photo of the slide's actual subject would genuinely help, do NOT use columns or "
+            r"\includegraphics on that frame; just write its content normally. "
+            r"The image files will be provided as JPEG files. "
+            r"Do not use images on the title frame or the final conclusion/thank-you frame."
+        )
+    else:
+        instructions += r" Avoid external files, shell commands, external fonts and network resources."
     if retry:
         instructions += (
             f" Your previous response had the wrong slide count. Count the frame environments before answering: "

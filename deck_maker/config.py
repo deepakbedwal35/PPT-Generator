@@ -118,4 +118,5 @@ def settings() -> dict:
         "compiler": compiler,
         "renderer": renderer,
         "clsi": bool(os.getenv("OVERLEAF_CLSI_URL")),
+        "images": True,
     }

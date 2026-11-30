@@ -33,6 +33,7 @@
             <textarea id="brief" rows="3" maxlength="4000" required placeholder="Example: Explain Fourier series to first-year engineering students. Include a worked example."></textarea>
             <div class="action-row">
               <label for="slide-count" class="slide-count">Slides <input id="slide-count" type="number" min="3" max="12" value="6" required></label>
+              <label class="image-toggle" for="include-images"><input id="include-images" type="checkbox"> Include images</label>
               <button id="generate" type="submit" disabled>Generate LaTeX</button>
             </div>
             <p id="generation-note" class="note">Checking LLM configuration…</p>

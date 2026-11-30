@@ -43,6 +43,9 @@ textarea::placeholder { color: #647168; }
 .action-row { justify-content: space-between; }
 .slide-count { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 input[type=number] { width: 58px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; }
+.image-toggle { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; user-select: none; }
+.image-toggle input { accent-color: var(--green); cursor: pointer; }
+.image-toggle input:disabled { cursor: default; opacity: .5; }
 button, .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 37px; padding: 7px 13px; border: 1px solid var(--green); border-radius: 7px; background: var(--green); color: #fff; font: 650 13px/1.4 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 button:hover:not(:disabled), .button[href]:hover { filter: brightness(.91); }
 button:disabled, .button[aria-disabled=true] { background: #e9eeea; border-color: #e9eeea; color: #526057; cursor: default; }

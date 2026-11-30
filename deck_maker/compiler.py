@@ -59,9 +59,26 @@ def ensure_pdf(data: bytes) -> bytes:
     return data
 
 
-def compile_latex(value: object) -> bytes:
+def safe_filename(name: str) -> str:
+    return re.sub(r"[^\w.\-]", "_", name)
+
+
+def drop_missing_graphics(latex: str, available: set[str]) -> str:
+    """Remove \\includegraphics commands whose files were not supplied, so pdflatex does not abort."""
+
+    def replace(match: re.Match) -> str:
+        name = match.group(1).strip()
+        if any(name + ext in available for ext in ("", ".png", ".jpg", ".jpeg", ".pdf")):
+            return match.group(0)
+        return ""
+
+    return re.sub(r"\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}", replace, latex)
+
+
+def compile_latex(value: object, images: dict[str, bytes] | None = None) -> bytes:
     """Compile Beamer LaTeX source into PDF bytes using local pdflatex or Overleaf CLSI."""
-    latex = beamer_source(value)
+    images = {safe_filename(name): data for name, data in (images or {}).items()}
+    latex = drop_missing_graphics(beamer_source(value), set(images))
     command = executable_path("LATEX_COMMAND", "pdflatex")
     if not command:
         if os.getenv("OVERLEAF_CLSI_URL"):
@@ -81,6 +98,9 @@ def compile_latex(value: object) -> bytes:
         input_path = folder / "main.tex"
         output_path = folder / "main.pdf"
         input_path.write_text(latex, encoding="utf-8")
+
+        for filename, data in images.items():
+            (folder / filename).write_bytes(data)
         try:
             deadline = time.monotonic() + timeout_ms / 1000
             # Beamer resolves total frame counts, references and navigation on pass two.
