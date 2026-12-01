@@ -99,7 +99,7 @@ async function work(message, action) {
 }
 
 async function buildPowerPoint(pdf) {
-  if (pdf.size > 15 * 1024 * 1024) throw new Error('PDF files must be 15 MB or smaller.');
+  if (pdf.size > 60 * 1024 * 1024) throw new Error('PDF files must be 60 MB or smaller.');
   setStatus('Rendering slides and building PowerPoint…');
   const response = await request('/api/pptx', {
     method: 'POST',
@@ -133,10 +133,12 @@ byId('generate-form').addEventListener('submit', event => {
   event.preventDefault();
   if (!config.generate) return;
   const wantImages = byId('include-images').checked;
-  work(wantImages ? 'Generating Beamer source with images…' : 'Generating Beamer source…', async () => {
+  const count = byId('slide-count').valueAsNumber;
+  const minutes = count > 20 ? ' Large decks can take a few minutes.' : '';
+  work(`Analysing topic, planning ${count} slides and writing content${wantImages ? ' with images' : ''}…${minutes}`, async () => {
     const response = await postJson('/api/latex', {
       brief: byId('brief').value,
-      slideCount: byId('slide-count').valueAsNumber,
+      slideCount: count,
       includeImages: wantImages,
     });
     const result = await response.json();
@@ -197,6 +199,10 @@ request('/api/config').then(response => response.json()).then(data => {
     ? `Gemini: ${config.model}. You can also paste Beamer source below.`
     : 'Set a Gemini API key and model in .env, or paste Beamer source below.';
   byId('include-images').disabled = !config.generate;
+  if (config.maxSlides) {
+    byId('slide-count').min = config.minSlides;
+    byId('slide-count').max = config.maxSlides;
+  }
   const isMac = navigator.platform.includes('Mac') || navigator.userAgent.includes('Mac');
   const compilerText = config.compile
     ? 'Compiler ready.'

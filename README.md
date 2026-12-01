@@ -58,15 +58,16 @@ flowchart TD
 
 ### Pipeline Breakdown
 
-1. **AI Generation (`deck_maker.generator`)**:
-   - Takes a prompt brief (1–4,000 characters) and a requested slide count (3–12 slides).
-   - Prompts the Gemini model using strict instructions: 16:9 aspect ratio (`\documentclass[aspectratio=169]{beamer}`), explicit `\begin{frame}` blocks, escaping special characters, and omitting external image dependencies.
-   - Filters out internal thought parts (`part.get('thought')`) and markdown code blocks.
-   - Automatically counts generated frames; if the frame count does not match the target count, it retries once with explicit adjustment instructions.
-   - Automatically retries transient provider errors (HTTP 500, 502, 503, 504) with backoff.
+1. **AI Generation (`deck_maker.generator`)** runs in two stages:
+   - **Input**: a topic or brief (1–4,000 characters) and any slide count from 3 to 100 (`MAX_SLIDES` in `deck_maker/config.py`).
+   - **Stage 1, topic analysis & planning (prompt engineering)**: Gemini analyses the raw topic, infers the audience, purpose and depth, and returns a JSON plan: a specific title and subtitle, a refined brief, and a slide-by-slide outline with 4–6 substantive key points, a layout (concept, process, comparison, example, data, case study, summary...) and an optional image phrase per slide. Decks of 6+ slides open with an agenda and every deck ends with concrete key takeaways. The plan is retried once if it has too few slides and trimmed (keeping the summary) if it has too many.
+   - **Stage 2, writing**: the outline is written into Beamer frames in batches of 5, in parallel, so each call has room for detailed content (definitions, worked examples, booktabs tables, equations) and long decks never hit output-token limits. Each batch sees the whole outline, so slides stay coherent.
+   - **Assembly & fitting**: frames are stitched under a fixed preamble with a generated title slide. Dense frames get a smaller font (inside each column for image layouts) plus Beamer's `shrink` option, so content never runs off the slide.
+   - Filters out internal thought parts and Markdown fences, and retries transient provider errors (HTTP 429, 500, 502, 503, 504) with backoff.
 
 2. **LaTeX Validation & Compilation (`deck_maker.compiler`)**:
-   - Sanitizes and validates the incoming LaTeX source (enforcing document length <= 64 KB and required Beamer structure).
+   - When an image could not be found, its two-column layout is unwrapped so the text uses the full slide width.
+   - Sanitizes and validates the incoming LaTeX source (enforcing document length <= 1 MB and required Beamer structure).
    - Executes `pdflatex` locally in an isolated temporary directory with `-no-shell-escape`, `-halt-on-error`, and `-interaction=nonstopmode`.
    - Runs **two compilation passes** so that Beamer page counters, navigation symbols, and cross-references resolve accurately.
    - If compilation fails, parses `main.log` to present a concise, actionable error excerpt back to the user.
@@ -85,7 +86,7 @@ flowchart TD
    - Serves an interactive three-step workflow (Brief -> Source Editor -> Interactive Preview & Export).
    - Provides features to:
      - **Load example**: Test a 3-slide sample without needing an API key.
-     - **Import PDF**: Convert any existing unencrypted PDF (up to 15 MB / 30 pages) into a PowerPoint presentation.
+     - **Import PDF**: Convert any existing unencrypted PDF (up to 60 MB / 100 pages) into a PowerPoint presentation.
      - **Open in Overleaf**: One-click form submission into Overleaf's web editor.
 
 ---
@@ -289,7 +290,7 @@ Compiles Beamer LaTeX source code into a PDF.
 ### `POST /api/pptx`
 Renders a PDF into slide images and generates a PowerPoint presentation.
 - **Request Headers**: `Content-Type: application/pdf`
-- **Request Body**: Raw PDF bytes (up to 15 MB, max 30 pages).
+- **Request Body**: Raw PDF bytes (up to 60 MB, max 100 pages).
 - **Responses**:
   - When header `Accept: application/json` is sent:
     ```json

@@ -30,9 +30,9 @@
           </div>
           <form id="generate-form">
             <label class="sr-only" for="brief">Presentation brief</label>
-            <textarea id="brief" rows="3" maxlength="4000" required placeholder="Example: Explain Fourier series to first-year engineering students. Include a worked example."></textarea>
+            <textarea id="brief" rows="3" maxlength="4000" required placeholder="Type a topic or a detailed brief, e.g. &quot;Machine learning&quot; or &quot;Explain Fourier series to first-year engineering students with a worked example.&quot; The topic is expanded into a full expert outline automatically."></textarea>
             <div class="action-row">
-              <label for="slide-count" class="slide-count">Slides <input id="slide-count" type="number" min="3" max="12" value="6" required></label>
+              <label for="slide-count" class="slide-count">Slides <input id="slide-count" type="number" min="3" max="100" value="10" required></label>
               <label class="image-toggle" for="include-images"><input id="include-images" type="checkbox"> Include images</label>
               <button id="generate" type="submit" disabled>Generate LaTeX</button>
             </div>
@@ -49,7 +49,7 @@
           <div class="editor">
             <div class="editor-tab">main.tex</div>
             <label class="sr-only" for="latex">Beamer LaTeX source</label>
-            <textarea id="latex" rows="11" spellcheck="false" maxlength="65536" placeholder="Paste a complete Beamer document here…"></textarea>
+            <textarea id="latex" rows="11" spellcheck="false" placeholder="Paste a complete Beamer document here…"></textarea>
           </div>
           <div class="source-actions">
             <form id="overleaf-form" method="post" action="https://www.overleaf.com/docs" target="_blank" rel="noopener">

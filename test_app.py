@@ -10,26 +10,65 @@ import urllib.request
 import app
 
 
+def gemini_reply(text, finish='STOP', thought=False):
+    parts = ([{'thought': True, 'text': 'internal text'}] if thought else []) + [{'text': text}]
+    return io.BytesIO(json.dumps({'candidates': [{'finishReason': finish, 'content': {'parts': parts}}]}).encode())
+
+
+def fake_gemini(request, timeout=None):
+    """Answer planner calls with a JSON plan and writer calls with one frame per requested slide."""
+    payload = json.loads(request.data)
+    user = payload['contents'][0]['parts'][0]['text']
+    if payload['generationConfig'].get('responseMimeType') == 'application/json':
+        count = int(user.split('array: ')[1].split()[0])
+        slides = [{'title': f'Part {i}', 'layout': 'concept', 'key_points': ['A point'], 'detail': '', 'image': ''}
+                  for i in range(count)]
+        return gemini_reply(json.dumps({'title': 'Topic', 'subtitle': '', 'audience': '', 'objective': '',
+                                        'refined_brief': '', 'slides': slides}), thought=True)
+    numbers = [line.split(':')[0].split()[1] for line in user.splitlines() if line.startswith('FRAME ')]
+    return gemini_reply(''.join(rf'\begin{{frame}}{{S{n}}}x\end{{frame}}' for n in numbers), thought=True)
+
+
 class ValidationTests(unittest.TestCase):
-    def test_frame_count_retry(self):
-        source = (app.PUBLIC / 'sample.tex').read_text()
-        wrong_count = source.replace('\\end{document}', '\\begin{frame}{Extra}Extra\\end{frame}\\end{document}')
-        with patch('app.generate_latex_once', side_effect=[wrong_count, source]) as generate:
-            self.assertEqual(app.generate_latex('Test', 3), source)
-            self.assertEqual(generate.call_count, 2)
-        with patch('app.generate_latex_once', return_value=wrong_count):
-            with self.assertRaisesRegex(app.AppError, 'instead of 3'):
-                app.generate_latex('Test', 3)
+    @patch.dict(os.environ, {'GEMINI_API_KEY': 'test-key'})
+    def test_two_stage_generation(self):
+        with patch('app.urllib.request.urlopen', side_effect=fake_gemini) as request:
+            latex = app.generate_latex('Test', 12)
+        self.assertEqual(app.deck_maker.generator.count_frames(latex), 12)
+        self.assertNotIn('internal text', latex)
+        self.assertEqual(request.call_count, 1 + 3)  # one plan + three writer batches
 
     @patch.dict(os.environ, {'GEMINI_API_KEY': 'test-key'})
     def test_transient_provider_retry(self):
-        source = (app.PUBLIC / 'sample.tex').read_text()
-        response = {'candidates': [{'content': {'parts': [{'text': source}]}}]}
         error = urllib.error.HTTPError('https://example.com', 503, 'unavailable', {}, None)
-        with patch('app.urllib.request.urlopen', side_effect=[error, io.BytesIO(json.dumps(response).encode())]) as request:
+        calls = []
+
+        def flaky(request, timeout=None):
+            calls.append(1)
+            if len(calls) == 1:
+                raise error
+            return fake_gemini(request, timeout)
+
+        with patch('app.urllib.request.urlopen', side_effect=flaky):
             with patch('app.time.sleep'):
-                self.assertEqual(app.generate_latex('Test', 3), source.strip())
-            self.assertEqual(request.call_count, 2)
+                self.assertEqual(app.deck_maker.generator.count_frames(app.generate_latex('Test', 3)), 3)
+        self.assertEqual(len(calls), 3)
+
+    @patch.dict(os.environ, {'GEMINI_API_KEY': 'test-key'})
+    def test_generation_validates_count(self):
+        for count in (True, 2, 101, '3'):
+            with self.assertRaises(app.AppError):
+                app.generate_latex('Test', count)
+
+    @patch.dict(os.environ, {'GEMINI_API_KEY': 'test-key'})
+    def test_generation_reports_truncation_and_quota(self):
+        with patch('app.urllib.request.urlopen', return_value=gemini_reply('', finish='MAX_TOKENS')):
+            with self.assertRaisesRegex(app.AppError, 'MAX_TOKENS'):
+                app.generate_latex('Test', 3)
+        error = urllib.error.HTTPError('https://example.com', 403, 'forbidden', {}, None)
+        with patch('app.urllib.request.urlopen', side_effect=error):
+            with self.assertRaisesRegex(app.AppError, 'API key'):
+                app.generate_latex('Test', 3)
 
     def test_fenced_document_and_incomplete_source(self):
         source = (app.PUBLIC / 'sample.tex').read_text()
@@ -45,28 +84,6 @@ class ValidationTests(unittest.TestCase):
         for value in (b'', b'\x89PNG\r\n\x1a\n' + bytes(16)):
             with self.assertRaises(app.AppError):
                 app.png_dimensions(value)
-
-    @patch.dict(os.environ, {'GEMINI_API_KEY': 'test-key'})
-    def test_generation_excludes_thoughts(self):
-        source = (app.PUBLIC / 'sample.tex').read_text()
-        response = {'candidates': [{'finishReason': 'STOP', 'content': {'parts': [
-            {'thought': True, 'text': 'internal text'}, {'text': source}]}}]}
-        with patch('app.urllib.request.urlopen', return_value=io.BytesIO(json.dumps(response).encode())):
-            self.assertEqual(app.generate_latex('Test', 3), source.strip())
-        for count in (True, 2, 13, '3'):
-            with self.assertRaises(app.AppError):
-                app.generate_latex('Test', count)
-
-    @patch.dict(os.environ, {'GEMINI_API_KEY': 'test-key'})
-    def test_generation_reports_truncation_and_quota(self):
-        response = {'candidates': [{'finishReason': 'MAX_TOKENS'}]}
-        with patch('app.urllib.request.urlopen', return_value=io.BytesIO(json.dumps(response).encode())):
-            with self.assertRaisesRegex(app.AppError, 'MAX_TOKENS'):
-                app.generate_latex('Test', 3)
-        error = urllib.error.HTTPError('https://example.com', 429, 'quota', {}, None)
-        with patch('app.urllib.request.urlopen', side_effect=error):
-            with self.assertRaisesRegex(app.AppError, 'quota'):
-                app.generate_latex('Test', 3)
 
 
 class HTTPTests(unittest.TestCase):

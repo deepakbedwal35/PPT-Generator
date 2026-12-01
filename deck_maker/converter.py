@@ -43,7 +43,7 @@ def convert_pdf(pdf: bytes) -> tuple[list[str], bytes]:
                     str(input_path),
                     str(folder / "page"),
                 ],
-                timeout=45,
+                timeout=60 + 3 * MAX_SLIDES,
                 capture_output=True,
                 check=True,
             )

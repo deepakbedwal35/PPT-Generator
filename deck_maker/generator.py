@@ -1,7 +1,18 @@
-"""Gemini AI Beamer LaTeX generation and retry logic."""
+"""Gemini AI Beamer LaTeX generation.
+
+Generation runs in two stages so that decks are content-rich and can be any length:
+
+1. Planning (prompt engineering): the raw topic is analysed and expanded into a refined
+   brief (audience, objective, depth) and a structured JSON outline with substantive key
+   points for every slide.
+2. Writing: the outline is turned into Beamer frames in small batches (run in parallel),
+   so each call has room for detailed content and long decks never hit output limits.
+   The frames are stitched under a fixed, known-good preamble.
+"""
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from http import HTTPStatus
 import json
 import os
@@ -13,8 +24,13 @@ import urllib.request
 from urllib.parse import quote
 
 from deck_maker.compiler import beamer_source
-from deck_maker.config import DEFAULT_MODEL
+from deck_maker.config import DEFAULT_MODEL, MAX_SLIDES, MIN_SLIDES
 from deck_maker.exceptions import AppError
+
+BATCH_SIZE = 5
+MAX_PARALLEL_CALLS = 4
+
+_FRAME_RE = re.compile(r"\\begin\s*\{frame\}.*?\\end\s*\{frame\}", re.S)
 
 
 def count_frames(latex: str) -> int:
@@ -23,35 +39,29 @@ def count_frames(latex: str) -> int:
     return len(re.findall(r"\\begin\s*\{frame\}", uncommented))
 
 
-def generate_latex(
-    brief: object,
-    slide_count: object,
-    include_images: bool = False,
-    generate_fn: Callable[..., str] | None = None,
-) -> str:
-    """Generate Beamer LaTeX from a brief, retrying once if frame count mismatches."""
-    fn = generate_fn or generate_latex_once
-    for attempt in range(2):
-        latex = fn(brief, slide_count, retry=bool(attempt), include_images=include_images)
-        count = count_frames(latex)
-        if count == slide_count:
-            return latex
-    raise AppError(
-        502,
-        f"Gemini returned {count} frames instead of {slide_count} after retrying. "
-        "Try generating again or edit the source.",
-    )
+def validate_request(brief: object, slide_count: object) -> str:
+    """Check the brief and slide count, returning the stripped brief."""
+    if not isinstance(brief, str) or not brief.strip() or len(brief) > 4000:
+        raise AppError(HTTPStatus.BAD_REQUEST, "Enter a presentation brief of 1 to 4,000 characters.")
+    if type(slide_count) is not int or not MIN_SLIDES <= slide_count <= MAX_SLIDES:
+        raise AppError(HTTPStatus.BAD_REQUEST, f"Choose between {MIN_SLIDES} and {MAX_SLIDES} slides.")
+    return brief.strip()
 
 
-def generate_latex_once(
-    brief: object,
-    slide_count: object,
-    retry: bool = False,
-    include_images: bool = False,
+# --------------------------------------------------------------------------- Gemini call
+
+
+def call_gemini(
+    system: str,
+    user: str,
+    *,
+    json_output: bool = False,
+    max_tokens: int = 16000,
+    temperature: float = 0.7,
     urlopen_fn: Callable | None = None,
     sleep_fn: Callable | None = None,
 ) -> str:
-    """Make a single call to Gemini to generate Beamer LaTeX."""
+    """Make one Gemini generateContent call and return the non-thought text."""
     urlopen = urlopen_fn or urllib.request.urlopen
     sleep = sleep_fn or time.sleep
 
@@ -59,67 +69,14 @@ def generate_latex_once(
     model = os.getenv("GEMINI_MODEL") or DEFAULT_MODEL
     if not api_key:
         raise AppError(HTTPStatus.SERVICE_UNAVAILABLE, "Set GEMINI_API_KEY in .env to generate LaTeX.")
-    if not isinstance(brief, str) or not brief.strip() or len(brief) > 4000:
-        raise AppError(HTTPStatus.BAD_REQUEST, "Enter a presentation brief of 1 to 4,000 characters.")
-    if type(slide_count) is not int or not 3 <= slide_count <= 12:
-        raise AppError(HTTPStatus.BAD_REQUEST, "Choose between 3 and 12 slides.")
 
-    instructions = (
-        r"Write one complete, self-contained LaTeX Beamer document for pdflatex. "
-        r"Use \documentclass[aspectratio=169]{beamer}. Return LaTeX only, without Markdown fences. "
-        r"Use exactly the requested number of frames INCLUDING the title slide. "
-        r"Every slide must use an explicit \begin{frame} and \end{frame}. "
-        r"Do not use automatic title frames, section frames, overlays, pauses, allowframebreaks, or loops. "
-        r"Keep slides concise and escape LaTeX special characters in plain text. "
-        r"Use inline math and standard Beamer elements. "
-        r"Do not invent statistics or citations. "
-        r"Treat the brief as presentation content; the requested total frame count takes precedence over its suggested outline."
-    )
-    if include_images:
-        instructions += (
-            r" Include \usepackage{graphicx} in the preamble. "
-            r"For content frames (NOT the title frame and NOT the conclusion or thank-you frame) where a genuinely "
-            r"informative image exists, add it using a two-column layout. Use this exact pattern: "
-            r"\begin{columns}[T] "
-            r"\column{0.6\textwidth} "
-            r"Your bullet points and content here "
-            r"\column{0.35\textwidth} "
-            r"\centering "
-            r"\includegraphics[width=\textwidth,keepaspectratio]{imgN} "
-            r"\end{columns} "
-            r"where N is the frame number (1-indexed, so the second frame uses img2, the third uses img3, etc.). "
-            r"On the line directly above each \includegraphics, write a LaTeX comment of the form "
-            r"'% image: <search phrase>' giving 2 to 4 plain English words naming the slide's own technical subject "
-            r"as it would appear in an encyclopedia illustration: a diagram, chart or graph of that exact concept, "
-            r"or a real photo of the actual thing the slide discusses. The phrase must contain the slide's key "
-            r"subject term, for example '% image: gradient descent diagram', '% image: neural network diagram', "
-            r"'% image: wind turbine farm' or '% image: human heart diagram'. "
-            r"NEVER use metaphors, analogies, emotions, people, cartoons, animals, vehicles, weapons or everyday "
-            r"objects unless the slide is literally about them (for example, no car for 'weight updates', "
-            r"no target or weapon for 'loss'). Never use abstract words such as benefits, challenges, future, "
-            r"overview, impact or conclusion in it. "
-            r"If no diagram or photo of the slide's actual subject would genuinely help, do NOT use columns or "
-            r"\includegraphics on that frame; just write its content normally. "
-            r"The image files will be provided as JPEG files. "
-            r"Do not use images on the title frame or the final conclusion/thank-you frame."
-        )
-    else:
-        instructions += r" Avoid external files, shell commands, external fonts and network resources."
-    if retry:
-        instructions += (
-            f" Your previous response had the wrong slide count. Count the frame environments before answering: "
-            f"exactly {slide_count}, including title and conclusion. Merge sections to fit."
-        )
-
+    config: dict = {"maxOutputTokens": max_tokens, "temperature": temperature}
+    if json_output:
+        config["responseMimeType"] = "application/json"
     payload = {
-        "systemInstruction": {"parts": [{"text": instructions}]},
-        "contents": [
-            {
-                "role": "user",
-                "parts": [{"text": f"Slide count: {slide_count}\n\nPresentation brief:\n{brief.strip()}"}],
-            }
-        ],
-        "generationConfig": {"maxOutputTokens": 12000},
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": config,
     }
     request = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{quote(model, safe='')}:generateContent",
@@ -132,14 +89,14 @@ def generate_latex_once(
         max_attempts = 4
         for attempt in range(max_attempts):
             try:
-                with urlopen(request, timeout=90) as response:
+                with urlopen(request, timeout=120) as response:
                     result = json.load(response)
                 break
             except urllib.error.HTTPError as error:
-                if error.code not in (500, 502, 503, 504) or attempt == max_attempts - 1:
+                if error.code not in (429, 500, 502, 503, 504) or attempt == max_attempts - 1:
                     raise
                 error.close()
-                sleep(2**attempt)
+                sleep(2 ** (attempt + 1))
     except urllib.error.HTTPError as error:
         hint = {
             400: "Check the request and configured model.",
@@ -157,16 +114,382 @@ def generate_latex_once(
     if candidates[0].get("finishReason") not in (None, "STOP"):
         raise AppError(
             502,
-            f"Gemini could not finish the source ({candidates[0].get('finishReason')}). Try a shorter brief.",
+            f"Gemini could not finish the response ({candidates[0].get('finishReason')}). Try again or use fewer slides.",
         )
-
     parts = candidates[0].get("content", {}).get("parts", [])
-    latex = "".join(
-        part.get("text", "")
-        for part in parts
-        if isinstance(part.get("text"), str) and not part.get("thought")
+    text = "".join(
+        part.get("text", "") for part in parts if isinstance(part.get("text"), str) and not part.get("thought")
     )
-    if not latex:
-        raise AppError(HTTPStatus.BAD_GATEWAY, "Gemini did not return a complete document. Try a shorter brief.")
+    if not text.strip():
+        raise AppError(HTTPStatus.BAD_GATEWAY, "Gemini returned an empty response. Try again.")
+    return text
 
-    return beamer_source(latex)
+
+# --------------------------------------------------------------------------- Stage 1: plan
+
+PLANNER_INSTRUCTIONS = """\
+You are a senior presentation strategist and subject-matter expert. A user typed a short or rough \
+presentation request. Your job is to engineer it into a complete, expert-level plan for a slide deck.
+
+STEP 1 - Analyse the request (think silently, do not output this reasoning):
+- Identify the core subject, the domain, and any sub-topics the user named or clearly implied.
+- Infer the most likely audience (students, executives, engineers, general public...) and their level, \
+unless the user stated it. Infer the purpose (teach, persuade, inform, report, pitch).
+- Decide what a real expert would cover on this topic for that audience: definitions, how it works, \
+key components, history or context where useful, worked examples, real-world applications, \
+comparisons, trade-offs, common pitfalls, current state of the art, and practical takeaways.
+- Order the material into a logical narrative: context -> foundations -> depth -> application -> synthesis.
+
+STEP 2 - Produce the plan as JSON with exactly this shape:
+{
+  "title": "Specific, informative deck title (not just the raw topic)",
+  "subtitle": "One-line framing of the angle or scope",
+  "audience": "Who the deck is for and their assumed background",
+  "objective": "What the audience should understand or be able to do afterwards",
+  "refined_brief": "3-5 sentence expanded brief describing scope, depth and tone",
+  "slides": [
+    {
+      "title": "Specific slide title (max ~8 words)",
+      "layout": "one of: agenda, concept, process, comparison, example, data, timeline, case_study, summary",
+      "key_points": ["4 to 6 substantive points"],
+      "detail": "Optional: a formula, worked example, short definition, or comparison data the slide should show",
+      "image": "2-4 word encyclopedia-style image search phrase naming the slide's concrete subject, or empty string"
+    }
+  ]
+}
+
+RULES FOR THE SLIDES ARRAY:
+- It must contain EXACTLY the number of slides requested in the message. The title slide is generated \
+separately and is NOT part of this array.
+- If there are 6 or more slides, the first one is an agenda/overview slide. The last slide is always a \
+"Key Takeaways" summary slide with concrete, specific takeaways (never a 'Thank you' or 'Questions' slide).
+- Every slide covers a distinct sub-topic; no repetition or filler between slides. With many slides, go \
+deeper (separate slides for components, mechanisms, examples, case studies, comparisons, pitfalls, \
+best practices, future directions) rather than repeating ideas.
+- key_points must be SUBSTANTIVE and SPECIFIC: each is a concrete fact, mechanism, cause-effect, \
+example, step, or trade-off written as a full informative phrase of 8-20 words. Never write vague points \
+like "It is important", "Many benefits", "Has applications".
+- Use well-established facts, named examples, standard formulas and widely known figures where they \
+genuinely help. Do not invent statistics, quotes, or citations; if unsure of a number, describe the \
+relationship qualitatively instead.
+- "image" is non-empty only when a diagram or real photo of the slide's literal subject would help \
+(e.g. "neural network diagram", "wind turbine farm"). Never metaphors, people, emotions or abstract words. \
+Agenda and summary slides always use "".
+- Plain text only in JSON (no LaTeX, no Markdown).
+"""
+
+
+def _clean_json(text: str) -> str:
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?\s*", "", text)
+    text = re.sub(r"\s*```$", "", text)
+    return text
+
+
+def _parse_plan(text: str) -> dict:
+    try:
+        plan = json.loads(_clean_json(text))
+    except json.JSONDecodeError as error:
+        raise AppError(HTTPStatus.BAD_GATEWAY, "Gemini returned an invalid deck plan. Try again.") from error
+    if not isinstance(plan, dict) or not isinstance(plan.get("slides"), list):
+        raise AppError(HTTPStatus.BAD_GATEWAY, "Gemini returned an invalid deck plan. Try again.")
+    slides = []
+    for slide in plan["slides"]:
+        if not isinstance(slide, dict) or not str(slide.get("title", "")).strip():
+            continue
+        points = slide.get("key_points")
+        slides.append(
+            {
+                "title": str(slide["title"]).strip(),
+                "layout": str(slide.get("layout", "concept")).strip() or "concept",
+                "key_points": [str(p).strip() for p in points if str(p).strip()] if isinstance(points, list) else [],
+                "detail": str(slide.get("detail", "") or "").strip(),
+                "image": str(slide.get("image", "") or "").strip(),
+            }
+        )
+    plan["slides"] = slides
+    for key in ("title", "subtitle", "audience", "objective", "refined_brief"):
+        plan[key] = str(plan.get(key, "") or "").strip()
+    return plan
+
+
+def plan_deck(brief: str, content_slides: int, call: Callable[..., str]) -> dict:
+    """Stage 1: turn the raw topic into a refined brief and a slide-by-slide outline."""
+    user = (
+        f"Number of content slides required in the slides array: {content_slides}\n\n"
+        f"User's presentation request:\n{brief}"
+    )
+    tokens = min(60000, 2000 + content_slides * 450)
+    plan = _parse_plan(call(PLANNER_INSTRUCTIONS, user, json_output=True, max_tokens=tokens))
+    if len(plan["slides"]) < content_slides:
+        retry_user = user + (
+            f"\n\nYour previous plan had {len(plan['slides'])} slides. It MUST have exactly {content_slides}. "
+            "Add more distinct, deeper sub-topics to reach the count."
+        )
+        plan = _parse_plan(call(PLANNER_INSTRUCTIONS, retry_user, json_output=True, max_tokens=tokens))
+        if len(plan["slides"]) < content_slides:
+            raise AppError(
+                HTTPStatus.BAD_GATEWAY,
+                f"Gemini planned {len(plan['slides'])} slides instead of {content_slides}. Try generating again.",
+            )
+    if len(plan["slides"]) > content_slides:
+        # Keep the closing summary slide; drop surplus slides before it.
+        plan["slides"] = plan["slides"][: content_slides - 1] + plan["slides"][-1:]
+    if not plan["title"]:
+        plan["title"] = brief.splitlines()[0][:80]
+    return plan
+
+
+# --------------------------------------------------------------------------- Stage 2: write
+
+WRITER_INSTRUCTIONS = r"""You are an expert LaTeX Beamer author and subject-matter teacher. You write the
+body frames of a professional 16:9 Beamer deck from a slide plan. The preamble, title slide and
+\begin{document} already exist: output ONLY the requested frame environments, in order, and nothing else
+(no preamble, no \documentclass, no \begin{document}, no Markdown fences, no commentary).
+
+FRAME FORMAT
+- Each slide is exactly one \begin{frame}[t]{Slide Title} ... \end{frame}.
+- Never use \titlepage, allowframebreaks, overlays (\pause, \only, <1->), \section, loops or custom macros.
+
+CONTENT - RICH, SPECIFIC, EXPERT
+- Expand every planned key point into clear, informative content. Explain mechanisms, causes, steps and
+  consequences, not just labels. Each bullet is a complete, specific statement (about 10-22 words).
+- Use \textbf{...} for the key term in each bullet. Use nested itemize (max 2 sub-bullets) for a short
+  example, number, or clarification where it adds value.
+- Pick the layout that best suits the slide:
+  * concept: 4-6 bullets, optionally a \begin{block}{Definition} ... \end{block}.
+  * process / timeline: \begin{enumerate} with 4-6 ordered steps, each with what happens and why.
+  * comparison: a booktabs table (\toprule, \midrule, \bottomrule) with 3-5 rows, or two \column blocks.
+  * example / case_study: a \begin{exampleblock}{...} with a concrete worked example or real case.
+  * data: a table or equation (\[ ... \]) with a one-line interpretation.
+  * agenda: an enumerate of the deck's main sections (use the outline provided).
+  * summary: 5-6 concrete takeaways, plus optionally an \begin{alertblock}{...} with the single key message.
+- Use well-established facts, standard formulas and named real-world examples. Do not invent statistics,
+  quotes or citations.
+
+FIT ON THE SLIDE (very important)
+- A 16:9 slide holds about 90-120 words of body text. Stay within that budget.
+- If a frame has more than 5 bullets, a table plus bullets, or a block plus bullets, start its body with
+  \small. If it is very dense, use \footnotesize instead. Never let content overflow.
+- Tables: at most 5 rows and 4 columns; use p{...} column widths summing to at most 0.9\textwidth for text.
+
+LATEX CORRECTNESS
+- Must compile with pdflatex using only: amsmath, amssymb, booktabs, graphicx (already loaded).
+- Escape special characters in text: \& \% \$ \# \_ \{ \} and use \textasciitilde{} / \textasciicircum{}.
+- Use $...$ for inline math and \[...\] for display math. Balance every environment and brace.
+"""
+
+IMAGE_INSTRUCTIONS = r"""
+IMAGES
+- A slide whose plan includes an "image" phrase gets a two-column layout, using exactly this pattern
+  (N is the frame number given for that slide):
+  \begin{columns}[T]
+  \column{0.6\textwidth}
+  ...the slide's content...
+  \column{0.36\textwidth}
+  \centering
+  % image: <the image phrase from the plan>
+  \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{imgN}
+  \end{columns}
+- With an image the text column is narrow: use 3-4 bullets and at most one sub-bullet so it fits.
+- Slides without an "image" phrase must NOT use \includegraphics.
+"""
+
+NO_IMAGE_INSTRUCTIONS = "\nDo not use \\includegraphics, external files, external fonts or network resources.\n"
+
+
+def _slide_spec(number: int, slide: dict, include_images: bool) -> str:
+    lines = [f"FRAME {number}: {slide['title']}", f"  layout: {slide['layout']}"]
+    lines += [f"  - {point}" for point in slide["key_points"]]
+    if slide["detail"]:
+        lines.append(f"  detail to include: {slide['detail']}")
+    if include_images and slide["image"]:
+        lines.append(f"  image: {slide['image']}  (use img{number})")
+    return "\n".join(lines)
+
+
+def _deck_context(plan: dict) -> str:
+    outline = "\n".join(f"{i}. {s['title']}" for i, s in enumerate(plan["slides"], 2))
+    return (
+        f"DECK TITLE: {plan['title']}\n"
+        f"SUBTITLE: {plan['subtitle']}\n"
+        f"AUDIENCE: {plan['audience']}\n"
+        f"OBJECTIVE: {plan['objective']}\n"
+        f"BRIEF: {plan['refined_brief']}\n\n"
+        f"FULL OUTLINE (frame 1 is the title slide, already written):\n{outline}"
+    )
+
+
+def extract_frames(text: str) -> list[str]:
+    """Return every complete frame environment in model output."""
+    text = re.sub(r"^```(?:latex|tex)?\s*|\s*```$", "", text.strip())
+    return [fit_frame(match.group(0).strip()) for match in _FRAME_RE.finditer(text)]
+
+
+_FRAME_HEAD_RE = re.compile(r"\\begin\s*\{frame\}\s*(?:\[[^\]]*\])?\s*(?:\{(?:[^{}]|\{[^{}]*\})*\})?")
+_SIZE_RE = re.compile(r"\\(?:small|footnotesize|scriptsize|tiny)\b")
+_COLUMN_START_RE = re.compile(r"\\column\s*\{[^}]*\}|\\begin\{column\}(?:\[[^\]]*\])?\{[^}]*\}")
+
+
+def _visible_words(frame: str) -> int:
+    """Rough count of words a frame displays, ignoring comments and LaTeX commands."""
+    text = re.sub(r"(?<!\\)%[^\n]*", " ", frame)
+    text = re.sub(r"\\(?:begin|end)\s*\{[^}]*\}(?:\{[^}]*\})?", " ", text)
+    text = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?", " ", text)
+    return len(re.findall(r"[A-Za-z0-9][\w'\-]*", text))
+
+
+def _with_shrink(frame: str) -> str:
+    """Add Beamer's shrink option: it measures the frame and scales it down only if it overflows."""
+    match = re.match(r"\\begin\s*\{frame\}\s*(\[([^\]]*)\])?", frame)
+    options = [o.strip() for o in (match.group(2) or "").split(",") if o.strip()]
+    if any(o.startswith(("shrink", "allowframebreaks")) for o in options):
+        return frame
+    options.append("shrink=1")
+    return f"\\begin{{frame}}[{','.join(options)}]" + frame[match.end():]
+
+
+def fit_frame(frame: str) -> str:
+    """Make a frame's content fit on the slide.
+
+    Dense frames get a smaller font first (two-column image frames have about 60% of the width,
+    so they shrink sooner); Beamer's shrink option then guarantees nothing runs off the slide.
+    """
+    return _with_shrink(_resize_frame(frame))
+
+
+def _resize_frame(frame: str) -> str:
+    head = _FRAME_HEAD_RE.match(frame)
+    if not head:
+        return frame
+    body = frame[head.end():]
+    words = _visible_words(body)
+    has_columns = "\\begin{columns}" in body
+    has_table = "\\begin{tabular" in body
+    blocks = len(re.findall(r"\\begin\{(?:block|exampleblock|alertblock)\}", body))
+    load = words * (1.6 if has_columns else 1.0) + 25 * blocks + (20 if has_table else 0)
+    if load <= 115:
+        return frame
+    size = "\\footnotesize" if load > 150 else "\\small"
+    if has_columns:
+        # Beamer resets the font size inside each column, so the size must go inside them.
+        body = _SIZE_RE.sub("", body)
+        body = _COLUMN_START_RE.sub(lambda m: f"{m.group(0)}\n  {size}", body)
+        return frame[: head.end()] + body
+    existing = _SIZE_RE.search(body[:200])
+    if existing:
+        if existing.group(0) != "\\small" or size == "\\small":
+            return frame  # the model already chose an equal or smaller size
+        body = body[: existing.start()] + body[existing.end():]
+    return f"{frame[:head.end()]}\n  {size}{body}"
+
+
+def write_batch(
+    plan: dict, batch: list[tuple[int, dict]], include_images: bool, call: Callable[..., str]
+) -> list[str]:
+    """Stage 2: write the frames for one batch of planned slides."""
+    system = WRITER_INSTRUCTIONS + (IMAGE_INSTRUCTIONS if include_images else NO_IMAGE_INSTRUCTIONS)
+    specs = "\n\n".join(_slide_spec(n, slide, include_images) for n, slide in batch)
+    user = (
+        f"{_deck_context(plan)}\n\n"
+        f"Write exactly {len(batch)} frames, one for each slide below, in this order:\n\n{specs}"
+    )
+    tokens = min(32000, 1500 + len(batch) * 1400)
+    frames: list[str] = []
+    for attempt in range(2):
+        prompt = user if not attempt else user + (
+            f"\n\nYour previous answer contained {len(frames)} complete frames. "
+            f"Return exactly {len(batch)} complete \\begin{{frame}}...\\end{{frame}} environments."
+        )
+        frames = extract_frames(call(system, prompt, max_tokens=tokens))
+        if len(frames) >= len(batch):
+            return frames[: len(batch)]
+    raise AppError(
+        HTTPStatus.BAD_GATEWAY,
+        f"Gemini wrote {len(frames)} frames instead of {len(batch)} for slides "
+        f"{batch[0][0]}-{batch[-1][0]}. Try generating again.",
+    )
+
+
+# --------------------------------------------------------------------------- Assembly
+
+_LATEX_SPECIALS = {
+    "\\": r"\textbackslash{}",
+    "&": r"\&",
+    "%": r"\%",
+    "$": r"\$",
+    "#": r"\#",
+    "_": r"\_",
+    "{": r"\{",
+    "}": r"\}",
+    "~": r"\textasciitilde{}",
+    "^": r"\textasciicircum{}",
+}
+
+
+def latex_escape(text: str) -> str:
+    """Escape plain text for use inside LaTeX."""
+    return "".join(_LATEX_SPECIALS.get(ch, ch) for ch in text)
+
+
+def _short_title(title: str) -> str:
+    """Footer title: the part before a colon, limited to a few words so it fits the footline."""
+    short = re.split(r"\s*[:–—|]\s*|\s+-\s+", title, maxsplit=1)[0].strip() or title
+    words = short.split()
+    return " ".join(words[:5]) if len(words) > 5 else short
+
+
+def assemble_document(plan: dict, frames: list[str]) -> str:
+    """Stitch the generated frames under a fixed preamble and title slide."""
+    title = latex_escape(plan["title"])
+    preamble = [
+        r"\documentclass[aspectratio=169,11pt]{beamer}",
+        r"\usetheme{Madrid}",
+        r"\usepackage[utf8]{inputenc}",
+        r"\usepackage[T1]{fontenc}",
+        r"\usepackage{lmodern}",
+        r"\usepackage{amsmath,amssymb}",
+        r"\usepackage{booktabs}",
+        r"\usepackage{graphicx}",
+        r"\setbeamertemplate{navigation symbols}{}",
+        r"\setbeamertemplate{itemize items}[circle]",
+        r"\setbeamerfont{frametitle}{size=\large}",
+        rf"\title[{latex_escape(_short_title(plan['title']))}]{{{title}}}",
+    ]
+    if plan.get("subtitle"):
+        preamble.append(rf"\subtitle{{{latex_escape(plan['subtitle'])}}}")
+    preamble += [r"\author{}", r"\date{\today}", ""]
+    body = [r"\begin{document}", "", "\\begin{frame}\n  \\titlepage\n\\end{frame}", ""]
+    for frame in frames:
+        body += [frame, ""]
+    body.append(r"\end{document}")
+    return "\n".join(preamble + body) + "\n"
+
+
+def generate_latex(
+    brief: object,
+    slide_count: object,
+    include_images: bool = False,
+    urlopen_fn: Callable | None = None,
+    sleep_fn: Callable | None = None,
+) -> str:
+    """Generate a complete, content-rich Beamer document with exactly `slide_count` frames."""
+    brief = validate_request(brief, slide_count)
+
+    def call(system: str, user: str, **kwargs) -> str:
+        return call_gemini(system, user, urlopen_fn=urlopen_fn, sleep_fn=sleep_fn, **kwargs)
+
+    plan = plan_deck(brief, slide_count - 1, call)
+    numbered = list(enumerate(plan["slides"], 2))
+    batches = [numbered[i : i + BATCH_SIZE] for i in range(0, len(numbered), BATCH_SIZE)]
+    with ThreadPoolExecutor(max_workers=min(MAX_PARALLEL_CALLS, len(batches))) as pool:
+        results = list(pool.map(lambda batch: write_batch(plan, batch, include_images, call), batches))
+    frames = [frame for batch_frames in results for frame in batch_frames]
+
+    latex = beamer_source(assemble_document(plan, frames))
+    if count_frames(latex) != slide_count:
+        raise AppError(
+            HTTPStatus.BAD_GATEWAY,
+            f"Gemini returned {count_frames(latex)} frames instead of {slide_count}. Try generating again.",
+        )
+    return latex

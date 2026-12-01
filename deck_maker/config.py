@@ -8,8 +8,10 @@ import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
-MAX_PDF = 15 * 1024 * 1024  # 15 MB
-MAX_SLIDES = 30
+MAX_PDF = 60 * 1024 * 1024  # 60 MB
+MIN_SLIDES = 3
+MAX_SLIDES = 100
+MAX_SOURCE = 1024 * 1024  # 1 MB of Beamer source
 PPTX_TYPE = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_PORT = 3000
@@ -119,4 +121,6 @@ def settings() -> dict:
         "renderer": renderer,
         "clsi": bool(os.getenv("OVERLEAF_CLSI_URL")),
         "images": True,
+        "minSlides": MIN_SLIDES,
+        "maxSlides": MAX_SLIDES,
     }

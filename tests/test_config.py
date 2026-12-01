@@ -11,8 +11,9 @@ class ConfigTests(unittest.TestCase):
     def test_constants(self):
         self.assertTrue(config.ROOT.is_dir())
         self.assertTrue(config.PUBLIC.is_dir())
-        self.assertEqual(config.MAX_PDF, 15 * 1024 * 1024)
-        self.assertEqual(config.MAX_SLIDES, 30)
+        self.assertEqual(config.MAX_PDF, 60 * 1024 * 1024)
+        self.assertEqual(config.MIN_SLIDES, 3)
+        self.assertEqual(config.MAX_SLIDES, 100)
         self.assertIn("presentationml", config.PPTX_TYPE)
 
     def test_load_environment(self):
