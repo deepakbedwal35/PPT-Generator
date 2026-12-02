@@ -3,20 +3,45 @@
 from __future__ import annotations
 
 import base64
+import binascii
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import logging
+import posixpath
+from urllib.parse import unquote
 import threading
 
 from deck_maker.compiler import compile_latex
-from deck_maker.config import MAX_PDF, PPTX_TYPE, PUBLIC, settings
+from deck_maker.config import MAX_PDF, MAX_SOURCE_PDF, PPTX_TYPE, PUBLIC, settings
 from deck_maker.converter import convert_pdf
 from deck_maker.exceptions import AppError
-from deck_maker.generator import generate_latex
+from deck_maker.generator import generate_deck
 from deck_maker.image_search import decode_images, encode_images, fetch_slide_images
 
 COMPILE_LOCK = threading.Lock()
+GROUNDED_LIMIT = threading.BoundedSemaphore(2)  # PDF indexing is CPU- and API-heavy
+
+
+def decode_source_pdf(payload: dict) -> tuple[bytes | None, str]:
+    """Optional reference PDF sent as base64 in the generate request."""
+    encoded = payload.get("sourcePdf")
+    if not encoded:
+        return None, ""
+    if not isinstance(encoded, str):
+        raise AppError(HTTPStatus.BAD_REQUEST, "sourcePdf must be a base64 string.")
+    try:
+        data = base64.b64decode(encoded.split(",", 1)[-1], validate=True)
+    except (binascii.Error, ValueError) as error:
+        raise AppError(HTTPStatus.BAD_REQUEST, "sourcePdf is not valid base64.") from error
+    if len(data) > MAX_SOURCE_PDF:
+        raise AppError(
+            HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+            f"Reference PDFs must be {MAX_SOURCE_PDF // (1024 * 1024)} MB or smaller.",
+        )
+    name = payload.get("sourceName")
+    name = name.strip()[:120] if isinstance(name, str) else ""
+    return data, name or "uploaded document"
 CONVERT_LOCK = threading.Lock()
 
 
@@ -75,6 +100,19 @@ class Handler(SimpleHTTPRequestHandler):
         if endpoint.startswith("/api/"):
             self.send_json(404, {"error": "Endpoint not found."})
             return
+        if not (PUBLIC / "index.html").is_file():
+            message = b"The frontend is not built. Run: cd frontend && npm install && npm run build\n"
+            self.send_response(HTTPStatus.SERVICE_UNAVAILABLE)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(message)))
+            self.end_headers()
+            self.wfile.write(message)
+            return
+        # The React app handles its own routes (/source, /privacy, ...): any path without a file
+        # extension that is not a real file gets index.html.
+        relative = unquote(endpoint).lstrip("/")
+        if "." not in posixpath.basename(relative) and not (PUBLIC / relative).is_file():
+            self.path = "/index.html"
         super().do_GET()
 
     def do_POST(self):
@@ -86,16 +124,27 @@ class Handler(SimpleHTTPRequestHandler):
 
             endpoint = self.path.split("?", 1)[0]
             if endpoint == "/api/latex":
-                payload = self.read_json()
+                payload = self.read_json(max_size=MAX_SOURCE_PDF * 4 // 3 + 64 * 1024)
                 include_images = bool(payload.get("includeImages"))
-                latex_source = generate_latex(
-                    payload.get("brief"),
-                    payload.get("slideCount"),
-                    include_images=include_images,
-                )
+                source_pdf, source_name = decode_source_pdf(payload)
+                if source_pdf and not GROUNDED_LIMIT.acquire(blocking=False):
+                    raise AppError(429, "Another PDF-based deck is being generated. Try again shortly.")
+                try:
+                    deck = generate_deck(
+                        payload.get("brief"),
+                        payload.get("slideCount"),
+                        include_images=include_images,
+                        source_pdf=source_pdf,
+                        source_name=source_name,
+                    )
+                finally:
+                    if source_pdf:
+                        GROUNDED_LIMIT.release()
+                latex_source = deck.latex
                 response_data: dict = {"latex": latex_source}
                 if include_images:
-                    images = fetch_slide_images(latex_source)
+                    taken = {int(name[3:].split(".")[0]) for name in deck.images}
+                    images = {**fetch_slide_images(latex_source, skip=taken), **deck.images}
                     if images:
                         response_data["images"] = encode_images(images)
                 self.send_json(HTTPStatus.OK, response_data)

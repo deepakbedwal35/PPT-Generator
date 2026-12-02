@@ -62,7 +62,7 @@ def main():
             result = json.loads(post('/api/latex', {'brief': 'Explain the water cycle to school students. Three concise slides: overview, processes, and recap. Use standard Beamer, no external images.', 'slideCount': 3}))
             source = result['latex']
         else:
-            source = (app.PUBLIC / 'sample.tex').read_text(encoding='utf-8')
+            source = app.SAMPLE_TEX.read_text(encoding='utf-8')
         (output / 'main.tex').write_text(source, encoding='utf-8')
         print('Source ready.', flush=True)
         pdf = post('/api/compile', {'latex': source})

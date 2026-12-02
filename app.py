@@ -36,6 +36,7 @@ from deck_maker.config import (
     PPTX_TYPE,
     PUBLIC,
     ROOT,
+    SAMPLE_TEX,
     executable_path,
     load_environment,
     settings,

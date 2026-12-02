@@ -1,0 +1,72 @@
+[
+  {
+    "id": "classic",
+    "name": "Classic",
+    "description": "Blue title bar and footer with presenter, title and page number.",
+    "latex": [
+      "\\usetheme{Madrid}"
+    ]
+  },
+  {
+    "id": "teal",
+    "name": "Teal",
+    "description": "The Classic layout in a dark teal.",
+    "latex": [
+      "\\usetheme{Madrid}",
+      "\\usecolortheme[RGB={0,102,94}]{structure}"
+    ]
+  },
+  {
+    "id": "crimson",
+    "name": "Crimson",
+    "description": "Dark red title bar with a grey footer.",
+    "latex": [
+      "\\usetheme{CambridgeUS}"
+    ]
+  },
+  {
+    "id": "academic",
+    "name": "Academic",
+    "description": "Serif type and navy accents with a light footer. Suits lectures and theses.",
+    "latex": [
+      "\\usetheme{Boadilla}",
+      "\\usecolortheme[RGB={31,58,96}]{structure}",
+      "\\usefonttheme{serif}"
+    ]
+  },
+  {
+    "id": "minimal",
+    "name": "Minimal",
+    "description": "White slides, charcoal headings and only a page number in the footer.",
+    "latex": [
+      "\\usetheme{default}",
+      "\\usecolortheme[RGB={40,44,52}]{structure}",
+      "\\setbeamercolor{block title}{fg=black!85,bg=black!8}",
+      "\\setbeamercolor{block body}{fg=black,bg=black!3}",
+      "\\setbeamercolor{block title example}{fg=black!85,bg=black!8}",
+      "\\setbeamercolor{block body example}{fg=black,bg=black!3}",
+      "\\setbeamercolor{block title alerted}{fg=white,bg=black!70}",
+      "\\setbeamercolor{block body alerted}{fg=black,bg=black!3}",
+      "\\setbeamertemplate{footline}[frame number]"
+    ]
+  },
+  {
+    "id": "dark",
+    "name": "Dark",
+    "description": "Light text on a charcoal background, for dim rooms and screens.",
+    "latex": [
+      "\\usetheme{default}",
+      "\\definecolor{deckcanvas}{RGB}{28,31,36}",
+      "\\setbeamercolor{background canvas}{bg=deckcanvas}",
+      "\\setbeamercolor{normal text}{fg=white!90!black,bg=deckcanvas}",
+      "\\usecolortheme[RGB={120,196,170}]{structure}",
+      "\\setbeamercolor{block title}{fg=white,bg=white!16!deckcanvas}",
+      "\\setbeamercolor{block body}{fg=white!90!black,bg=white!8!deckcanvas}",
+      "\\setbeamercolor{block title example}{fg=white,bg=white!16!deckcanvas}",
+      "\\setbeamercolor{block body example}{fg=white!90!black,bg=white!8!deckcanvas}",
+      "\\setbeamercolor{block title alerted}{fg=white,bg=red!45!deckcanvas}",
+      "\\setbeamercolor{block body alerted}{fg=white!90!black,bg=white!8!deckcanvas}",
+      "\\setbeamertemplate{footline}[frame number]"
+    ]
+  }
+]

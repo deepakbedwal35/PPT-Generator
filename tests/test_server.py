@@ -4,6 +4,7 @@ import unittest
 import urllib.error
 import urllib.request
 
+from deck_maker.config import PUBLIC
 from deck_maker.server import Handler, ThreadingHTTPServer
 
 
@@ -33,6 +34,17 @@ class ServerTests(unittest.TestCase):
             urllib.request.urlopen(f"{self.url}/api/nonexistent")
         self.assertEqual(ctx.exception.code, 404)
 
+    @unittest.skipUnless((PUBLIC / "index.html").is_file(), "frontend not built")
+    def test_spa_routes_serve_index(self):
+        for path in ("/", "/privacy", "/terms", "/source", "/unknown-page"):
+            with urllib.request.urlopen(f"{self.url}{path}") as response:
+                self.assertEqual(response.status, 200)
+                self.assertIn(b'<div id="root">', response.read())
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(f"{self.url}/missing-file.png")
+        self.assertEqual(ctx.exception.code, 404)
+
+    @unittest.skipUnless((PUBLIC / "index.html").is_file(), "frontend not built")
     def test_static_sample_tex(self):
         with urllib.request.urlopen(f"{self.url}/sample.tex") as response:
             self.assertEqual(response.status, 200)

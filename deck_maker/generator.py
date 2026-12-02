@@ -13,6 +13,7 @@ Generation runs in two stages so that decks are content-rich and can be any leng
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from http import HTTPStatus
 import json
 import os
@@ -23,6 +24,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import quote
 
+from deck_maker import rag
 from deck_maker.compiler import beamer_source
 from deck_maker.config import DEFAULT_MODEL, MAX_SLIDES, MIN_SLIDES
 from deck_maker.exceptions import AppError
@@ -179,6 +181,32 @@ Agenda and summary slides always use "".
 """
 
 
+GROUNDED_PLANNER_INSTRUCTIONS = """
+SOURCE DOCUMENT MODE (overrides the rules above where they conflict):
+- The message includes passages from the user's own document, each labelled [chunk: <id>] (page N).
+- Build the plan ONLY from these passages. Every key point, detail, example, formula and number must
+  come from them. Do not add outside facts, even well-known ones. Follow the document's own structure,
+  terminology and notation.
+- Add to every slide a "sources" array listing the 1-4 chunk ids the slide is based on, copied exactly
+  from the labels (e.g. "p12_c3"). Agenda slides use []. Never invent chunk ids.
+- Add a top-level boolean "covered": false if the passages do not actually address the requested
+  topic (then the slides may be empty), otherwise true.
+- If the passages are thin for the requested slide count, go deeper on what they do contain
+  (definitions, steps, examples, comparisons found in the text) instead of inventing material.
+- "image" phrases may still name the literal subject of a slide.
+"""
+
+
+FIGURE_PLANNER_INSTRUCTIONS = """
+FIGURES FROM THE DOCUMENT:
+- The message also lists figures from the user's document, labelled [figure: <id>] with page and caption.
+- When one of them directly illustrates a slide (same page range or matching caption), set that slide's
+  "figure" to its id (e.g. "fig3") and "image" to "". Use each figure at most once, never on agenda or
+  summary slides, and never invent ids. Other slides use "figure": "".
+- Prefer the document's own figures over "image" search phrases.
+"""
+
+
 def _clean_json(text: str) -> str:
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*", "", text)
@@ -205,28 +233,55 @@ def _parse_plan(text: str) -> dict:
                 "key_points": [str(p).strip() for p in points if str(p).strip()] if isinstance(points, list) else [],
                 "detail": str(slide.get("detail", "") or "").strip(),
                 "image": str(slide.get("image", "") or "").strip(),
+                "sources": [str(s).strip() for s in slide.get("sources") or [] if str(s).strip()]
+                if isinstance(slide.get("sources"), list)
+                else [],
+                "figure": str(slide.get("figure", "") or "").strip(),
             }
         )
     plan["slides"] = slides
+    plan["covered"] = plan.get("covered") is not False
     for key in ("title", "subtitle", "audience", "objective", "refined_brief"):
         plan[key] = str(plan.get(key, "") or "").strip()
     return plan
 
 
-def plan_deck(brief: str, content_slides: int, call: Callable[..., str]) -> dict:
-    """Stage 1: turn the raw topic into a refined brief and a slide-by-slide outline."""
+def plan_deck(
+    brief: str,
+    content_slides: int,
+    call: Callable[..., str],
+    context: list[rag.Chunk] | None = None,
+    figures: list[rag.Figure] | None = None,
+) -> dict:
+    """Stage 1: turn the raw topic into a refined brief and a slide-by-slide outline.
+
+    With `context` (passages retrieved from the user's PDF) the plan is built only from those
+    passages and every slide lists the chunk ids it draws on. With `figures` (images from that
+    PDF) the planner may assign a figure to a slide."""
+    system = PLANNER_INSTRUCTIONS + (GROUNDED_PLANNER_INSTRUCTIONS if context is not None else "")
+    if figures:
+        system += FIGURE_PLANNER_INSTRUCTIONS
     user = (
         f"Number of content slides required in the slides array: {content_slides}\n\n"
         f"User's presentation request:\n{brief}"
     )
+    if context is not None:
+        user += f"\n\nPASSAGES FROM THE USER'S DOCUMENT:\n\n{rag.format_context(context)}"
+    if figures:
+        user += f"\n\nFIGURES IN THE USER'S DOCUMENT:\n{rag.format_figures(figures)}"
     tokens = min(60000, 2000 + content_slides * 450)
-    plan = _parse_plan(call(PLANNER_INSTRUCTIONS, user, json_output=True, max_tokens=tokens))
+    plan = _parse_plan(call(system, user, json_output=True, max_tokens=tokens))
+    if context is not None and not plan["covered"]:
+        raise AppError(
+            HTTPStatus.UNPROCESSABLE_ENTITY,
+            "The uploaded PDF does not seem to cover this topic. Check the topic or upload a different document.",
+        )
     if len(plan["slides"]) < content_slides:
         retry_user = user + (
             f"\n\nYour previous plan had {len(plan['slides'])} slides. It MUST have exactly {content_slides}. "
             "Add more distinct, deeper sub-topics to reach the count."
         )
-        plan = _parse_plan(call(PLANNER_INSTRUCTIONS, retry_user, json_output=True, max_tokens=tokens))
+        plan = _parse_plan(call(system, retry_user, json_output=True, max_tokens=tokens))
         if len(plan["slides"]) < content_slides:
             raise AppError(
                 HTTPStatus.BAD_GATEWAY,
@@ -237,7 +292,28 @@ def plan_deck(brief: str, content_slides: int, call: Callable[..., str]) -> dict
         plan["slides"] = plan["slides"][: content_slides - 1] + plan["slides"][-1:]
     if not plan["title"]:
         plan["title"] = brief.splitlines()[0][:80]
+    if context is not None:
+        allowed = [chunk.chunk_id for chunk in context]
+        for slide in plan["slides"]:
+            slide["sources"] = rag.verify_citations(slide["sources"], allowed)
+    else:
+        for slide in plan["slides"]:
+            slide["sources"] = []
+    _attach_figures(plan, figures or [])
     return plan
+
+
+def _attach_figures(plan: dict, figures: list[rag.Figure]) -> None:
+    """Keep only real, unused figure ids; a slide with a figure gets the image layout."""
+    by_id = {f.figure_id: f for f in figures}
+    used: set[str] = set()
+    for slide in plan["slides"]:
+        figure = by_id.get(slide["figure"])
+        if figure is None or figure.figure_id in used or slide["layout"] in ("agenda", "summary"):
+            slide["figure"] = ""
+            continue
+        used.add(figure.figure_id)
+        slide["image"] = figure.caption[:80] or f"figure from page {figure.page}"
 
 
 # --------------------------------------------------------------------------- Stage 2: write
@@ -295,16 +371,28 @@ IMAGES
 - Slides without an "image" phrase must NOT use \includegraphics.
 """
 
+GROUNDED_WRITER_INSTRUCTIONS = r"""
+SOURCE DOCUMENT MODE
+- Each FRAME comes with SOURCE EXCERPTS from the user's document. Base every fact, number, definition,
+  formula and example on those excerpts. You may rephrase, simplify and explain, but do not add facts,
+  figures or examples that are not in the excerpts.
+- Keep the document's terminology and notation. Do not mention chunk ids or page numbers: source
+  references are added to each slide automatically.
+"""
+
 NO_IMAGE_INSTRUCTIONS = "\nDo not use \\includegraphics, external files, external fonts or network resources.\n"
 
 
-def _slide_spec(number: int, slide: dict, include_images: bool) -> str:
+def _slide_spec(number: int, slide: dict, include_images: bool, excerpts: list[rag.Chunk] | None = None) -> str:
     lines = [f"FRAME {number}: {slide['title']}", f"  layout: {slide['layout']}"]
     lines += [f"  - {point}" for point in slide["key_points"]]
     if slide["detail"]:
         lines.append(f"  detail to include: {slide['detail']}")
     if include_images and slide["image"]:
         lines.append(f"  image: {slide['image']}  (use img{number})")
+    if excerpts:
+        lines.append("  SOURCE EXCERPTS for this frame:")
+        lines += [f'    (page {c.page}) "{c.text}"' for c in excerpts]
     return "\n".join(lines)
 
 
@@ -385,11 +473,21 @@ def _resize_frame(frame: str) -> str:
 
 
 def write_batch(
-    plan: dict, batch: list[tuple[int, dict]], include_images: bool, call: Callable[..., str]
+    plan: dict,
+    batch: list[tuple[int, dict]],
+    include_images: bool,
+    call: Callable[..., str],
+    excerpts: dict[int, list[rag.Chunk]] | None = None,
 ) -> list[str]:
-    """Stage 2: write the frames for one batch of planned slides."""
+    """Stage 2: write the frames for one batch of planned slides.
+
+    `excerpts` maps frame numbers to the document passages that frame must be written from."""
     system = WRITER_INSTRUCTIONS + (IMAGE_INSTRUCTIONS if include_images else NO_IMAGE_INSTRUCTIONS)
-    specs = "\n\n".join(_slide_spec(n, slide, include_images) for n, slide in batch)
+    if excerpts is not None:
+        system += GROUNDED_WRITER_INSTRUCTIONS
+    specs = "\n\n".join(
+        _slide_spec(n, slide, include_images, (excerpts or {}).get(n)) for n, slide in batch
+    )
     user = (
         f"{_deck_context(plan)}\n\n"
         f"Write exactly {len(batch)} frames, one for each slide below, in this order:\n\n{specs}"
@@ -439,7 +537,7 @@ def _short_title(title: str) -> str:
     return " ".join(words[:5]) if len(words) > 5 else short
 
 
-def assemble_document(plan: dict, frames: list[str]) -> str:
+def assemble_document(plan: dict, frames: list[str], source_name: str = "") -> str:
     """Stitch the generated frames under a fixed preamble and title slide."""
     title = latex_escape(plan["title"])
     preamble = [
@@ -458,7 +556,10 @@ def assemble_document(plan: dict, frames: list[str]) -> str:
     ]
     if plan.get("subtitle"):
         preamble.append(rf"\subtitle{{{latex_escape(plan['subtitle'])}}}")
-    preamble += [r"\author{}", r"\date{\today}", ""]
+    preamble.append(r"\author{}")
+    if source_name:
+        preamble.append(rf"\institute[]{{Based on: {latex_escape(source_name)}}}")
+    preamble += [r"\date{\today}", ""]
     body = [r"\begin{document}", "", "\\begin{frame}\n  \\titlepage\n\\end{frame}", ""]
     for frame in frames:
         body += [frame, ""]
@@ -466,30 +567,118 @@ def assemble_document(plan: dict, frames: list[str]) -> str:
     return "\n".join(preamble + body) + "\n"
 
 
-def generate_latex(
+# --------------------------------------------------------------------------- Grounding
+
+PLAN_CONTEXT_LIMIT = 60  # passages the planner sees (about 70k characters at most)
+SLIDE_EXCERPTS = 5  # passages each slide is written from
+
+
+def planning_context(index: rag.DocumentIndex, brief: str, content_slides: int) -> list[rag.Chunk]:
+    """Passages for the planner: the whole document when it is short, else the best matches for
+    the topic (each line of a multi-line brief is searched too, for coverage)."""
+    limit = min(PLAN_CONTEXT_LIMIT, 15 + 3 * content_slides)
+    if len(index.chunks) <= limit:
+        return list(index.chunks)
+    queries = [brief] + [line.strip() for line in brief.splitlines() if len(line.strip()) > 3][1:6]
+    return index.gather(queries, limit, per_query=limit)
+
+
+def slide_excerpts(index: rag.DocumentIndex, slides: list[tuple[int, dict]]) -> dict[int, list[rag.Chunk]]:
+    """For each slide, the passages the planner cited plus the best fresh matches for its content."""
+    queries = [f"{slide['title']}. " + " ".join(slide["key_points"]) for _, slide in slides]
+    hits = index.search_many(queries, SLIDE_EXCERPTS)
+    result = {}
+    for (number, slide), found in zip(slides, hits):
+        chosen = {cid: index.by_id[cid] for cid in slide["sources"] if cid in index.by_id}
+        for chunk in found:
+            if len(chosen) >= SLIDE_EXCERPTS:
+                break
+            chosen.setdefault(chunk.chunk_id, chunk)
+        result[number] = list(chosen.values())
+    return result
+
+
+def add_source_footer(frame: str, label: str) -> str:
+    """Append a small 'Source: pp. 3-5' line at the bottom of a frame."""
+    if not label:
+        return frame
+    note = f"\n  \\par\\vfill{{\\tiny\\color{{gray}} Source: {latex_escape(label).replace('–', '--')}}}\n"
+    end = frame.rfind("\\end{frame}")
+    return frame[:end].rstrip() + note + frame[end:]
+
+
+def _source_label(
+    index: rag.DocumentIndex, slide: dict, excerpts: list[rag.Chunk], figure: rag.Figure | None = None
+) -> str:
+    if slide["layout"] in ("agenda", "summary"):
+        return ""
+    cited = [index.by_id[cid] for cid in slide["sources"] if cid in index.by_id]
+    pages = [chunk.page for chunk in (cited or excerpts[:2])] + ([figure.page] if figure else [])
+    return rag.page_label(pages)
+
+
+@dataclass
+class Deck:
+    latex: str
+    images: dict[str, bytes] = field(default_factory=dict)  # e.g. {"img4.png": <figure from the PDF>}
+
+
+def generate_latex(*args, **kwargs) -> str:
+    """Generate a complete Beamer document (see generate_deck); returns only the LaTeX."""
+    return generate_deck(*args, **kwargs).latex
+
+
+def generate_deck(
     brief: object,
     slide_count: object,
     include_images: bool = False,
     urlopen_fn: Callable | None = None,
     sleep_fn: Callable | None = None,
-) -> str:
-    """Generate a complete, content-rich Beamer document with exactly `slide_count` frames."""
+    source_pdf: bytes | None = None,
+    source_name: str = "",
+    index: rag.DocumentIndex | None = None,
+) -> Deck:
+    """Generate a complete, content-rich Beamer document with exactly `slide_count` frames.
+
+    With `source_pdf` (or a prebuilt `index`) the deck is grounded in that document: the topic
+    is retrieved from it, slides are written only from retrieved passages, and each slide shows
+    the pages it came from. With images on, the document's own figures are placed on matching
+    slides and returned in `Deck.images`; other image slides are left for web search."""
     brief = validate_request(brief, slide_count)
 
     def call(system: str, user: str, **kwargs) -> str:
         return call_gemini(system, user, urlopen_fn=urlopen_fn, sleep_fn=sleep_fn, **kwargs)
 
-    plan = plan_deck(brief, slide_count - 1, call)
+    if index is None and source_pdf:
+        index = rag.build_index(source_pdf)
+
+    context = planning_context(index, brief, slide_count - 1) if index else None
+    if context is not None and not context:
+        raise AppError(
+            HTTPStatus.UNPROCESSABLE_ENTITY,
+            "Nothing in the uploaded PDF matches this topic. Check the topic or upload a different document.",
+        )
+    figures = index.figures() if index and include_images else []
+    plan = plan_deck(brief, slide_count - 1, call, context, figures)
     numbered = list(enumerate(plan["slides"], 2))
+    figure_by_id = {f.figure_id: f for f in figures}
+    slide_figures = {n: figure_by_id[s["figure"]] for n, s in numbered if s["figure"] in figure_by_id}
+    excerpts = slide_excerpts(index, numbered) if index else None
     batches = [numbered[i : i + BATCH_SIZE] for i in range(0, len(numbered), BATCH_SIZE)]
     with ThreadPoolExecutor(max_workers=min(MAX_PARALLEL_CALLS, len(batches))) as pool:
-        results = list(pool.map(lambda batch: write_batch(plan, batch, include_images, call), batches))
+        results = list(pool.map(lambda batch: write_batch(plan, batch, include_images, call, excerpts), batches))
     frames = [frame for batch_frames in results for frame in batch_frames]
+    if index:
+        frames = [
+            add_source_footer(frame, _source_label(index, slide, excerpts[number], slide_figures.get(number)))
+            for frame, (number, slide) in zip(frames, numbered)
+        ]
 
-    latex = beamer_source(assemble_document(plan, frames))
+    latex = beamer_source(assemble_document(plan, frames, source_name if index else ""))
     if count_frames(latex) != slide_count:
         raise AppError(
             HTTPStatus.BAD_GATEWAY,
             f"Gemini returned {count_frames(latex)} frames instead of {slide_count}. Try generating again.",
         )
-    return latex
+    images = {f"img{number}.png": figure.data for number, figure in slide_figures.items()}
+    return Deck(latex, images)

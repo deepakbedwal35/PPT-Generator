@@ -12,6 +12,7 @@ from deck_maker.config import (
     MAX_SLIDES,
     PPTX_TYPE,
     PUBLIC,
+    SAMPLE_TEX,
     ROOT,
     executable_path,
     load_environment,
@@ -25,7 +26,7 @@ from deck_maker.compiler import (
 )
 from deck_maker.converter import convert_pdf, ensure_pdf
 from deck_maker.exceptions import AppError
-from deck_maker.generator import generate_latex
+from deck_maker.generator import generate_deck, generate_latex
 from deck_maker.image_search import fetch_slide_images
 from deck_maker.pptx_builder import content_types, png_dimensions, pptx_from_images
 from deck_maker.server import (
@@ -46,6 +47,7 @@ __all__ = [
     "MAX_SLIDES",
     "PPTX_TYPE",
     "PUBLIC",
+    "SAMPLE_TEX",
     "ROOT",
     "beamer_source",
     "compile_latex",
@@ -57,6 +59,7 @@ __all__ = [
     "ensure_pdf",
     "executable_path",
     "fetch_slide_images",
+    "generate_deck",
     "generate_latex",
     "load_environment",
     "png_dimensions",

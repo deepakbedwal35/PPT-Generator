@@ -1,6 +1,6 @@
 # Python Beamer Deck Maker
 
-A modular, zero-pip-dependency local web application that converts presentation briefs into professional PowerPoint presentations via Gemini AI, LaTeX Beamer, and Poppler.
+A local web application that turns a topic, or your own PDF, into a LaTeX Beamer deck and a PowerPoint file, using Gemini, LaTeX and Poppler.
 
 ```
 Presentation Brief ──▶ Gemini AI ──▶ Beamer LaTeX (.tex) ──▶ pdflatex / CLSI ──▶ PDF
@@ -8,23 +8,43 @@ Presentation Brief ──▶ Gemini AI ──▶ Beamer LaTeX (.tex) ──▶ p
 Download (.pptx, .pdf, .tex) ◀── OpenXML PPTX Builder ◀── Poppler (pdftoppm) ◀────┘
 ```
 
-The backend is built strictly using **Python's standard library** (`http.server`, `urllib`, `subprocess`, `zipfile`). The frontend is built with vanilla HTML5, CSS3, and modern JavaScript—requiring **no Node.js, npm, or build tools**.
+- **Backend:** Python standard library only (`http.server`, `urllib`, `subprocess`, `zipfile`). No pip packages.
+- **Frontend:** React, Tailwind CSS and JavaScript in `frontend/`, built with Vite. Node.js is needed to build it; once built, the Python server serves it and Node is not needed to run the app.
+
+**Quick start:** see [Run on your machine](#run-on-your-machine). For normal use you start **one** server.
 
 ---
 
 ## Table of Contents
 
-- [How It Works](#how-it-works)
-  - [Workflow Diagram](#workflow-diagram)
-  - [Pipeline Breakdown](#pipeline-breakdown)
-- [Project Architecture & Modular Structure](#project-architecture--modular-structure)
-- [Requirements & Prerequisites](#requirements--prerequisites)
-  - [Runtime Requirements](#runtime-requirements)
-  - [System Binaries by Operating System](#system-binaries-by-operating-system)
-- [Quickstart & Installation](#quickstart--installation)
-- [Configuration](#configuration)
-- [HTTP API Reference](#http-api-reference)
-- [Testing & Verification](#testing--verification)
+- [Python Beamer Deck Maker](#python-beamer-deck-maker)
+  - [Table of Contents](#table-of-contents)
+  - [How It Works](#how-it-works)
+    - [Workflow Diagram](#workflow-diagram)
+    - [Pipeline Breakdown](#pipeline-breakdown)
+    - [Decks from your own PDF (RAG)](#decks-from-your-own-pdf-rag)
+  - [Project Architecture \& Modular Structure](#project-architecture--modular-structure)
+  - [Requirements \& Prerequisites](#requirements--prerequisites)
+    - [Runtime Requirements](#runtime-requirements)
+    - [System Binaries by Operating System](#system-binaries-by-operating-system)
+      - [macOS](#macos)
+      - [Ubuntu / Debian Linux](#ubuntu--debian-linux)
+      - [Windows](#windows)
+  - [Run on your machine](#run-on-your-machine)
+    - [How many servers?](#how-many-servers)
+    - [Option A: normal use (one server)](#option-a-normal-use-one-server)
+    - [Option B: editing the frontend (two servers)](#option-b-editing-the-frontend-two-servers)
+    - [Troubleshooting](#troubleshooting)
+  - [Themes](#themes)
+  - [Before going live](#before-going-live)
+  - [Configuration](#configuration)
+  - [HTTP API Reference](#http-api-reference)
+    - [`GET /api/config`](#get-apiconfig)
+    - [`POST /api/latex`](#post-apilatex)
+    - [`POST /api/compile`](#post-apicompile)
+    - [`POST /api/pptx`](#post-apipptx)
+  - [Testing \& Verification](#testing--verification)
+    - [End-to-End Workflow Verification](#end-to-end-workflow-verification)
 
 ---
 
@@ -82,14 +102,36 @@ flowchart TD
    - Builds a compliant ECMA-376 OpenXML PowerPoint (`.pptx`) ZIP package entirely in memory using Python's standard `zipfile` module.
    - Dynamically calculates slide dimensions in EMUs (English Metric Units) to prevent image distortion, perfectly centering slides across widescreen (16:9) and standard aspect ratios.
 
-5. **Local Web Interface (`deck_maker.server` & `public/`)**:
-   - Serves an interactive three-step workflow (Brief -> Source Editor -> Interactive Preview & Export).
-   - Provides features to:
-     - **Load example**: Test a 3-slide sample without needing an API key.
-     - **Import PDF**: Convert any existing unencrypted PDF (up to 60 MB / 100 pages) into a PowerPoint presentation.
-     - **Open in Overleaf**: One-click form submission into Overleaf's web editor.
+5. **Web interface (`frontend/`, served by `deck_maker.server`)**: a React app with separate pages.
+   - **Create** (`/`): topic or brief, optional reference PDF, slide count, images, and a theme picker with sample slides for each theme.
+   - **Source** (`/source`): edit the Beamer LaTeX, load the example, switch theme, build slides, save `.tex` or open in Overleaf.
+   - **Slides** (`/slides`): slide viewer (arrow keys work), PowerPoint and PDF downloads, and rebuilding after a theme change.
+   - **Import PDF** (`/import`): convert any unencrypted PDF (up to 60 MB / 100 pages) to PowerPoint.
+   - **Privacy policy** (`/privacy`) and **Terms and conditions** (`/terms`).
 
 ---
+
+### Decks from your own PDF (RAG)
+
+Attach a **Reference PDF** next to the topic and the deck is built only from that document:
+
+```
+PDF ──▶ pdftotext (page by page) ──▶ page-aware chunks (p12_c3) ──▶ BM25 + Gemini embeddings
+                                                                          │
+slides with "Source: pp. 12–13" ◀── writer (per-slide excerpts) ◀── planner (topic passages) ◀── hybrid search + RRF
+```
+
+1. **Extract**: Poppler's `pdftotext` reads each page separately, so every chunk knows its page.
+2. **Chunk**: a recursive splitter (paragraph → line → sentence → word), 1,200 characters with 200 overlap. Chunks never cross pages; ids look like `p12_c3`.
+3. **Index**: a pure-Python BM25 index plus Gemini embeddings (`gemini-embedding-001`, 768 dims), kept in memory. If embeddings fail, search uses BM25 only. The last 4 documents are cached by content hash, so regenerating doesn't re-embed.
+4. **Retrieve for planning**: short documents go to the planner whole. Longer ones are searched for the topic with hybrid search, fused with Reciprocal Rank Fusion, and the passages are passed back in document order.
+5. **Plan**: the planner may only use those passages. Each slide lists the chunk ids it relies on, and ids the model invented are removed. If the document doesn't cover the topic, the request fails with HTTP 422 instead of producing an unsupported deck.
+6. **Write**: each slide gets a fresh search on its own title and key points, combined with the planner's cited chunks. The writer uses only these excerpts, and a `Source: pp. …` footer is added in code.
+7. **Figures** (when *Include images* is on): Poppler's `pdfimages` lists the PDF's embedded images. Masks, icons smaller than 150 px, banners wider than 5:1, and logos repeated on 3 or more pages are skipped. Each kept figure is paired with its caption ("Figure 2.1: …") from the page text. The planner sees the list and assigns a figure to a slide where it helps, each figure at most once. Those slides use the original figure, and its page is added to the footer. Slides without a matching figure fall back to Wikimedia search.
+
+   Limitation: only embedded raster images are found. Diagrams drawn as vector graphics in the PDF are not extracted.
+
+The package is `deck_maker/rag/`. It is adapted from the QueryDocAI pipeline, with Qdrant, sentence-transformers, PyMuPDF and LangChain replaced so the app still needs no pip packages.
 
 ## Project Architecture & Modular Structure
 
@@ -112,13 +154,38 @@ deck/
 │   ├── compiler.py             # LaTeX validation, pdflatex subprocess & CLSI
 │   ├── pptx_builder.py         # Pure-Python OpenXML PPTX generation from PNGs
 │   ├── converter.py            # Poppler rasterization & preview conversion
+│   ├── rag/                    # Retrieval over a reference PDF
+│   │   ├── __init__.py         # build_index() + per-document cache
+│   │   ├── extract.py          # PDF -> pages (pdftotext)
+│   │   ├── chunker.py          # Recursive, page-aware chunking
+│   │   ├── bm25.py             # Pure-Python Okapi BM25
+│   │   ├── embeddings.py       # Gemini embedding API (optional dense vectors)
+│   │   ├── figures.py          # Embedded figures + captions (pdfimages)
+│   │   ├── retriever.py        # DocumentIndex: hybrid search + RRF
+│   │   └── grounding.py        # Context formatting, citation checks, page labels
 │   └── server.py               # HTTP request routing, security headers & concurrency locks
 │
-├── public/                     # Static web frontend
-│   ├── index.html              # Clean single-page application markup
-│   ├── app.css                 # Responsive stylesheet
-│   ├── app.js                  # Asynchronous client controller
-│   └── sample.tex              # Default 3-slide Beamer template
+├── frontend/                   # React + Tailwind web app (Vite)
+│   ├── index.html              # HTML shell, favicon links
+│   ├── vite.config.js          # Dev server proxy to the Python API, build settings
+│   ├── public/
+│   │   ├── sample.tex          # 3-slide example deck ("Load example")
+│   │   ├── favicon.svg, favicon-32.png, apple-touch-icon.png
+│   │   └── theme-previews/     # Rendered sample slides for each theme
+│   ├── src/
+│   │   ├── main.jsx, App.jsx   # Entry point and routes
+│   │   ├── site.js             # Site name, domain, operator, contact email
+│   │   ├── state/DeckContext.jsx  # Shared state and API calls
+│   │   ├── lib/                # API helpers, themes.json, applyTheme.js (+ tests)
+│   │   ├── components/         # Layout, theme picker, status bar, legal page parts
+│   │   └── pages/              # Create, Source, Slides, Import, Privacy, Terms, 404
+│   ├── scripts/
+│   │   ├── check-copy.mjs      # Fails the build on banned copy/styles (runs before build)
+│   │   └── launch-check.mjs    # Pre-launch checklist
+│   └── dist/                   # Built app served by Python (generated, not committed)
+│
+├── scripts/
+│   └── render_theme_previews.py  # Regenerates frontend/public/theme-previews/
 │
 └── tests/                      # Modular unit test suite
     ├── __init__.py
@@ -127,6 +194,7 @@ deck/
     ├── test_generator.py       # Prompt validation and frame count retry tests
     ├── test_pptx.py            # OpenXML PPTX structure and dimension tests
     ├── test_converter.py       # PDF validation tests
+    ├── test_rag.py             # Extraction, chunking, retrieval and grounded generation tests
     └── test_server.py          # HTTP routing and security tests
 ```
 
@@ -135,12 +203,12 @@ deck/
 ## Requirements & Prerequisites
 
 ### Runtime Requirements
-- **Python >= 3.10**
-- **Zero Python pip dependencies**: The application uses only Python standard library modules (`http.server`, `urllib`, `subprocess`, `json`, `zipfile`, etc.).
+- **Python 3.10 or newer.** No pip packages: the backend uses only the standard library.
+- **Node.js 20.19 or newer (or 22.12+)** with npm, to install and build the frontend. Check with `node -v`.
 
 ### System Binaries by Operating System
 
-To compile LaTeX and render previews to PowerPoint, install `pdflatex` and `pdftoppm`:
+To compile LaTeX and render previews to PowerPoint, install `pdflatex` and Poppler. Poppler also provides `pdftotext` and `pdfimages`, used for reference PDFs and their figures.
 
 #### macOS
 ```bash
@@ -169,58 +237,120 @@ sudo apt install -y texlive-latex-recommended texlive-latex-extra poppler-utils
 
 ---
 
-## Quickstart & Installation
+## Run on your machine
 
-1. **Clone or navigate to the workspace**:
+### How many servers?
+
+| What you want | Servers to start | Open |
+|---|---|---|
+| **Use the app** | **1**: `python app.py` (serves the built frontend and the API) | http://127.0.0.1:3000 |
+| **Change the React code** with live reload | **2**: `python app.py` (API) **and** `npm run dev` (frontend) | http://127.0.0.1:5173 |
+
+Nothing else is needed: no database, no Docker and no separate RAG or vector server. PDF search runs inside the Python server.
+
+### One-time setup
+
+1. **Install the tools** for your OS (see [System Binaries](#system-binaries-by-operating-system)), plus Python 3.10+ and Node.js 20.19+.
+
+2. **Create your `.env`** in the project root and add your Gemini API key:
    ```bash
    cd deck
-   ```
-
-2. **Configure your environment**:
-   ```bash
-   # Create .env from the template if it does not already exist
    cp .env.example .env
    ```
-   Open `.env` and configure your `GEMINI_API_KEY`:
    ```dotenv
-   PORT=3000
    GEMINI_API_KEY=your_gemini_api_key_here
-   GEMINI_MODEL=gemini-3.5-flash-lite
-   LATEX_COMMAND=pdflatex
-   LATEX_TIMEOUT_MS=180000
-   PDFTOPPM_PATH=
-   OVERLEAF_CLSI_URL=
    ```
+   Without a key the app still runs: you can paste Beamer source, build it and convert PDFs. Only generating decks needs the key.
 
-3. **Check tool availability**:
-   Verify that your LaTeX compiler, Poppler renderer, and Gemini API key are detected:
+3. **Check that the tools are found**:
    ```bash
    python app.py --check
-   # Or using the package runner:
-   python -m deck_maker --check
    ```
-   Expected output:
-   ```json
-   {
-     "generate": true,
-     "compile": true,
-     "render": true,
-     "model": "gemini-3.5-flash-lite",
-     "compiler": "/Library/TeX/texbin/pdflatex",
-     "renderer": "/opt/homebrew/bin/pdftoppm",
-     "clsi": false
-   }
-   ```
+   `generate`, `compile`, `render` and `sourcePdf` should all be `true`.
 
-4. **Start the application**:
+4. **Install the frontend packages** (once, and again whenever `frontend/package.json` changes):
    ```bash
-   python app.py
-   # Or specify a custom port:
-   python app.py --port 3000
+   cd frontend
+   npm install
+   cd ..
    ```
 
-5. **Open in browser**:
-   Navigate to [http://127.0.0.1:3000](http://127.0.0.1:3000).
+### Option A: normal use (one server)
+
+```bash
+# 1. Build the frontend (repeat whenever files in frontend/ change)
+cd frontend
+npm run build
+cd ..
+
+# 2. Start the app
+python app.py
+```
+
+Open **http://127.0.0.1:3000**. Stop the server with `Ctrl+C`.
+
+To use another port, run `python app.py --port 3100` or set `PORT=3100` in `.env`.
+
+### Option B: editing the frontend (two servers)
+
+Open two terminal windows in the project folder.
+
+**Terminal 1, the API:**
+```bash
+python app.py
+```
+
+**Terminal 2, the frontend with live reload:**
+```bash
+cd frontend
+npm run dev
+```
+
+Open **http://127.0.0.1:5173** (the address Vite prints). Changes in `frontend/src` show up immediately. Vite forwards every `/api/...` request to the Python server on port 3000.
+
+If the API runs on a port other than 3000, change `backend` at the top of `frontend/vite.config.js` to match.
+
+When you finish, run `npm run build` so that Option A serves your changes.
+
+### Troubleshooting
+
+| Message or symptom | Fix |
+|---|---|
+| `python: command not found` | Use `python3` instead of `python` in every command. |
+| `The frontend is not built` on port 3000 | Run `cd frontend && npm install && npm run build`, then reload the page. |
+| `Could not start on port 3000` | Another program is using the port. Run `python app.py --port 3100`, or find the program with `lsof -iTCP:3000 -sTCP:LISTEN`. |
+| Old UI after editing React code | Option A serves `frontend/dist`. Run `npm run build` again. |
+| API errors or `ECONNREFUSED` in Option B | The Python server in Terminal 1 is not running, or not on port 3000. |
+| Generate button is disabled | `GEMINI_API_KEY` is missing from `.env`. Add it and restart `python app.py`. |
+| No "Build slides" button on the Source page | No LaTeX compiler was found. Install one, or use "Open in Overleaf". |
+| `Copy check failed` during `npm run build` | The file and line shown contain a banned pattern (em dash, emoji, gradient, pill button and so on). Change that line. |
+
+---
+
+## Themes
+
+Six themes are available: Classic, Teal, Crimson, Academic, Minimal and Dark. They are defined in `frontend/src/lib/themes.json` and use only themes that ship with Beamer, so they also work in Overleaf. Choosing a theme rewrites only a marked block at the top of the LaTeX source (`% deck-theme:start` to `% deck-theme:end`). It works for generated, pasted and example decks, and slide content is never changed.
+
+After editing `themes.json`, regenerate the preview images:
+
+```bash
+python scripts/render_theme_previews.py
+```
+
+---
+
+## Before going live
+
+Do not publish the site until every item passes:
+
+```bash
+cd frontend
+npm run launch-check
+```
+
+It checks that `frontend/src/site.js` has your **custom domain**, **operator name** and **contact email**, that the **favicon** is present and linked, that the **privacy policy** and **terms** pages exist, and that there is no "made with" tag. The privacy policy and terms describe what this code does; have them reviewed for your country before launch.
+
+The Python server is built for local use: it listens only on `127.0.0.1` and compiles one deck at a time. Hosting it publicly needs a reverse proxy with HTTPS (for example Caddy or nginx) in front of it.
 
 ---
 
@@ -234,6 +364,10 @@ sudo apt install -y texlive-latex-recommended texlive-latex-extra poppler-utils
 | `LATEX_COMMAND` | `pdflatex` | Executable name or full path to `pdflatex`. Automatically discovers macOS, Linux, and Windows paths if unset. |
 | `LATEX_TIMEOUT_MS` | `180000` | Timeout budget for both compilation passes in milliseconds (10,000–600,000). |
 | `PDFTOPPM_PATH` | *(empty)* | Full path to `pdftoppm` binary, or blank for automatic PATH and system discovery. |
+| `PDFTOTEXT_PATH` | *(empty)* | Full path to Poppler `pdftotext`, used to read reference PDFs. Auto-discovered if unset. |
+| `PDFIMAGES_PATH` | *(empty)* | Full path to Poppler `pdfimages`, used to reuse a reference PDF's figures on slides. Auto-discovered if unset. |
+| `GEMINI_EMBED_MODEL` | `gemini-embedding-001` | Embedding model for reference-PDF search. |
+| `RAG_DENSE` | `1` | Set to `0` to search reference PDFs with BM25 only (no embedding calls). |
 | `OVERLEAF_CLSI_URL`| *(empty)* | Optional private Overleaf CLSI compilation service URL (used when no local compiler exists). |
 
 ---
@@ -264,9 +398,12 @@ Generates Beamer LaTeX from a text brief.
   ```json
   {
     "brief": "Explain the water cycle to middle school students.",
-    "slideCount": 4
+    "slideCount": 4,
+    "sourcePdf": "<optional base64 PDF, up to 30 MB>",
+    "sourceName": "chapter4.pdf"
   }
   ```
+  With `sourcePdf`, the deck is grounded in that document (see *Decks from your own PDF*). It returns `422` if the PDF has no selectable text or doesn't cover the topic.
 - **Response `200 OK`**:
   ```json
   {
@@ -312,15 +449,17 @@ Renders a PDF into slide images and generates a PowerPoint presentation.
 Run the comprehensive unit test suite:
 
 ```bash
-# Run all tests (both legacy and new modular suites)
-python -m unittest discover -v
-
-# Run modular unit tests specifically
+# Backend unit tests
 python -m unittest discover -s tests -v
 
-# Run legacy regression suite
+# Legacy regression suite
 python test_app.py
+
+# Frontend tests (theme handling)
+cd frontend && npm test
 ```
+
+Server tests that load the web app are skipped until the frontend has been built.
 
 ### End-to-End Workflow Verification
 The included `verify_workflow.py` script validates the end-to-end HTTP pipeline by starting an ephemeral in-process server, testing compilation, preview extraction, and OpenXML relationship integrity:
@@ -332,4 +471,4 @@ python verify_workflow.py
 # Verify using live Gemini API call
 python verify_workflow.py --gemini
 ```
-Artifacts from verification tests are saved into `output/sample/` or `output/gemini/`.
+Artifacts from verification tests are saved into `output/sample/` or `output/gemini/` (ignored by git).

@@ -277,14 +277,15 @@ def _fetch_one(
     return None
 
 
-def fetch_slide_images(latex: str) -> dict[str, bytes]:
+def fetch_slide_images(latex: str, skip: set[int] | frozenset[int] = frozenset()) -> dict[str, bytes]:
     """Search and download images for every \\includegraphics{imgN} in the LaTeX.
 
     Uses Wikimedia Commons — no API key required.
     Returns a dict mapping filenames (e.g. 'img2.jpg') to image bytes.
-    Images are fetched in parallel for speed.
+    Images are fetched in parallel for speed. Frame numbers in `skip` already have an image
+    (for example a figure from the reference PDF) and are not searched.
     """
-    refs = image_references(latex)
+    refs = [n for n in image_references(latex) if n not in skip]
     if not refs:
         return {}
 

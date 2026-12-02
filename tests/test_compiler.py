@@ -8,7 +8,7 @@ from deck_maker.exceptions import AppError
 
 class CompilerTests(unittest.TestCase):
     def setUp(self):
-        self.sample = (Path(__file__).resolve().parent.parent / "public" / "sample.tex").read_text()
+        self.sample = (Path(__file__).resolve().parent.parent / "frontend" / "public" / "sample.tex").read_text()
 
     def test_beamer_source_cleaning(self):
         clean = compiler.beamer_source(f"```latex\n{self.sample}\n```")

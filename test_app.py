@@ -71,7 +71,7 @@ class ValidationTests(unittest.TestCase):
                 app.generate_latex('Test', 3)
 
     def test_fenced_document_and_incomplete_source(self):
-        source = (app.PUBLIC / 'sample.tex').read_text()
+        source = app.SAMPLE_TEX.read_text()
         self.assertEqual(app.beamer_source('```latex\n' + source + '\n```'), source.strip())
         for invalid in (None, '', r'\documentclass{article}\begin{document}x\end{document}'):
             with self.assertRaises(app.AppError):

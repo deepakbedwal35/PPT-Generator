@@ -7,11 +7,15 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC = ROOT / "public"
+FRONTEND = ROOT / "frontend"
+PUBLIC = FRONTEND / "dist"  # built React app (cd frontend && npm run build)
+SAMPLE_TEX = FRONTEND / "public" / "sample.tex"
 MAX_PDF = 60 * 1024 * 1024  # 60 MB
 MIN_SLIDES = 3
 MAX_SLIDES = 100
 MAX_SOURCE = 1024 * 1024  # 1 MB of Beamer source
+MAX_SOURCE_PDF = 30 * 1024 * 1024  # 30 MB reference PDF for grounded decks
+MAX_SOURCE_PAGES = 600
 PPTX_TYPE = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_PORT = 3000
@@ -62,11 +66,11 @@ def executable_path(variable: str, command: str) -> str | None:
                 Path("/usr/local/bin/pdflatex"),
                 Path("/opt/local/bin/pdflatex"),
             ]
-        elif command == "pdftoppm":
+        elif command in ("pdftoppm", "pdftotext", "pdfimages"):
             candidates = [
-                Path("/opt/homebrew/bin/pdftoppm"),
-                Path("/usr/local/bin/pdftoppm"),
-                Path("/opt/local/bin/pdftoppm"),
+                Path(f"/opt/homebrew/bin/{command}"),
+                Path(f"/usr/local/bin/{command}"),
+                Path(f"/opt/local/bin/{command}"),
             ]
         else:
             candidates = []
@@ -78,10 +82,10 @@ def executable_path(variable: str, command: str) -> str | None:
             Path("/usr/bin/pdflatex"),
             Path("/usr/local/bin/pdflatex"),
         ]
-    elif command == "pdftoppm":
+    elif command in ("pdftoppm", "pdftotext", "pdfimages"):
         candidates = [
-            Path("/usr/bin/pdftoppm"),
-            Path("/usr/local/bin/pdftoppm"),
+            Path(f"/usr/bin/{command}"),
+            Path(f"/usr/local/bin/{command}"),
         ]
     else:
         candidates = []
@@ -121,6 +125,8 @@ def settings() -> dict:
         "renderer": renderer,
         "clsi": bool(os.getenv("OVERLEAF_CLSI_URL")),
         "images": True,
+        "sourcePdf": bool(executable_path("PDFTOTEXT_PATH", "pdftotext")),
+        "maxSourcePdf": MAX_SOURCE_PDF,
         "minSlides": MIN_SLIDES,
         "maxSlides": MAX_SLIDES,
     }
