@@ -1,0 +1,246 @@
+{
+ "title": "The Mechanics of Photosynthesis",
+ "subtitle": "Energy Transformation from Sunlight to Chemical Bonds",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Agenda and Overview",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Examine the core chemical equation and overall **energy transformation** mechanics.",
+       "children": []
+      },
+      {
+       "text": "Explore the structural role of **chloroplasts** in capturing solar radiation.",
+       "children": []
+      },
+      {
+       "text": "Analyze the **light-dependent reactions** within the thylakoid membrane.",
+       "children": []
+      },
+      {
+       "text": "Trace the carbon-fixation steps occurring during the **Calvin cycle**.",
+       "children": []
+      },
+      {
+       "text": "Compare **C3, C4, and CAM adaptations** to various environmental stressors.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Overall Chemical Equation",
+   "blocks": [
+    {
+     "type": "equation",
+     "latex": "6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{Light Energy} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2"
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Six molecules of **carbon dioxide** and six molecules of water combine using solar energy.",
+       "children": []
+      },
+      {
+       "text": "Products consist of one **glucose molecule** storing chemical energy and six oxygen molecules.",
+       "children": []
+      },
+      {
+       "text": "The process is **endergonic**, requiring a continuous input of free energy derived from photons.",
+       "children": []
+      },
+      {
+       "text": "Molecular **oxygen released** originates from the photolysis of water, not from carbon dioxide.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Chloroplast Anatomy and Pigments",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Chloroplasts possess a **double membrane** enclosing a specialized fluid-filled space known as the stroma.",
+       "children": []
+      },
+      {
+       "text": "**Thylakoids** are stacked into interconnected grana to maximize surface area for light absorption.",
+       "children": []
+      },
+      {
+       "text": "**Chlorophyll a and b** absorb light primarily in the blue and red regions of the spectrum.",
+       "children": [
+        "Chlorophyll a absorbs violet-blue and orange-red light while reflecting green wavelengths."
+       ]
+      },
+      {
+       "text": "**Accessory pigments** like carotenoids absorb alternative wavelengths and protect against oxidative damage.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Light-Dependent Reactions",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Occur in the **thylakoid membrane** utilizing Photosystem II and Photosystem I in series.",
+       "children": []
+      },
+      {
+       "text": "Light absorption excites electrons, driving an **electron transport chain** to pump protons across the membrane.",
+       "children": []
+      },
+      {
+       "text": "Photolysis splits **water molecules** to replace lost electrons, releasing molecular oxygen gas as a byproduct.",
+       "children": []
+      },
+      {
+       "text": "**ATP synthase** generates ATP via chemiosmosis while NADP+ is reduced to form NADPH.",
+       "children": [
+        "Inputs: $\\text{H}_2\\text{O}$, Light, $\\text{NADP}^+$, ADP. Outputs: $\\text{O}_2$, ATP, NADPH."
+       ]
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Calvin Cycle",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Occurs in the **stroma** and does not require direct light, depending instead on ATP and NADPH.",
+       "children": []
+      },
+      {
+       "text": "Carbon fixation attaches incoming $\\text{CO}_2$ to RuBP using the catalytic enzyme **RuBisCO**.",
+       "children": []
+      },
+      {
+       "text": "The reduction phase converts unstable intermediates into **G3P** using chemical energy from ATP and NADPH.",
+       "children": []
+      },
+      {
+       "text": "Regeneration of **RuBP** ensures the continuous cyclic nature of the carbon-fixing pathway.",
+       "children": [
+        "Three turns of the cycle are required to export one net molecule of G3P for carbohydrate synthesis."
+       ]
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "C3, C4, and CAM Adaptations",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Pathway",
+      "Spatial Separation",
+      "Temporal Separation",
+      "Key Advantage"
+     ],
+     "rows": [
+      [
+       "C3",
+       "None (Mesophyll only)",
+       "None",
+       "Energy efficient in cool, wet conditions"
+      ],
+      [
+       "C4",
+       "Mesophyll and bundle-sheath",
+       "None",
+       "Higher efficiency at high temperatures"
+      ],
+      [
+       "CAM",
+       "None (Mesophyll cell)",
+       "Night (CO$_2$) vs. Day (Calvin)",
+       "Maximum water conservation"
+      ]
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Arid Adaptations",
+     "text": "CAM adaptation is prevalent in arid succulents like cacti and pineapples, allowing them to survive extreme drought by minimizing transpirational water loss."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Solar energy conversion**: Photosynthesis transforms electromagnetic radiation into stable chemical bonds in carbohydrates.",
+       "children": [
+        "Driven by specialized pigment absorption spectra",
+        "Stores energy in ATP and NADPH intermediates"
+       ]
+      },
+      {
+       "text": "**Spatial compartmentalization**: The two-stage process separates energy harvesting in thylakoids from carbon fixation in the stroma.",
+       "children": [
+        "Optimizes biochemical efficiency across distinct membranes"
+       ]
+      },
+      {
+       "text": "**Ecological foundation**: The process forms the energetic basis for nearly all global food webs and biogeochemical cycles.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Significance",
+     "text": "Photosynthesis is the singular biological bridge transforming inorganic carbon and sunlight into the organic matter sustaining Earth's biosphere."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

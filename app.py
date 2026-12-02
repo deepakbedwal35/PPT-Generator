@@ -84,6 +84,11 @@ def main() -> None:
         help="Check tool availability and exit",
     )
     parser.add_argument(
+        "--host",
+        default=os.getenv("HOST", "127.0.0.1"),
+        help="Host interface to bind to (default: 127.0.0.1, or HOST env var)",
+    )
+    parser.add_argument(
         "--port",
         type=int,
         default=int(os.getenv("PORT", str(DEFAULT_PORT))),
@@ -95,10 +100,11 @@ def main() -> None:
         print(json.dumps(settings(), indent=2))
         sys.exit(0)
 
+    host = args.host
     port = args.port
-    print(f"Local: http://127.0.0.1:{port}")
+    print(f"Local: http://{host}:{port}")
     try:
-        with create_server("127.0.0.1", port) as server:
+        with create_server(host, port) as server:
             server.serve_forever()
     except KeyboardInterrupt:
         print("\nServer stopped.")

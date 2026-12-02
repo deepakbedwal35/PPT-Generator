@@ -1,0 +1,377 @@
+{
+ "title": "A Brief History of Human Civilization",
+ "subtitle": "From hunter-gatherer origins to the modern interconnected global society",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Agenda and Chronological Framework",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Macro-historical approach examining structural transitions in human organization and global interconnectivity."
+    },
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Tracing the transition from foraging bands to sedentary **agricultural societies**.",
+       "children": []
+      },
+      {
+       "text": "Examining the rise and fall of classical **river-valley** and Mediterranean empires.",
+       "children": []
+      },
+      {
+       "text": "Analyzing the impact of global trade routes and the **Scientific Revolution**.",
+       "children": []
+      },
+      {
+       "text": "Evaluating the consequences of **industrialization** and the modern geopolitical landscape.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Neolithic Agricultural Revolution",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Shift to Controlled Food Production",
+     "text": "The transition from nomadic hunter-gatherer subsistence to deliberate plant and animal domestication."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Independent **domestication** of plants and animals across multiple global hearths around $10,000\\,\\text{BCE}$.",
+       "children": []
+      },
+      {
+       "text": "Transition from nomadic foraging lifestyles to **sedentary farming** communities and permanent villages.",
+       "children": []
+      },
+      {
+       "text": "Generation of agricultural **surpluses** leading to demographic growth and specialized labor.",
+       "children": []
+      },
+      {
+       "text": "Emergence of **social stratification**, property rights, and early forms of political hierarchy.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Rise of Early River-Valley Civilizations",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Foundational States",
+     "text": "Mesopotamia, Egypt, Indus Valley, and Ancient China as the cradles of complex urban society."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Development of complex societies along major river systems including Tigris-Euphrates, Nile, Indus, and Yellow Rivers.",
+       "children": []
+      },
+      {
+       "text": "Invention of **writing systems** for administrative record-keeping, taxation, and legal codification.",
+       "children": []
+      },
+      {
+       "text": "Construction of **monumental architecture** requiring centralized state authority and coerced labor.",
+       "children": []
+      },
+      {
+       "text": "Establishment of polytheistic religious systems that legitimized hereditary monarchies.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Classical Empires and Eurasian Integration",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Classical Antiquity",
+     "text": "Centralized governance and cultural synthesis across massive interconnected Eurasian empires."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Expansion of vast imperial states like the **Roman Empire**, Han Dynasty, and Mauryan Empire.",
+       "children": []
+      },
+      {
+       "text": "Development of sophisticated administrative bureaucracies, legal codes, and professional standing armies.",
+       "children": []
+      },
+      {
+       "text": "Establishment of extensive intercontinental trade networks known collectively as the **Silk Road**.",
+       "children": []
+      },
+      {
+       "text": "Diffusion of major philosophical and religious traditions including Buddhism, Confucianism, and Christianity.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Post-Classical Networks and Islamic Golden Age",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Medieval Era Dynamics",
+     "text": "Cultural exchange and scientific advancement occurring alongside regional political fragmentation."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Fragmentation of western Roman authority leading to decentralized **feudal structures** in medieval Europe.",
+       "children": []
+      },
+      {
+       "text": "Expansion of Islamic civilization linking trade across the Middle East, North Africa, and parts of Europe.",
+       "children": []
+      },
+      {
+       "text": "Advanced scholarly achievements in mathematics, astronomy, and medicine centered in Baghdad's **House of Wisdom**.",
+       "children": []
+      },
+      {
+       "text": "Integration of the Afro-Eurasian trade zone through maritime routes and trans-Saharan caravan networks.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Global Encounters and the Age of Discovery",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Maritime explorations by Iberian powers established direct sea routes to Asia and the Americas, permanently connecting the Eastern and Western hemispheres after 1492.",
+       "children": [
+        "Broke traditional overland trade monopolies held by Ottoman and Italian intermediaries."
+       ]
+      },
+      {
+       "text": "The catastrophic **Columbian Exchange** transferred crops, livestock, populations, and epidemic diseases across oceans, devastating indigenous populations in the Americas.",
+       "children": [
+        "Introduced maize and potatoes to Eurasia while decimating native American populations with smallpox."
+       ]
+      },
+      {
+       "text": "Establishment of mercantilist colonial empires and the devastating trans-Atlantic slave trade fundamentally restructured global labor systems.",
+       "children": []
+      },
+      {
+       "text": "Economic gravity shifted definitively from the Mediterranean and Indian Ocean basins toward the Atlantic seaboard, laying the foundation for modern global capitalism.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Scientific Revolution and Enlightenment",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Rapid transition from scholasticism to modern scientific methodology, prioritizing empirical observation, controlled experimentation, and mathematical modeling.",
+       "children": [
+        "Replaced Aristotelian physics with rigorous quantitative analysis of natural phenomena."
+       ]
+      },
+      {
+       "text": "The heliocentric model of the solar system, advanced by Copernicus, Kepler, and Galileo, dethroned Earth from the center of the cosmos.",
+       "children": []
+      },
+      {
+       "text": "Isaac Newton formulated universal gravitation, mathematically unifying terrestrial mechanics with celestial orbits under a single set of physical laws.",
+       "children": []
+      },
+      {
+       "text": "Enlightenment philosophers challenged divine right monarchy, championing natural rights, the social contract, and the application of human reason to governance.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Industrial Revolution and Capitalist Growth",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Dramatic shift from agrarian muscle power and draft animals to fossil-fuel-driven mechanization powered by coal and the steam engine.",
+       "children": [
+        "Multiplied human productive capacity by harnessing stored solar energy from ancient coal deposits."
+       ]
+      },
+      {
+       "text": "Massive rural-to-urban migration created densely populated industrial cities, fundamentally altering human demographics and social structures.",
+       "children": []
+      },
+      {
+       "text": "Rise of global industrial capitalism and factory systems generated unprecedented economic growth alongside severe labor exploitation.",
+       "children": []
+      },
+      {
+       "text": "Emergence of organized labor unions and socialist political critiques responding directly to factory working conditions and wealth inequality.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Imperialism, Nationalism, and Global Conflict",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Late 19th-century New Imperialism resulted in European colonial domination over nearly the entirety of Africa and large portions of Asia.",
+       "children": [
+        "Driven by industrial demands for raw materials, captive markets, and geopolitical prestige."
+       ]
+      },
+      {
+       "text": "Aggressive nationalism and entangling alliance systems created intense geopolitical instability, leading directly to the outbreak of the First World War.",
+       "children": []
+      },
+      {
+       "text": "Collapse of four major Eurasian empires—Russian, German, Austro-Hungarian, and Ottoman—redrew the political map of the world.",
+       "children": []
+      },
+      {
+       "text": "Severe economic devastation during the Great Depression fractured global trade and set the stage for the catastrophic Second World War.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Cold War and Decolonization",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Emergence of a bipolar global order dominated by two superpower ideological blocs led by the United States and the Soviet Union.",
+       "children": [
+        "Contrasted Western liberal capitalism with Eastern state socialism."
+       ]
+      },
+      {
+       "text": "Widespread **decolonization** movements across Asia and Africa led to the birth of dozens of new sovereign nation-states seeking non-alignment.",
+       "children": []
+      },
+      {
+       "text": "Global stability maintained precariously through proxy wars, nuclear deterrence via mutually assured destruction ($MAD$), and technological competition in the Space Race.",
+       "children": []
+      },
+      {
+       "text": "Economic stagnation and internal structural failures culminated in the collapse of the Soviet Union in 1991, ending the bipolar era.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways on the Trajectory of History",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Technological acceleration** has continuously compressed time and space, exponentially increasing the overall pace of historical change.",
+       "children": [
+        "Innovations build cumulatively upon the knowledge base of previous generations."
+       ]
+      },
+      {
+       "text": "Humanity has successfully shifted from fragmented local bands to a hyper-connected, deeply interdependent **global civilization**.",
+       "children": [
+        "Trade networks and digital communications bind distant populations together."
+       ]
+      },
+      {
+       "text": "Major societal transformations consistently generate both immense material progress and severe, complex **structural challenges**.",
+       "children": [
+        "Industrial and technological leaps create novel ecological and ethical dilemmas."
+       ]
+      },
+      {
+       "text": "Understanding past **historical patterns** provides essential context for navigating current global environmental and technological transitions.",
+       "children": [
+        "Long-term macro-historical perspective illuminates the path forward."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Synthesis of Long-Term Vectors",
+     "text": "Human history demonstrates a continuous drive toward greater complexity, integration, and mastery over energy, demanding higher levels of cooperative governance."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

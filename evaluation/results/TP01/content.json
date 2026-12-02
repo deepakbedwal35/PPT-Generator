@@ -1,0 +1,276 @@
+{
+ "title": "Storing the Sun and the Wind",
+ "subtitle": "A survey of grid-scale storage",
+ "titlePage": {
+  "presenters": "Ananya Sharma",
+  "course": "EE 402: Power Systems",
+  "guide": "Prof. R. K. Gupta",
+  "department": "Department of Electrical Engineering",
+  "institution": "National Institute of Technology",
+  "date": "3 December 2026",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Presentation Agenda & Scope",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Examine the core engineering challenge of renewable intermittency and **duck curve mitigation** strategies.",
+       "children": []
+      },
+      {
+       "text": "Analyze **mechanical storage systems** focusing on pumped hydro and compressed air infrastructure.",
+       "children": []
+      },
+      {
+       "text": "Evaluate **electrochemical battery chemistries** ranging from lithium-ion to emerging vanadium flow systems.",
+       "children": []
+      },
+      {
+       "text": "Explore **thermal and chemical storage pathways** including power-to-gas and green hydrogen production.",
+       "children": []
+      },
+      {
+       "text": "Review comparative **techno-economic metrics** and future deployment trajectories in modern grids.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Intermittency Challenge & Storage Role",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Uncontrollable generation profiles of **solar photovoltaic** and wind create severe grid frequency imbalances.",
+       "children": [
+        "Net load equals total demand minus variable renewable generation."
+       ]
+      },
+      {
+       "text": "The **duck curve phenomenon** demonstrates the widening gap between midday solar generation and evening peak demand.",
+       "children": [
+        "Ramping requirements increase non-linearly with high penetration."
+       ]
+      },
+      {
+       "text": "Energy storage acts as a **temporal buffer**, absorbing excess generation and dispatching power during deficits.",
+       "children": []
+      },
+      {
+       "text": "Storage **duty cycles** are categorized by discharge duration: short-term frequency response versus seasonal reserves.",
+       "children": []
+      },
+      {
+       "text": "Capacity value depends on **location marginal pricing** and local transmission congestion constraints.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Pumped Storage Hydropower Fundamentals",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Pumped storage accounts for over $90\\%$ of global **utility-scale electricity storage** capacity.",
+       "children": []
+      },
+      {
+       "text": "Systems operate using **two elevation reservoirs** connected by penstocks and reversible turbine-generators.",
+       "children": []
+      },
+      {
+       "text": "Pumping mode utilizes off-peak power to elevate water; **generating mode** releases water during peak demand.",
+       "children": []
+      },
+      {
+       "text": "Round-trip efficiency typically ranges between $70\\%$ to $82\\%$ depending on **hydraulic head** and machinery design.",
+       "children": []
+      },
+      {
+       "text": "Primary limitations include massive **geographic footprints**, long permitting timelines, and high upfront capital expenditure.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "P = \\rho \\cdot g \\cdot Q \\cdot H \\cdot \\eta"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Advanced Electrochemical Battery Systems",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Chemistry",
+      "Energy Density",
+      "Cycle Life",
+      "Round-Trip Efficiency"
+     ],
+     "rows": [
+      [
+       "Lithium-ion (LFP)",
+       "High ($150-200\\,\\text{Wh/kg}$)",
+       "$4000-6000$",
+       "$85-90\\%$"
+      ],
+      [
+       "Vanadium Flow",
+       "Low ($20-40\\,\\text{Wh/kg}$)",
+       "$>15000$",
+       "$70-75\\%$"
+      ],
+      [
+       "Sodium-Sulfur",
+       "Medium ($150-240\\,\\text{Wh/kg}$)",
+       "$2500-4500$",
+       "$75-85\\%$"
+      ]
+     ]
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Degradation mechanisms involve **solid electrolyte interphase** growth, lithium plating, and thermal runaway risks.",
+       "children": []
+      },
+      {
+       "text": "Second-life **electric vehicle batteries** present emerging opportunities for stationary storage behind the meter.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Thermal and Mechanical Energy Storage",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Compressed Air Energy Storage** stores energy in underground caverns using high-pressure air expanded through gas turbines.",
+       "children": []
+      },
+      {
+       "text": "**Advanced Adiabatic CAES** captures and reuses the heat of compression, eliminating the need for fossil-fuel backup.",
+       "children": []
+      },
+      {
+       "text": "**Pumped Thermal Energy Storage** uses electricity to heat and chill working fluids in insulated storage silos.",
+       "children": []
+      },
+      {
+       "text": "Molten salt **thermal storage** integrates directly with concentrating solar power plants for continuous steam generation.",
+       "children": []
+      },
+      {
+       "text": "These systems offer lower **material degradation rates** than chemical batteries over multi-decade operational horizons.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Efficiency Target",
+     "text": "Adiabatic system thermal efficiency target exceeds $65\\%$ through latent and sensible heat thermal energy storage integration."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Green Hydrogen and Power-to-Gas Pathways",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "**Water Electrolysis**: Converts surplus renewable electricity into hydrogen using PEM or alkaline stacks via $2\\text{H}_2\\text{O} + \\text{electricity} \\rightarrow 2\\text{H}_2 + \\text{O}_2$.",
+       "children": [
+        "Specific energy density reaches an exceptionally high $33.3\\,\\text{kWh/kg}$."
+       ]
+      },
+      {
+       "text": "**Underground Storage**: Compressed hydrogen is stored in salt caverns for seasonal energy balancing spanning weeks or months.",
+       "children": []
+      },
+      {
+       "text": "**Methanation Pathways**: Combines green hydrogen with captured carbon dioxide to synthesize interchangeable natural gas.",
+       "children": []
+      },
+      {
+       "text": "**Reconversion Mechanics**: Utilizes fuel cells or modified gas turbines to deliver carbon-free dispatchable power.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Efficiency Trade-Off",
+     "text": "While round-trip efficiency remains low at $30\\%$ to $45\\%$, power-to-gas provides unmatched capacity for multi-month energy retention."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways for System Integration",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Technology Pairing**: No single storage media fits all durations; decarbonized grids require hybridizing short-term batteries with long-duration reserves.",
+       "children": []
+      },
+      {
+       "text": "**Duration Matching**: Match **minutes** to electrochemical cells, **hours** to pumped hydro, and **seasons** to underground hydrogen storage.",
+       "children": []
+      },
+      {
+       "text": "**Electrochemical Modularity**: Batteries provide unmatched response speed and location flexibility for frequency regulation and peak shaving.",
+       "children": []
+      },
+      {
+       "text": "**Economic Frameworks**: Market designs must properly reward capacity adequacy, ramping speed, and auxiliary grid support services.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Strategic Imperative",
+     "text": "Sustained cost reductions in flow batteries and green hydrogen infrastructure are critical to achieving affordable, fossil-free power grids."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

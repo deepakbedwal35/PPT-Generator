@@ -1,0 +1,243 @@
+{
+ "title": "Classical Mechanics Formula Review",
+ "subtitle": "Comprehensive Reference Sheet for Fundamental Equations and Principles",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "pasted text"
+ },
+ "slides": [
+  {
+   "title": "Agenda: Classical Mechanics Formula Review",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Review **Newton's second law** and the **work-energy theorem** for linear systems.",
+       "children": []
+      },
+      {
+       "text": "Examine **impulse**, **momentum conservation**, and **uniform circular motion** parameters.",
+       "children": []
+      },
+      {
+       "text": "Analyze **rotational dynamics**, **moments of inertia**, and rotational kinetic energy.",
+       "children": []
+      },
+      {
+       "text": "Explore **simple harmonic motion**, spring periods, and pendulum frequencies.",
+       "children": []
+      },
+      {
+       "text": "Study **gravitational mechanics**, Kepler's third law, and **escape velocity**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Newton's Laws and Work-Energy Principles",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Newton's second law** defines force as $\\mathbf{F} = m\\mathbf{a}$ or generally as the time derivative of momentum $\\mathbf{F} = \\frac{d\\mathbf{p}}{dt}$, where $\\mathbf{p} = m\\mathbf{v}$.",
+       "children": []
+      },
+      {
+       "text": "The **work-energy theorem** states that work equals the change in kinetic energy, expressed as $W = \\int \\mathbf{F} \\cdot d\\mathbf{r} = \\Delta K$.",
+       "children": []
+      },
+      {
+       "text": "Kinetic energy for a translational mass is defined by the standard formula $K = \\frac{1}{2} m v^2$.",
+       "children": []
+      },
+      {
+       "text": "Gravitational potential energy near Earth is calculated as $U = mgh$, utilizing a standard gravity value of $g \\approx 9.81\\,\\text{m/s}^2$.",
+       "children": []
+      },
+      {
+       "text": "General gravitational potential energy between two masses is expressed by the inverse square relation $U = -\\frac{GMm}{r}$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Impulse, Momentum, and Circular Motion",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Impulse** represents the integral of force over time, defined as $\\mathbf{J} = \\int \\mathbf{F}\\,dt$, which directly equals the change in momentum $\\Delta \\mathbf{p}$.",
+       "children": []
+      },
+      {
+       "text": "In an isolated physical system, the total momentum remains strictly conserved such that $\\sum \\mathbf{p}_i = \\text{constant}$.",
+       "children": []
+      },
+      {
+       "text": "**Uniform circular motion** generates centripetal acceleration expressed as $a = \\frac{v^2}{r} = \\omega^2 r$.",
+       "children": []
+      },
+      {
+       "text": "Angular frequency for circular motion is related to the period via the explicit equation $\\omega = \\frac{2\\pi}{T}$.",
+       "children": []
+      },
+      {
+       "text": "Conservation of **mechanical energy** applies when only conservative forces act, equating initial and final energy states $K_1 + U_1 = K_2 + U_2$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Rotational Dynamics and Moments of Inertia",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Torque** is defined as the cross product of position and force vectors, expressed as $\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}$.",
+       "children": []
+      },
+      {
+       "text": "The rotational analogue to Newton's second law relates torque to moment of inertia and angular acceleration via $\\boldsymbol{\\tau} = I\\boldsymbol{\\alpha}$.",
+       "children": []
+      },
+      {
+       "text": "Angular momentum for rotating bodies is calculated using the product of moment of inertia and angular velocity as $L = I\\omega$.",
+       "children": []
+      },
+      {
+       "text": "Rotational kinetic energy is formulated as $K = \\frac{1}{2} I \\omega^2$.",
+       "children": []
+      },
+      {
+       "text": "Standard **moments of inertia** include a solid sphere $I = \\frac{2}{5}MR^2$, a thin rod $I = \\frac{1}{2}ML^2$, and a solid disc $I = \\frac{1}{2}MR^2$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Simple Harmonic Motion and Oscillations",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Simple harmonic motion** displacement follows a cosine function over time, written as $x(t) = A\\cos(\\omega t + \\phi)$.",
+       "children": []
+      },
+      {
+       "text": "Angular frequency for a mass-spring system is determined by $\\omega = \\sqrt{\\frac{k}{m}}$, while a pendulum uses $\\omega = \\sqrt{\\frac{g}{L}}$.",
+       "children": []
+      },
+      {
+       "text": "The period of a mass on a spring is calculated explicitly as $T = 2\\pi \\sqrt{\\frac{m}{k}}$.",
+       "children": []
+      },
+      {
+       "text": "Total mechanical energy in SHM is proportional to the squared amplitude, given by $E = \\frac{1}{2}kA^2$.",
+       "children": []
+      },
+      {
+       "text": "A **damped oscillator** equation $m\\ddot{x} + b\\dot{x} + kx = 0$ is underdamped when $b^2 < 4mk$ and critically damped when $b^2 = 4mk$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Gravitation, Kepler's Laws, and Escape Velocity",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Kepler's third law** relates orbital period $T$ and semi-major axis $a$ for a planet orbiting a star of mass $M$ via $T^2 = \\frac{4\\pi^2}{GM} a^3$.",
+       "children": []
+      },
+      {
+       "text": "**Escape velocity** from a gravitational body is derived as $v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}}$, yielding about $11.2\\,\\text{km/s}$ specifically for Earth.",
+       "children": []
+      },
+      {
+       "text": "**Projectile motion** without atmospheric drag predicts a horizontal range given by $R = \\frac{v_0^2 \\sin(2\\theta)}{g}$.",
+       "children": []
+      },
+      {
+       "text": "**Maximum height** in projectile motion without drag is formulated as $H = \\frac{v_0^2 \\sin^2\\theta}{2g}$.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Orbital and Projectile Relations",
+     "text": "These classical formulas govern orbital mechanics under inverse-square gravity and idealized projectile trajectories without drag forces."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Summary: Lagrangian and Hamiltonian Mechanics",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Lagrangian mechanics** formulates physical systems using the Lagrangian function defined as $L = T - V$.",
+       "children": [
+        "The Euler-Lagrange equation dictates equations of motion via $\\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial \\dot{q}}\\right) - \\frac{\\partial L}{\\partial q} = 0$."
+       ]
+      },
+      {
+       "text": "**Hamiltonian mechanics** transforms the framework using $H = \\sum p_i \\dot{q}_i - L$.",
+       "children": [
+        "Hamilton's canonical equations express time evolution through first-order relations $\\dot{q} = \\frac{\\partial H}{\\partial p}$ and $\\dot{p} = -\\frac{\\partial H}{\\partial q}$."
+       ]
+      },
+      {
+       "text": "**Advanced formulations** provide generalized coordinate approaches that bypass traditional vector force analyses for complex systems.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Takeaway",
+     "text": "Lagrangian and Hamiltonian frameworks offer powerful energy-based alternatives to Newtonian vector mechanics for analyzing complex physical systems."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

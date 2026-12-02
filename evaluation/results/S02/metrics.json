@@ -1,0 +1,108 @@
+{
+ "id": "S02",
+ "group": "pasted-text",
+ "requested": 8,
+ "theme": "classic",
+ "pacingWaitS": 6.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 8.2,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 3447,
+   "output_tokens": 1703,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 3719,
+   "output_tokens": 756,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 7447,
+   "output_tokens": 1178,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 14613,
+ "outputTokens": 3637,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 8,
+ "pagesMatch": true,
+ "overfull": [
+  {
+   "kind": "hbox",
+   "pt": 4.1625,
+   "slide": 7
+  }
+ ],
+ "shrunkSlides": {
+  "7": {
+   "overflowPt": 54.5,
+   "approxScale": 0.8
+  }
+ },
+ "smallFontSlides": [
+  7
+ ],
+ "wordsPerSlide": [
+  93,
+  61,
+  67,
+  82,
+  63,
+  126,
+  96
+ ],
+ "avgWords": 84.0,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "bullets": 6,
+  "equation": 1,
+  "numbered": 1,
+  "box": 2,
+  "table": 1
+ },
+ "math": {
+  "inline": 12,
+  "inlineFallback": 0,
+  "equations": 1,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Photosynthesis: Light Reactions and the Calvin Cycle",
+ "sources": {
+  "basedOn": "pasted text"
+ },
+ "pptxBytes": 840142,
+ "analyseSeconds": 4.9,
+ "verdict": "pass"
+}

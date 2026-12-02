@@ -1,0 +1,132 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{Madrid}
+\usecolortheme[RGB={0,102,94}]{structure}
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Demystifying Hypothesis Testing]{Demystifying Hypothesis Testing: A Guide for Undergraduates}
+\subtitle{Core statistical inference principles, test statistics, and decision-making frameworks}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Agenda and Learning Roadmap}
+\begin{enumerate}
+  \item Formulating research questions into \textbf{null and alternative hypotheses} for statistical testing
+  \item Understanding sampling distributions and selecting appropriate \textbf{test statistics}
+  \item Defining \textbf{Type I and Type II errors} alongside the significance level $\alpha$
+  \item Interpreting \textbf{p-values and confidence intervals} for robust decision-making
+  \item Walking through a complete \textbf{two-sample independent t-test} worked example
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Formulating Null and Alternative Hypotheses}
+\begin{itemize}
+  \item The \textbf{null hypothesis} ($H_0$) assumes no effect, no difference, or status quo conditions in the population.
+  \item The \textbf{alternative hypothesis} ($H_a$) represents the research claim or suspected effect you aim to support.
+  \item Hypotheses must always be framed using \textbf{population parameters} rather than sample statistics.
+  \item Decide between \textbf{one-tailed and two-tailed tests} based on the directional nature of your research question.
+\end{itemize}
+\begin{block}{Hypothesis Pair Example}
+Null: $H_0: \mu_1 - \mu_2 = 0$ versus Alternative: $H_a: \mu_1 - \mu_2 \neq 0$ for a two-tailed difference test.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Normal and Student s t Distributions}
+\begin{itemize}
+  \item The \textbf{standard normal distribution} applies when population standard deviation is known and sample size is large.
+  \item Student's \textbf{t-distribution} features heavier tails to account for added uncertainty when population variance is unknown.
+  \item \textbf{Degrees of freedom} dictate the specific shape of the t-distribution curve used in all calculations.
+  \item Both distributions serve as theoretical probability models for calculating the likelihood of observed sample data.
+\end{itemize}
+\begin{block}{Degrees of Freedom}
+Calculated as $df = n - 1$ for single samples, and $df = n_1 + n_2 - 2$ for pooled two-sample tests.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Z-Statistics Versus T-Statistics}
+\begin{tabular}{p{0.300\textwidth}p{0.300\textwidth}p{0.300\textwidth}}
+\toprule
+\textbf{Feature} & \textbf{Z-Statistic} & \textbf{T-Statistic} \\
+\midrule
+Population Variance & Known ($\sigma$) & Unknown ($s$ used instead) \\
+Sample Size & Large ($n \geq 30$) & Small ($n < 30$) \\
+Formula & $Z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}}$ & $t = \frac{\bar{x} - \mu}{s / \sqrt{n}}$ \\
+Distribution & Standard Normal ($Z$) & Student's t with $n-1$ df \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Navigating Type I and Type II Errors}
+\begin{itemize}
+  \item A \textbf{Type I error} occurs when researchers reject a true null hypothesis, controlled by significance level $\alpha$.
+  \item A \textbf{Type II error} happens when researchers fail to reject a false null hypothesis, represented by $\beta$.
+  \item \textbf{Statistical power} ($1 - \beta$) measures the probability of correctly rejecting a false null hypothesis.
+  \item Balancing $\alpha$ and $\beta$ requires careful consideration of real-world consequences for each error type.
+\end{itemize}
+\begin{alertblock}{Significance Threshold}
+Alpha is set by the researcher prior to analysis, conventionally chosen at $\alpha = 0.05$ or $\alpha = 0.01$.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Piecewise Decision Rules and Critical Regions}
+\begin{enumerate}
+  \item \textbf{Critical regions} define the extreme tail areas of the probability distribution where the null hypothesis is rejected.
+  \begin{itemize}
+    \item Two-tailed tests split $\alpha$ equally across both distribution tails.
+    \item One-tailed tests concentrate the entire $\alpha$ in a single direction.
+  \end{itemize}
+  \item \textbf{Critical values} act as mathematical thresholds separating the acceptance region from the rejection region.
+  \item Compare the calculated test statistic directly against the critical value to determine statistical significance.
+  \item Reject the null hypothesis if the absolute value of the calculated test statistic exceeds the critical value.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Interpreting P-Values and Confidence Intervals}
+\begin{itemize}
+  \item The \textbf{p-value} quantifies the probability of obtaining test results at least as extreme as observed, assuming the null is true.
+  \begin{itemize}
+    \item Reject the null hypothesis when the resulting p-value falls below the predetermined significance threshold $\alpha$.
+  \end{itemize}
+  \item \textbf{Confidence intervals} provide a range of plausible values for the population parameter at a specified confidence level.
+  \begin{itemize}
+    \item A $95\%$ confidence interval means $95$ out of $100$ calculated intervals will capture the true population parameter.
+  \end{itemize}
+  \item A confidence interval that excludes the null hypothesized value aligns with a statistically significant p-value result.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Worked Example: Two-Sample Independent T-Test}
+\begin{exampleblock}{Pedagogical Experiment Scenario}
+Comparing test scores between Teaching Method A ($n_1=15, \bar{x}_1=82, s_1=5$) and Method B ($n_2=15, \bar{x}_2=78, s_2=6$).
+\end{exampleblock}
+\begin{itemize}
+  \item \textbf{Step 1}: Formulate $H_0: \mu_1 = \mu_2$ and $H_1: \mu_1 \neq \mu_2$.
+  \item \textbf{Step 2}: Calculate pooled variance $s_p^2 = \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$ for standard error.
+  \item \textbf{Step 3}: Compute the t-statistic and compare against the critical t-value for $\alpha = 0.05$ with $28$ degrees of freedom.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Key Takeaways for Empirical Research}
+\begin{itemize}
+  \item Hypothesis testing provides a rigorous mathematical framework to separate genuine effects from random sampling noise.
+  \item Choosing between \textbf{z and t tests} depends strictly on sample size and knowledge of population variance parameters.
+  \item \textbf{P-values and confidence intervals} offer complementary perspectives on statistical evidence and parameter estimation.
+  \item Always evaluate statistical significance alongside practical effect size and the inherent risk of decision errors.
+\end{itemize}
+\end{frame}
+
+\end{document}

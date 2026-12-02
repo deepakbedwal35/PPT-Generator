@@ -1,0 +1,106 @@
+{
+ "id": "P03",
+ "group": "pdf-match",
+ "requested": 8,
+ "theme": "minimal",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 16.1,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 12059,
+   "output_tokens": 1987,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 4565,
+   "output_tokens": 624,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 9842,
+   "output_tokens": 1933,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 26466,
+ "outputTokens": 4544,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 8,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  81,
+  113,
+  119,
+  102,
+  117,
+  136,
+  106
+ ],
+ "avgWords": 110.6,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 1,
+  "text": 2,
+  "bullets": 6,
+  "equation": 3
+ },
+ "math": {
+  "inline": 29,
+  "inlineFallback": 0,
+  "equations": 3,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Ridge Regression: Bias-Variance Trade-Off, Estimator Properties, and Penalty Selection",
+ "sources": {
+  "withFooter": 5,
+  "withoutFooter": [
+   2,
+   8
+  ],
+  "outOfRange": [],
+  "labels": [
+   "p. 16",
+   "pp. 16–17, 22",
+   "pp. 20–21",
+   "p. 21",
+   "pp. 34, 51, 70, 77"
+  ]
+ },
+ "pptxBytes": 936839,
+ "analyseSeconds": 5.1,
+ "verdict": "pass"
+}

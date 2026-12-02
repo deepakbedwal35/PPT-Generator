@@ -1,0 +1,317 @@
+{
+ "title": "Properties and Limit Laws of Random Variables",
+ "subtitle": "Analysis of Expected Values, Variance, Convolutions, and Limit Theorems",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "pasted text"
+ },
+ "slides": [
+  {
+   "title": "Presentation Agenda and Overview",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Reviewing basic operations and variance scaling properties for discrete **random variables**",
+       "children": []
+      },
+      {
+       "text": "Analyzing independent trials processes, sums, and expected behaviors of averages",
+       "children": []
+      },
+      {
+       "text": "Exploring **continuous random variables**, expectations, and associated **density functions**",
+       "children": []
+      },
+      {
+       "text": "Investigating **convolutions** of distributions to determine densities of sums of independent variables",
+       "children": []
+      },
+      {
+       "text": "Applying **Chebyshev Inequality** bounds and examining the **Law of Large Numbers** limit behaviors",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Variance Scaling and Properties for Discrete Variables",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Multiplying a **random variable** by a constant scales its variance by the squared constant: $V(cX) = c^2 V(X)$",
+       "children": []
+      },
+      {
+       "text": "Adding a constant to a random variable leaves its variance completely unchanged: $V(X + c) = V(X)$",
+       "children": []
+      },
+      {
+       "text": "Variance is not generally additive for dependent variables, as demonstrated when $Y = -X$ yields zero sum variance",
+       "children": []
+      },
+      {
+       "text": "For independent random variables $X$ and $Y$, the variance of their sum equals the sum of individual variances",
+       "children": [
+        "Expressed formally as $V(X + Y) = V(X) + V(Y)$"
+       ]
+      },
+      {
+       "text": "Mathematical induction extends this property to show that the variance of a sum of $n$ mutually independent variables is the sum of their variances",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Independent Trials Process: Sums and Averages",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Let $X_1, X_2, \\dots, X_n$ be an **independent trials process** with finite expected value $\\mu$ and variance $\\sigma^2$",
+       "children": []
+      },
+      {
+       "text": "The sum $S_n = X_1 + X_2 + \\dots + X_n$ has expected value $E(S_n) = n\\mu$ and variance $V(S_n) = n\\sigma^2$",
+       "children": [
+        "The standard deviation of the sum grows as $\\sigma(S_n) = \\sigma\\sqrt{n}$"
+       ]
+      },
+      {
+       "text": "The average $A_n = S_n / n$ has expected value $E(A_n) = \\mu$ and variance $V(A_n) = \\sigma^2 / n$",
+       "children": [
+        "The standard deviation of the average is $\\sigma(A_n) = \\sigma / \\sqrt{n}$"
+       ]
+      },
+      {
+       "text": "As $n \\rightarrow \\infty$, the standard deviation of the average goes to $0$, ensuring $A_n$ concentrates near $\\mu$",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Continuous Random Variables and Expected Value",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Continuous **random variables** are characterized by **density functions** $f(x)$ integrated across real number intervals",
+       "children": []
+      },
+      {
+       "text": "The expected value $\\mu = E(X)$ is defined by the integral $\\mu = E(X) = \\int_{-\\infty}^{+\\infty} xf(x)\\,dx$",
+       "children": [
+        "Requires the absolute value integral $\\int_{-\\infty}^{+\\infty} |x|f(x)\\,dx$ to be finite"
+       ]
+      },
+      {
+       "text": "Expectations satisfy linearity properties such as $E(X + Y) = E(X) + E(Y)$ and $E(cX) = cE(X)$ for constants $c$",
+       "children": []
+      },
+      {
+       "text": "For independent continuous variables $X$ and $Y$, the expectation of their product factorizes as $E(XY) = E(X)E(Y)$",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Variance of Continuous Random Variables",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The variance of a continuous **random variable** is defined by $\\sigma^2 = V(X) = E((X - \\mu)^2)$",
+       "children": []
+      },
+      {
+       "text": "An alternative computation theorem expresses variance using the integral formula $V(X) = E(X^2) - \\mu^2$",
+       "children": []
+      },
+      {
+       "text": "Scaling a continuous variable by a constant modifies its variance quadratically: $V(cX) = c^2 V(X)$",
+       "children": []
+      },
+      {
+       "text": "Adding a constant to a continuous random variable leaves its variance entirely unaffected: $V(X + c) = V(X)$",
+       "children": []
+      },
+      {
+       "text": "Some distributions, such as the Cauchy density, possess undefined expectations and variances due to divergent integrals",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Convolutions of Distributions and Sums",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "For continuous random variables $X$ and $Y$, the **density function** of their sum $Z = X + Y$ is given by the convolution of their individual densities.",
+       "children": [
+        "Assumes both density functions are defined for all real numbers."
+       ]
+      },
+      {
+       "text": "The convolution integral combines $f_X(z - y)$ and $f_Y(y)$ integrated over all real values of $y$ to determine the distribution of the sum.",
+       "children": [
+        "Defined analogously to the convolution of distribution functions."
+       ]
+      },
+      {
+       "text": "The convolution of two independent **normal densities** is another normal density with summed means $\\mu_1 + \\mu_2$ and summed variances $\\sigma_1^2 + \\sigma_2^2$.",
+       "children": []
+      },
+      {
+       "text": "The convolution of two independent **exponential densities** with parameter $\\lambda$ yields specific gamma-type distribution forms like $\\lambda^2 z e^{-\\lambda z}$.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "f_Z(z) = \\int_{-\\infty}^{+\\infty} f_X(z - y) f_Y(y) \\, dy"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Chebyshev's Inequality for Spread Bounds",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Chebyshev's Inequality establishes upper bounds on the probability of a random variable deviating from its mean, providing a universal bound applicable across arbitrary distributions with finite variance."
+    },
+    {
+     "type": "equation",
+     "latex": "P(|X - \\mu| \\geq k\\sigma) \\leq \\frac{1}{k^2}"
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "For any discrete or continuous random variable with mean $\\mu$ and variance $\\sigma^2$, $P(|X - \\mu| \\geq \\epsilon) \\leq \\frac{\\sigma^2}{\\epsilon^2}$.",
+       "children": []
+      },
+      {
+       "text": "Setting the deviation threshold $\\epsilon = k\\sigma$ yields the standard bound in terms of standard deviations.",
+       "children": []
+      },
+      {
+       "text": "For $k = 5$ standard deviations, the probability of deviation from the mean is bounded above by $0.04$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Central Limit Theorem and Normal Approximation",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Standard Normal Density",
+     "text": "The standard normal density $\\phi(x)$ is defined with a total area under the curve equal to 1, serving as the baseline for limit approximations."
+    },
+    {
+     "type": "equation",
+     "latex": "\\phi(x) = \\frac{1}{\\sqrt{2\\pi}} e^{-x^2 / 2}"
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The **Central Limit Theorem** describes the distribution of sums of a large number of independent random variables.",
+       "children": [
+        "Applies when individual random variables contribute small amounts to the total sum."
+       ]
+      },
+      {
+       "text": "Normal approximations apply effectively to **Bernoulli trials** and general independent random variable processes with finite variance.",
+       "children": []
+      },
+      {
+       "text": "Standardized sums and averages converge in distribution to standard normal curves for large sample sizes $n$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways on Probability Distributions and Sums",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Variance scaling** obeys linear rules for constants and additive rules strictly under independence.",
+       "children": []
+      },
+      {
+       "text": "Sums of independent trials process variables have expectations and variances scaled by sample size $n$.",
+       "children": []
+      },
+      {
+       "text": "**Convolutions** provide the exact mathematical mechanism for determining distributions of sums of independent variables.",
+       "children": []
+      },
+      {
+       "text": "**Chebyshev's Inequality** guarantees quantitative tail bounds using only mean and variance parameters.",
+       "children": []
+      },
+      {
+       "text": "**Limit theorems** confirm that standardized sums of independent random variables approximate normal densities.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Insight",
+     "text": "Independent sums tend toward normal distributions regardless of individual underlying distributions, provided finite variance is maintained."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

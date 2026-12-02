@@ -1,0 +1,281 @@
+{
+ "title": "Rechargeable Battery Chemistries: A Comprehensive Comparison",
+ "subtitle": "Evaluating specific energy, cycle life, safety, and cost trends across technologies",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "table_heavy.pdf"
+ },
+ "slides": [
+  {
+   "title": "Agenda: Rechargeable Battery Comparison",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Comprehensive review of rechargeable battery metrics and selection criteria."
+    },
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Overview of typical **specific energy**, cycle life, and cell voltage across chemistries",
+       "children": []
+      },
+      {
+       "text": "Application suitability and preferred chemistries for specific use cases",
+       "children": []
+      },
+      {
+       "text": "Safety characteristics and **thermal runaway** onset temperatures",
+       "children": []
+      },
+      {
+       "text": "Historical cost trends and drivers of lithium-ion pack price reductions",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Core Performance Metrics: Energy, Life, and Voltage",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Table 1 values are typical ranges; real cells vary with design."
+    },
+    {
+     "type": "table",
+     "header": [
+      "Chemistry",
+      "Specific energy (Wh/kg)",
+      "Cycle life",
+      "Cell voltage (V)"
+     ],
+     "rows": [
+      [
+       "Lead-acid",
+       "30-50",
+       "200-500",
+       "2.0"
+      ],
+      [
+       "Nickel-metal hydride",
+       "60-120",
+       "300-500",
+       "1.2"
+      ],
+      [
+       "Lithium iron phosphate (LFP)",
+       "90-160",
+       "2000-5000",
+       "3.2"
+      ],
+      [
+       "Lithium NMC",
+       "150-250",
+       "1000-2000",
+       "3.6-3.7"
+      ],
+      [
+       "Lithium titanate (LTO)",
+       "50-80",
+       "5000-20000",
+       "2.4"
+      ]
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Application Suitability and Battery Selection",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Table 2 matching of applications to preferred chemistries based on operational priorities."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Car starter batteries prioritize **low cost** and high surge current, making lead-acid the preferred choice",
+       "children": []
+      },
+      {
+       "text": "Long-range electric cars value high **energy density**, utilizing lithium NMC chemistries",
+       "children": []
+      },
+      {
+       "text": "Electric buses and grid storage value long **cycle life** and thermal stability, favoring LFP",
+       "children": []
+      },
+      {
+       "text": "Fast-charging buses require very fast charging and very long life, utilizing lithium titanate ($LTO$)",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Safety Characteristics and Thermal Runaway",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Table 3 safety characteristics and thermal runaway onset temperatures."
+    },
+    {
+     "type": "table",
+     "header": [
+      "Chemistry",
+      "Thermal runaway onset",
+      "Relative risk"
+     ],
+     "rows": [
+      [
+       "Lithium cobalt oxide",
+       "about 150 $^\\circ$C",
+       "very high"
+      ],
+      [
+       "Lithium NMC",
+       "about 210 $^\\circ$C",
+       "High"
+      ],
+      [
+       "LFP",
+       "about 270 $^\\circ$C",
+       "Medium"
+      ],
+      [
+       "LTO",
+       "variable",
+       "Very low"
+      ]
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Historical Cost Trends of Lithium-Ion Packs",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Table 4 cost trends from 2013 to 2023."
+    },
+    {
+     "type": "table",
+     "header": [
+      "Year",
+      "Average pack price (USD/kWh)",
+      "Main driver"
+     ],
+     "rows": [
+      [
+       "2013",
+       "about 780",
+       "Early, small-scale production"
+      ],
+      [
+       "2016",
+       "about 345",
+       "Scaling of EV production"
+      ],
+      [
+       "2019",
+       "about 180",
+       "Larger cells, better chemistry"
+      ],
+      [
+       "2023",
+       "about 140",
+       "Cell-to-pack designs, LFP growth"
+      ]
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 2"
+  },
+  {
+   "title": "Economic Drivers: LFP versus NMC Costs",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Average lithium-ion battery pack prices fell steeply over the past decade down to about $140\\,\\text{USD/kWh}$ in 2023.",
+       "children": [
+        "Steep price reductions were driven by production scale, better cathodes, and simpler pack designs."
+       ]
+      },
+      {
+       "text": "**LFP packs** are generally cheaper than NMC packs because they completely contain no nickel or cobalt.",
+       "children": [
+        "The absence of costly raw materials significantly reduces material input expenses."
+       ]
+      },
+      {
+       "text": "Simpler **cell-to-pack structural designs** and LFP growth further decrease manufacturing and assembly overhead costs.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Cathode Composition & Economic Impact",
+     "text": "Eliminating expensive metals like nickel and cobalt in lithium iron phosphate chemistries directly lowers material costs while improving safety and thermal stability."
+    }
+   ],
+   "image": null,
+   "source": "p. 2"
+  },
+  {
+   "title": "Key Takeaways: Battery Chemistry Selection",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Chemistry selection requires carefully balancing **specific energy**, **cycle life**, cell voltage, and cost for the intended application.",
+       "children": []
+      },
+      {
+       "text": "**LFP** offers superior cycle life ($2000-5000$ cycles) and a higher thermal runaway onset ($\\sim 270\\,^\\circ\\text{C}$) compared to NMC.",
+       "children": []
+      },
+      {
+       "text": "**LTO** provides exceptional cycle life (up to $20000$ cycles) suited for fast-charging buses despite lower specific energy.",
+       "children": []
+      },
+      {
+       "text": "Decadal cost reductions down to $\\sim 140\\,\\text{USD/kWh}$ in 2023 were driven by scaling, cell-to-pack designs, and cobalt-free LFP adoption.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Trade-Off",
+     "text": "No single chemistry excels in all metrics: high energy density (NMC) trades off against cycle life and thermal stability (LFP, LTO)."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

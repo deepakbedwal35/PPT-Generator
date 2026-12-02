@@ -1,0 +1,18 @@
+{
+ "id": "H01",
+ "group": "hard-pdf",
+ "requested": 8,
+ "theme": "classic",
+ "pacingWaitS": 0.0,
+ "status": "error",
+ "code": 422,
+ "message": "The PDF has almost no selectable text (it may be scanned images). Use a text-based PDF.",
+ "generateSeconds": 0.1,
+ "calls": [],
+ "okCalls": 0,
+ "promptTokens": 0,
+ "outputTokens": 0,
+ "modelsUsed": {},
+ "rateLimitedEvents": 0,
+ "verdict": "pass"
+}

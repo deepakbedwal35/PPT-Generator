@@ -1,0 +1,115 @@
+{
+ "id": "P02",
+ "group": "pdf-match",
+ "requested": 10,
+ "theme": "classic",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 9.7,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 11662,
+   "output_tokens": 1917,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 7082,
+   "output_tokens": 1312,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 8020,
+   "output_tokens": 1486,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 26764,
+ "outputTokens": 4715,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 10,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  4,
+  7,
+  8,
+  9
+ ],
+ "wordsPerSlide": [
+  78,
+  100,
+  108,
+  72,
+  99,
+  114,
+  121,
+  115,
+  82
+ ],
+ "avgWords": 98.8,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "text": 3,
+  "bullets": 9,
+  "box": 5,
+  "equation": 2
+ },
+ "math": {
+  "inline": 35,
+  "inlineFallback": 0,
+  "equations": 2,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Architectural Analysis of the Transformer from Attention Is All You Need",
+ "sources": {
+  "withFooter": 7,
+  "withoutFooter": [
+   2,
+   10
+  ],
+  "outOfRange": [],
+  "labels": [
+   "p. 3",
+   "p. 4",
+   "pp. 4–5",
+   "pp. 3, 5",
+   "pp. 5–6",
+   "pp. 6–7",
+   "pp. 1, 8"
+  ]
+ },
+ "pptxBytes": 1084431,
+ "analyseSeconds": 6.1,
+ "verdict": "pass"
+}

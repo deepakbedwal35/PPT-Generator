@@ -1,0 +1,82 @@
+{
+ "id": "T07",
+ "group": "topic",
+ "requested": 6,
+ "theme": "classic",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 12.9,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 825,
+   "output_tokens": 1019,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1764,
+   "output_tokens": 1221,
+   "reason": null
+  }
+ ],
+ "okCalls": 2,
+ "promptTokens": 2589,
+ "outputTokens": 2240,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 2
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 6,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  89,
+  77,
+  67,
+  87,
+  72
+ ],
+ "avgWords": 78.4,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "box": 2,
+  "bullets": 3,
+  "text": 1,
+  "table": 1,
+  "equation": 1,
+  "numbered": 1
+ },
+ "math": {
+  "inline": 2,
+  "inlineFallback": 0,
+  "equations": 1,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "R&D Budgeting & Financial Modeling for Boutique Software Studios",
+ "pptxBytes": 607160,
+ "analyseSeconds": 4.4,
+ "verdict": "pass"
+}

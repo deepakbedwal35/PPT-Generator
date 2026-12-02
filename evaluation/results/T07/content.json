@@ -1,0 +1,182 @@
+{
+ "title": "R&D Budgeting & Financial Modeling for Boutique Software Studios",
+ "subtitle": "Balancing innovation investment, tooling costs, SaaS pricing, and risk contingency",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "The 50 Percent Rule in Software R&D",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Core Allocation Formula",
+     "text": "R&D Spend = Total OpEx $\\times 0.50$. This establishes the baseline foundation for sustainable small studio growth and innovation."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Allocating half of total operating expenditure directly to core research, product prototyping, and engineering development.",
+       "children": [
+        "Balances aggressive feature innovation with foundational architectural stability to prevent technical debt."
+       ]
+      },
+      {
+       "text": "Ensuring small teams avoid premature commercialization by maintaining dedicated runway for experimental code and validation.",
+       "children": []
+      },
+      {
+       "text": "Dividing the 50 percent allocation precisely between pure exploratory R&D and productized engineering delivery sprints.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Tooling and Infrastructure: C# vs C++ Studios",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Comparing C# total cost of ownership against C++ performance demands and specialized toolchain expenses."
+    },
+    {
+     "type": "table",
+     "header": [
+      "Evaluation Metric",
+      "C# Studio Ecosystem",
+      "C++ Studio Ecosystem"
+     ],
+     "rows": [
+      [
+       "Tooling Cost",
+       "Lower upfront costs via unified IDEs",
+       "Heavier investment in profiling and sanitizers"
+      ],
+      [
+       "Build & Pipeline",
+       "Standardized package management",
+       "Complex cross-platform build systems"
+      ],
+      [
+       "Licensing Overhead",
+       "Minimal enterprise middleware fees",
+       "High third-party engine and compiler costs"
+      ],
+      [
+       "Onboarding Time",
+       "Rapid developer ramp-up for prototypes",
+       "Steeper learning curve for memory management"
+      ]
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Unit Economics of Five-Dollar SaaS Pricing",
+   "blocks": [
+    {
+     "type": "equation",
+     "latex": "\\text{ARPU} = \\frac{\\text{Total Revenue}}{\\text{Active Users}} = \\$5/\\text{month}"
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Analyzing the viability of a **five-dollar subscription model** against customer acquisition costs and cloud hosting fees.",
+       "children": []
+      },
+      {
+       "text": "Requiring massive user adoption volumes to achieve breakeven points when average revenue per user remains strictly limited.",
+       "children": []
+      },
+      {
+       "text": "Accounting for per-user database, storage, and API consumption overhead that scales directly with active subscriber growth.",
+       "children": []
+      },
+      {
+       "text": "Maximizing gross margins by automating onboarding and minimizing manual customer support intervention.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Managing the Ten Percent Contingency Buffer",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Contingency Governance",
+     "text": "Contingency Pool = Annual R&D Budget $\\times 0.10$. Locked until officially approved by studio leadership."
+    },
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Reserving exactly **ten percent** of the total R&D budget exclusively for unforeseen technical blockers and market shifts.",
+       "children": []
+      },
+      {
+       "text": "Protecting primary development milestones against sudden third-party API deprecations or critical security vulnerability patches.",
+       "children": []
+      },
+      {
+       "text": "Establishing strict governance rules to prevent the contingency fund from subsidizing routine feature creep.",
+       "children": []
+      },
+      {
+       "text": "Releasing unspent contingency funds back into growth initiatives only during the final quarter of the fiscal year.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways for Studio R&D Financials",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Strictly adhere to the **50 percent rule** to maintain a healthy equilibrium between innovation and operational stability.",
+       "children": []
+      },
+      {
+       "text": "Select language toolchains based on **total cost of ownership**, factoring in C# efficiency versus C++ specialized overhead.",
+       "children": []
+      },
+      {
+       "text": "Validate that low-cost **SaaS pricing models** sustainably cover per-user cloud infrastructure and customer acquisition expenses.",
+       "children": []
+      },
+      {
+       "text": "Safeguard studio longevity by preserving a disciplined **ten percent contingency fund** and avoiding premature capital burn.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "title": "Electrodynamics Foundations: From Maxwell to Waves",
+ "subtitle": "Bridging Integral Laws, Differential Equations, and Electromagnetic Propagation",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Agenda and Learning Objectives",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Reviewing foundational laws of electricity and magnetism in **integral form**.",
+       "children": []
+      },
+      {
+       "text": "Transitioning to **differential form** using vector calculus theorems and physical intuition.",
+       "children": []
+      },
+      {
+       "text": "Identifying inconsistency in Ampere's Law and adding Maxwell's **displacement current**.",
+       "children": []
+      },
+      {
+       "text": "Deriving the **electromagnetic wave equation** step-by-step in vacuum.",
+       "children": []
+      },
+      {
+       "text": "Analyzing **wave velocity**, transverse polarization, and the Poynting vector.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Prerequisites include working knowledge of the **divergence theorem**, **Stokes theorem**, and vector identities."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Maxwell's Equations in Integral Form",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Gauss's Law for electricity relates total electric flux through a closed surface to enclosed free **charge density**.",
+       "children": [
+        "$\\oint_S \\mathbf{E} \\cdot d\\mathbf{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}$"
+       ]
+      },
+      {
+       "text": "Gauss's Law for magnetism proves the absolute **non-existence of magnetic monopoles** via zero closed surface flux.",
+       "children": [
+        "$\\oint_S \\mathbf{B} \\cdot d\\mathbf{A} = 0$"
+       ]
+      },
+      {
+       "text": "Faraday's Law of induction shows a changing magnetic flux through a surface induces an **electromotive force**.",
+       "children": [
+        "$\\oint_C \\mathbf{E} \\cdot d\\mathbf{l} = -\\frac{d}{dt} \\int_S \\mathbf{B} \\cdot d\\mathbf{A}$"
+       ]
+      },
+      {
+       "text": "Ampere-Maxwell Law relates magnetic field circulation around a loop to **conduction current** and displacement current.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Symmetry and Integration",
+     "text": "Integral forms are ideal for problems with high spatial symmetry like spherical, cylindrical, or planar geometries."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Transitioning to Differential Form",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Applying the **Divergence Theorem** converts surface integrals of vector fields into volume integrals of their divergences.",
+       "children": [
+        "$\\oint_S \\mathbf{V} \\cdot d\\mathbf{A} = \\int_V (\\nabla \\cdot \\mathbf{V}) \\, dV$"
+       ]
+      },
+      {
+       "text": "Applying **Stokes' Theorem** converts closed line loop integrals into surface integrals of the curl of the vector field.",
+       "children": [
+        "$\\oint_C \\mathbf{V} \\cdot d\\mathbf{l} = \\int_S (\\nabla \\times \\mathbf{V}) \\cdot d\\mathbf{A}$"
+       ]
+      },
+      {
+       "text": "Differential forms describe **local physics** at every specific point in space rather than macroscopic regions.",
+       "children": []
+      },
+      {
+       "text": "Local formulations are prerequisites for differential equations, **wave propagation studies**, and relativity.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Four Differential Maxwell Equations",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Gauss's Law states that the **divergence of the electric field** equals charge density divided by permittivity.",
+       "children": [
+        "$\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}$"
+       ]
+      },
+      {
+       "text": "Magnetic Gauss's Law states that the divergence of the **magnetic field** is identically zero everywhere in space.",
+       "children": [
+        "$\\nabla \\cdot \\mathbf{B} = 0$"
+       ]
+      },
+      {
+       "text": "Faraday's Law shows that the **curl of the electric field** equals the negative time derivative of magnetic field.",
+       "children": [
+        "$\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$"
+       ]
+      },
+      {
+       "text": "Ampere-Maxwell Law shows the **curl of the magnetic field** depends on current density and time-varying electric field.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Del Operator Notation",
+     "text": "Divergence is expressed as the dot product $\\nabla \\cdot$, while curl is expressed as the cross product $\\nabla \\times$."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Missing Link: Displacement Current",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Original Ampere's Law violated **conservation of charge** for time-dependent circuits involving charging capacitors.",
+       "children": []
+      },
+      {
+       "text": "Taking the divergence of the original Ampere curl equation yields a **non-zero divergence of a curl** contradiction.",
+       "children": [
+        "$\\nabla \\cdot (\\nabla \\times \\mathbf{B}) = 0 \\neq \\mu_0 \\nabla \\cdot \\mathbf{J}$"
+       ]
+      },
+      {
+       "text": "James Clerk Maxwell introduced the **displacement current** term representing the time derivative of the electric field.",
+       "children": []
+      },
+      {
+       "text": "Adding this term restored mathematical consistency and theoretically predicted **propagating electromagnetic disturbances**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Deriving the Wave Equation for Electric Fields",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Start in a **charge-free vacuum** region where charge density $\\rho = 0$ and current density $\\mathbf{J} = 0$.",
+       "children": [
+        "Simplifies field equations by removing source terms."
+       ]
+      },
+      {
+       "text": "Take the **spatial curl** of the differential Faraday Law equation relating electric and magnetic fields.",
+       "children": [
+        "Equation: $\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$"
+       ]
+      },
+      {
+       "text": "Apply the vector identity expressing **curl of curl** as gradient of divergence minus Laplacian.",
+       "children": [
+        "Vector identity: $\\nabla \\times (\\nabla \\times \\mathbf{E}) = \\nabla(\\nabla \\cdot \\mathbf{E}) - \\nabla^2 \\mathbf{E}$."
+       ]
+      },
+      {
+       "text": "Substitute the vacuum forms of **Gauss and Ampere-Maxwell laws** to eliminate magnetic field terms.",
+       "children": [
+        "Yields $\\nabla^2 \\mathbf{E} = \\mu_0 \\epsilon_0 \\frac{\\partial^2 \\mathbf{E}}{\\partial t^2}$."
+       ]
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Deriving the Wave Equation for Magnetic Fields",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Begin with the vacuum differential form of the **Ampere-Maxwell Law** linking magnetic curl to time-varying electric fields.",
+       "children": [
+        "Equation: $\\nabla \\times \\mathbf{B} = \\mu_0 \\epsilon_0 \\frac{\\partial \\mathbf{E}}{\\partial t}$"
+       ]
+      },
+      {
+       "text": "Take the **spatial curl** of both sides of the modified Ampere-Maxwell equation to prepare for vector identity substitution.",
+       "children": [
+        "Applies derivative operations consistently across the field equation."
+       ]
+      },
+      {
+       "text": "Apply the curl of curl identity, noting that the **magnetic divergence** is identically zero everywhere.",
+       "children": [
+        "Reduces the left side strictly to the negative Laplacian of the magnetic field vector."
+       ]
+      },
+      {
+       "text": "Substitute the differential Faraday Law into the resulting expression to yield a **second-order wave equation**.",
+       "children": [
+        "Both electric and magnetic fields satisfy identical wave equations in vacuum."
+       ]
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Properties of Electromagnetic Waves",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Wave Property",
+      "Physical Description"
+     ],
+     "rows": [
+      [
+       "Wave Speed ($c$)",
+       "Derived as $c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}} \\approx 3 \\times 10^8\\,\\text{m/s}$"
+      ],
+      [
+       "Polarization",
+       "$\\mathbf{E}$ and $\\mathbf{B}$ are mutually orthogonal and perpendicular to propagation direction $\\mathbf{k}$"
+      ],
+      [
+       "Field Amplitude Ratio",
+       "The magnitude ratio $E / B$ equals the speed of light $c$ in vacuum"
+      ],
+      [
+       "Energy and Momentum",
+       "Transported through space and quantified directionally by the Poynting vector $\\mathbf{S}$"
+      ]
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Maxwell equations successfully unify **electricity, magnetism, and optics** into a single elegant theoretical framework.",
+       "children": []
+      },
+      {
+       "text": "Integral forms suit macroscopic symmetric systems, while **differential forms** govern local continuous field behavior.",
+       "children": []
+      },
+      {
+       "text": "Maxwell's addition of **displacement current** resolved charge conservation paradoxes and enabled electromagnetic wave solutions.",
+       "children": []
+      },
+      {
+       "text": "Vacuum wave equations naturally yield the **speed of light** from fundamental constants $\\epsilon_0$ and $\\mu_0$.",
+       "children": []
+      },
+      {
+       "text": "Transverse electric and magnetic oscillations form **self-sustaining** propagating electromagnetic radiation across space.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Significance",
+     "text": "Mastery of these equations is the direct gateway to special relativity, modern field theory, and advanced electrodynamics."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

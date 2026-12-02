@@ -1,0 +1,198 @@
+{
+ "id": "N03",
+ "group": "slide-count",
+ "requested": 40,
+ "theme": "teal",
+ "pacingWaitS": 42.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 74.5,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 809,
+   "output_tokens": 6450,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 840,
+   "output_tokens": 7539,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2318,
+   "output_tokens": 1360,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2304,
+   "output_tokens": 1378,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2318,
+   "output_tokens": 1449,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2359,
+   "output_tokens": 1328,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2166,
+   "output_tokens": 870,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2365,
+   "output_tokens": 1215,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2307,
+   "output_tokens": 1547,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2320,
+   "output_tokens": 1398,
+   "reason": null
+  }
+ ],
+ "okCalls": 10,
+ "promptTokens": 20106,
+ "outputTokens": 24534,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 10
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 40,
+ "pagesMatch": true,
+ "overfull": [
+  {
+   "kind": "hbox",
+   "pt": 4.1625,
+   "slide": 4
+  }
+ ],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  3,
+  8,
+  9,
+  11,
+  12,
+  13,
+  14,
+  17,
+  18,
+  19,
+  20,
+  23
+ ],
+ "wordsPerSlide": [
+  103,
+  111,
+  93,
+  100,
+  86,
+  98,
+  102,
+  114,
+  98,
+  101,
+  118,
+  108,
+  103,
+  80,
+  83,
+  115,
+  115,
+  109,
+  118,
+  97,
+  96,
+  106,
+  98,
+  102,
+  87,
+  91,
+  89,
+  79,
+  77,
+  99,
+  90,
+  94,
+  87,
+  97,
+  99,
+  83,
+  69,
+  74,
+  71
+ ],
+ "avgWords": 95.9,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "text": 2,
+  "numbered": 6,
+  "bullets": 32,
+  "box": 33,
+  "table": 1
+ },
+ "math": {
+  "inline": 11,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "The Global Crucible: Understanding the Causes, Campaigns, Atrocities, and Consequences of World War II",
+ "pptxBytes": 4776339,
+ "analyseSeconds": 19.8,
+ "verdict": "pass"
+}

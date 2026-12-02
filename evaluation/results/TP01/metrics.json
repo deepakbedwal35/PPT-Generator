@@ -1,0 +1,106 @@
+{
+ "id": "TP01",
+ "group": "title-page",
+ "requested": 8,
+ "theme": "teal",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 8.9,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 786,
+   "output_tokens": 1462,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1413,
+   "output_tokens": 650,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1795,
+   "output_tokens": 1486,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 3994,
+ "outputTokens": 3598,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 8,
+ "pagesMatch": true,
+ "overfull": [
+  {
+   "kind": "hbox",
+   "pt": 4.1625,
+   "slide": 5
+  }
+ ],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  6,
+  7
+ ],
+ "wordsPerSlide": [
+  63,
+  91,
+  72,
+  63,
+  100,
+  111,
+  92
+ ],
+ "avgWords": 84.6,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 3,
+  "bullets": 4,
+  "equation": 1,
+  "table": 1,
+  "box": 3
+ },
+ "math": {
+  "inline": 17,
+  "inlineFallback": 0,
+  "equations": 1,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "course": "shown",
+  "guide": "shown",
+  "department": "shown",
+  "institution": "shown",
+  "date": "shown",
+  "presenter1": "shown"
+ },
+ "deckTitle": "Storing the Sun and the Wind",
+ "pptxBytes": 1027318,
+ "analyseSeconds": 5.3,
+ "verdict": "pass"
+}

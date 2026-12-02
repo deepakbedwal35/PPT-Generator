@@ -1,0 +1,315 @@
+{
+ "title": "Kubernetes for Backend Engineers: Moving Beyond Docker",
+ "subtitle": "Bridging single-container habits to distributed cluster orchestration",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Agenda and Core Kubernetes Primitives",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Transitioning mental models from **Docker Compose** to distributed **Kubernetes controllers**.",
+       "children": []
+      },
+      {
+       "text": "Understanding **pods**, **deployments**, and **services** as fundamental application building blocks.",
+       "children": []
+      },
+      {
+       "text": "Managing **configuration**, **secrets**, and application **health probes** securely.",
+       "children": []
+      },
+      {
+       "text": "Executing **zero-downtime deployments** and analyzing common architectural pitfalls.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "From Docker Compose to Kubernetes Architecture",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Docker runs containers on a single host; Kubernetes **schedules containers** across a cluster of nodes.",
+       "children": []
+      },
+      {
+       "text": "The **control plane** maintains desired state via API server, scheduler, and $\\text{etcd}$ database.",
+       "children": []
+      },
+      {
+       "text": "The **kubelet agent** on each worker node executes and monitors local container runtimes.",
+       "children": []
+      },
+      {
+       "text": "**Declarative configuration** replaces imperative docker run commands with YAML manifests stored in git.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Desired State Reconciliation",
+     "text": "$\\text{kubectl apply} \\rightarrow \\text{API Server} \\rightarrow \\text{etcd} \\rightarrow \\text{Scheduler} \\rightarrow \\text{Kubelet} \\rightarrow \\text{Container Runtime}$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Pods: The Atomic Unit of Scheduling",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "A **Pod** represents a single instance of a running process containing one or more tightly coupled containers.",
+       "children": [
+        "Containers share a network namespace, localhost IP, and storage volumes."
+       ]
+      },
+      {
+       "text": "Pods are inherently **ephemeral and disposable**; they are terminated and replaced rather than upgraded.",
+       "children": [
+        "Never rely on local container storage for persistent state."
+       ]
+      },
+      {
+       "text": "Multi-pod patterns are reserved for **sidecars** like log shippers or proxy agents.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Pod Manifest Structure",
+     "text": "apiVersion: v1\\nkind: Pod\\nmetadata:\\n name: web-api\\nspec:\\n containers:\\n - name: api\\n image: myapp:v1\\n ports:\\n - containerPort: 8080"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Deployments and ReplicaSets",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Deployments** manage ReplicaSets to ensure a specified number of identical pod replicas run continuously.",
+       "children": []
+      },
+      {
+       "text": "ReplicaSets **automatically replace** crashed, deleted, or evicted pods to maintain cluster desired state.",
+       "children": []
+      },
+      {
+       "text": "**Label selectors** bind deployment definitions dynamically to their underlying managed pod populations.",
+       "children": []
+      },
+      {
+       "text": "Scaling horizontally requires simply updating the **replica count integer** in your deployment manifest.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Replica Specification",
+     "text": "spec:\\n replicas: 3\\n selector:\\n matchLabels:\\n app: web-api\\n template:\\n metadata:\\n labels:\\n app: web-api"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Services and Cluster Networking",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Pods receive **ephemeral IP addresses** whenever rescheduled, making direct hardcoded references impossible.",
+       "children": []
+      },
+      {
+       "text": "**ClusterIP services** provide a stable internal IP and load balancing across matching backend pods.",
+       "children": []
+      },
+      {
+       "text": "NodePort and LoadBalancer service types **expose internal applications** to external client traffic.",
+       "children": []
+      },
+      {
+       "text": "**Internal DNS** automatically resolves service names to their corresponding cluster IP addresses.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "ClusterIP Service Example",
+     "text": "apiVersion: v1\\nkind: Service\\nmetadata:\\n name: web-api-svc\\nspec:\\n selector:\\n app: web-api\\n ports:\\n - port: 80\\n targetPort: 8080\\n type: ClusterIP"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "ConfigMaps and Secrets for Environment Separation",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**ConfigMaps** store non-confidential key-value configuration data decoupled entirely from container image builds",
+       "children": [
+        "Enables single immutable container images to run across development, staging, and production environments"
+       ]
+      },
+      {
+       "text": "**Secrets** manage sensitive information like database credentials and API tokens using base64 encoding layers",
+       "children": [
+        "Can be mounted as volumes or injected as environment variables securely into running containers"
+       ]
+      },
+      {
+       "text": "External secret operators integrate cluster workflows with enterprise vaults like **AWS Secrets Manager** or **HashiCorp Vault**",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "ConfigMap Manifest Example",
+     "text": "apiVersion: v1 kind: ConfigMap metadata: name: app-config data: DATABASE_HOST: postgres.internal LOG_LEVEL: debug"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Health Probes: Liveness, Readiness, and Startup",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Liveness probes** detect deadlocked or frozen processes and restart unhealthy containers automatically via HTTP or TCP checks",
+       "children": [
+        "Prevents applications from lingering in a broken state indefinitely without manual intervention"
+       ]
+      },
+      {
+       "text": "**Readiness probes** determine when a pod can accept traffic, preventing user requests from hitting initializing services",
+       "children": [
+        "Removes pods from Service load balancer endpoints during startup sequences or heavy cache warming"
+       ]
+      },
+      {
+       "text": "**Startup probes** protect slow-starting legacy applications from premature liveness probe termination failures",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Liveness Probe Configuration",
+     "text": "livenessProbe: httpGet: path: /healthz port: 8080 initialDelaySeconds: 5 periodSeconds: 10"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Worked Example: Deploying a Web API",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Production Deployment Pipeline",
+     "text": "kubectl apply -f deployment.yaml && kubectl apply -f service.yaml && kubectl rollout status deployment/web-api"
+    },
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Containerize a lightweight backend web API listening on port $8080$ using a multi-stage Dockerfile",
+       "children": []
+      },
+      {
+       "text": "Create a **Deployment manifest** defining 3 replicas, environment variables, and explicit resource requests",
+       "children": []
+      },
+      {
+       "text": "Define a **ClusterIP service manifest** mapping port $80$ externally to targetPort $8080$ internally",
+       "children": []
+      },
+      {
+       "text": "Apply manifests using CLI tools and verify pod health using kubectl get pods and real-time logs",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Common Beginner Mistakes to Avoid",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Using **latest image tags** instead of immutable semantic versioning tags or specific git commit hashes",
+       "children": []
+      },
+      {
+       "text": "Failing to set **CPU and memory resource requests and limits**, causing noisy-neighbor cluster instability",
+       "children": []
+      },
+      {
+       "text": "Hardcoding internal IP addresses or environment URLs instead of relying on **Kubernetes DNS services**",
+       "children": []
+      },
+      {
+       "text": "Neglecting to define readiness probes, causing dropped incoming traffic during rolling deployment updates",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Production Readiness Checklist",
+     "text": "Immutable tags + Resource quotas + DNS service discovery + Health probes"
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

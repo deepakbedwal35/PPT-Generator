@@ -1,0 +1,29 @@
+{
+ "id": "P05",
+ "group": "pdf-match",
+ "requested": 12,
+ "theme": "dark",
+ "pacingWaitS": 6.0,
+ "status": "error",
+ "code": 502,
+ "message": "Gemini returned an invalid deck plan. Try again.",
+ "generateSeconds": 8.8,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 14864,
+   "output_tokens": 2724,
+   "reason": null
+  }
+ ],
+ "okCalls": 1,
+ "promptTokens": 14864,
+ "outputTokens": 2724,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 1
+ },
+ "rateLimitedEvents": 0,
+ "verdict": "fail"
+}

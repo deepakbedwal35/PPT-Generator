@@ -1,0 +1,44 @@
+{
+ "id": "TP03",
+ "group": "title-page",
+ "requested": 6,
+ "theme": "academic",
+ "pacingWaitS": 12.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 7.5,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 788,
+   "output_tokens": 942,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1680,
+   "output_tokens": 1429,
+   "reason": null
+  }
+ ],
+ "okCalls": 2,
+ "promptTokens": 2468,
+ "outputTokens": 2371,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 2
+ },
+ "rateLimitedEvents": 0,
+ "compiles": false,
+ "compileError": "./main.tex:26: LaTeX Error: There's no line here to end.",
+ "analyseSeconds": 0.5,
+ "verdict": "fail"
+}

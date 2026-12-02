@@ -1,0 +1,112 @@
+{
+ "id": "H05",
+ "group": "hard-pdf",
+ "requested": 10,
+ "theme": "teal",
+ "pacingWaitS": 10.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 9.2,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 15005,
+   "output_tokens": 1641,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 7930,
+   "output_tokens": 941,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 8311,
+   "output_tokens": 1353,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 31246,
+ "outputTokens": 3935,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 10,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  3
+ ],
+ "wordsPerSlide": [
+  53,
+  99,
+  83,
+  79,
+  72,
+  80,
+  77,
+  63,
+  75
+ ],
+ "avgWords": 75.7,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 2,
+  "bullets": 7,
+  "box": 2,
+  "equation": 2
+ },
+ "math": {
+  "inline": 24,
+  "inlineFallback": 0,
+  "equations": 2,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Deep Residual Learning for Image Recognition (ResNet)",
+ "sources": {
+  "withFooter": 7,
+  "withoutFooter": [
+   2,
+   10
+  ],
+  "outOfRange": [],
+  "labels": [
+   "p. 1",
+   "pp. 2–3",
+   "pp. 2–3",
+   "pp. 4, 6",
+   "p. 6",
+   "pp. 4, 12",
+   "pp. 1, 7"
+  ]
+ },
+ "pptxBytes": 989459,
+ "analyseSeconds": 5.6,
+ "verdict": "pass"
+}

@@ -1,0 +1,438 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{Madrid}
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Foundations of Machine Learning]{Foundations of Machine Learning}
+\subtitle{A First-Year Computer Science Introduction to Core Concepts and Algorithms}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Lecture Roadmap and Core Objectives}
+\begin{enumerate}
+  \item Foundations: Understanding machine learning paradigms and distinguishing them from traditional programming.
+  \item Paradigms: Exploring supervised, unsupervised, and reinforcement learning strategies for diverse computational tasks.
+  \item Algorithms \& Engineering: Examining core mathematical predictors, data preprocessing pipelines, and model evaluation metrics.
+  \item Practicality: Discussing critical engineering considerations including overfitting, bias, and ethical implications in deployment.
+\end{enumerate}
+This 29-slide curriculum is specifically designed for first-year computer science undergraduates to bridge theoretical concepts with practical implementation.\par
+\end{frame}
+
+\begin{frame}[t,shrink=1]{What is Machine Learning?}
+\begin{itemize}
+  \item \textbf{Definition}: Arthur Samuel defined machine learning as providing computers the ability to learn without being explicitly programmed.
+  \item \textbf{Traditional Logic}: Conventional software relies on hard-coded rules and explicit logic to transform inputs into outputs.
+  \item \textbf{Statistical Induction}: Machine learning ingests large datasets to automatically induce governing rules from input-output pairs.
+  \item \textbf{Generalization Goal}: The primary objective is performing accurately on unseen data rather than memorizing training examples.
+\end{itemize}
+\begin{block}{Core Comparison}
+Traditional Programming: Rules + Data $\rightarrow$ Output. Machine Learning: Data + Output $\rightarrow$ Rules.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Traditional Programming vs Machine Learning}
+\begin{tabular}{p{0.300\textwidth}p{0.300\textwidth}p{0.300\textwidth}}
+\toprule
+\textbf{Feature} & \textbf{Traditional} & \textbf{Machine Learning} \\
+\midrule
+Engineering Focus & Manual logic & Data \& Loss \\
+Input Handling & Structured/Small & Unstructured/Large \\
+Transparency & Deterministic & Probabilistic \\
+Edge Cases & Hand-coded & Model learned \\
+\bottomrule
+\end{tabular}
+While rule-based systems are transparent and predictable, machine learning models effectively handle high-dimensional, noisy data through statistical patterns.\par
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Machine Learning Lifecycle}
+\begin{enumerate}
+  \item \textbf{Problem Formulation}: Define whether the task requires supervised, unsupervised, or reinforcement learning approaches.
+  \item \textbf{Data Ingestion}: Gather raw information from databases, APIs, or real-time user interactions for processing.
+  \item \textbf{Data Engineering}: Clean raw inputs and perform feature extraction to create high-quality numerical vectors.
+  \item \textbf{Model Execution}: Iterate through training, evaluation, and deployment to build robust, scalable predictive systems.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Supervised Learning: Concepts and Goals}
+\begin{itemize}
+  \item \textbf{Core Definition}: Algorithms train on a dataset consisting of input features paired with ground truth labels.
+  \item \textbf{Mapping Function}: The model attempts to learn a function $f: X \rightarrow Y$ to predict labels for new inputs.
+  \item \textbf{Regression Tasks}: Predict continuous numerical values such as housing prices, stock trends, or temperature variations.
+  \item \textbf{Classification Tasks}: Predict discrete categorical labels such as identifying spam emails or classifying medical images.
+\end{itemize}
+\[ D = \{(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)\} \]
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Supervised Learning: Regression Examples}
+\begin{exampleblock}{Regression Example}
+Task: predict a continuous variable $y$ from feature vector $\mathbf{x}$.
+\end{exampleblock}
+\begin{itemize}
+  \item \textbf{Predicting residential real estate prices} using square footage, neighborhood, and number of bedrooms
+  \item \textbf{Forecasting hourly energy consumption} for the next day based on weather forecasts and historical demand
+  \item \textbf{Estimating remaining useful life} of an industrial aircraft engine from sensor telemetry data
+  \item \textbf{Continuous outputs} require continuous evaluation metrics such as Mean Squared Error or Mean Absolute Error
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Supervised Learning: Classification Examples}
+\begin{exampleblock}{Binary Classification Example}
+Task: separate data into two distinct classes using a binary label $y\in\{0,1\}$.
+\end{exampleblock}
+\begin{itemize}
+  \item \textbf{Categorizing email} as legitimate inbox mail or malicious phishing spam
+  \item \textbf{Diagnosing medical imaging} to label tissue samples as benign or malignant tumors
+  \item \textbf{Optical character recognition} for handwritten digits in postal zip code databases
+  \item \textbf{Discrete outputs} require categorical metrics such as accuracy, precision, recall, and F1score
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Unsupervised Learning: Finding Hidden Structure}
+\begin{itemize}
+  \item \textbf{Unsupervised algorithms} operate on datasets containing only input features without any accompanying labels
+  \item \textbf{Clustering} groups data points into natural clusters based on feature similarity and distance metrics
+  \item \textbf{Dimensionality reduction} compresses highdimensional feature spaces while preserving essential variance
+  \item \textbf{Anomaly detection} identifies rare items that differ significantly from the majority of the data
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Unsupervised Learning: Clustering and Dimensionality}
+\begin{exampleblock}{Clustering \& PCA Example}
+Illustrates $k$-means clustering and PCA visualization in multidimensional space.
+\end{exampleblock}
+\begin{itemize}
+  \item \textbf{Customer segmentation} groups retail buyers by purchasing behavior for targeted marketing
+  \item \textbf{Gene expression analysis} clusters DNA microarray data to identify distinct cancer subclasses
+  \item \textbf{Principal Component Analysis} compresses hundreds of financial indicators into uncorrelated principal components
+  \item \textbf{Unsupervised models} lack groundtruth labels, so evaluation is qualitative or based on internal cohesion metrics
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Reinforcement Learning: Learning Through Action}
+\begin{block}{Markov Decision Process (MDP)}
+An MDP is defined by a set of states $S$, actions $A$, transition probabilities $T(s'\mid s,a)$, and reward function $R(s,a)$.
+\end{block}
+\begin{itemize}
+  \item \textbf{Agentenvironment interaction}: the agent observes a state, selects an action, and receives a numerical reward
+  \item \textbf{Goal}: learn a policy $\pi(a\mid s)$ that maximizes expected cumulative discounted reward $\sum_{t}\gamma^{t}R_{t}$
+  \item \textbf{Exploration vs. exploitation} requires balancing trying new actions with leveraging known rewarding actions
+  \item \textbf{Applications} include autonomous robotics, gameplaying systems like AlphaGo, and dynamic resource management
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Linear Algebra Foundations for Machine Learning}
+\begin{itemize}
+  \item \textbf{Scalars} represent single numerical values, while \textbf{vectors} are 1D arrays of features for one sample
+  \item \textbf{Matrices} represent 2D datasets where rows correspond to samples and columns correspond to distinct features
+  \item \textbf{Matrix multiplication} forms the computational backbone of linear transformations and neuralnetwork layer operations
+  \item \textbf{Dot products} calculate geometric similarity and projections between feature vectors in multidimensional space
+\end{itemize}
+\begin{block}{Detail}
+Matrix dimensions: Dataset $X$ is shape $(N\,\text{samples}\times D\,\text{features})$; weight vector $w$ is shape $(D\times 1)$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Probability and Statistics Prerequisites}
+\begin{itemize}
+  \item \textbf{Probability distributions} model uncertainty in datagenerating processes, e.g., Gaussian normal distribution
+  \item \textbf{Expected value} and \textbf{variance} summarize central tendency and spread within numerical feature columns
+  \item \textbf{Conditional probability} $P(A|B)$ underpins Bayes Theorem for probabilistic classification models like Naive Bayes
+  \item \textbf{Maximum Likelihood Estimation} estimates model parameters that maximize the probability of observing the training data
+\end{itemize}
+\begin{block}{Detail}
+Bayes Theorem: $P(Y|X)=\frac{P(X|Y)\,P(Y)}{P(X)}$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Data Preprocessing and Feature Engineering}
+\begin{enumerate}
+  \item Handle missing values through imputation or row removal to prevent runtime errors during model training
+  \item Apply feature scaling via standardization or minmax normalization to ensure gradient descent converges efficiently
+  \item Encode categorical variables into numeric form using onehot encoding or label encoding
+  \item Select relevant features to remove redundant or noisy columns, reducing complexity and overfitting risk
+\end{enumerate}
+\begin{block}{Detail}
+Standardization formula: $z = \frac{x - \text{mean}}{\text{standard\_deviation}}$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Training, Validation, and Test Data Splitting}
+\begin{itemize}
+  \item \textbf{Training set} is used by optimization algorithms to adjust model weights and learn underlying patterns
+  \item \textbf{Validation set} guides hyperparameter tuning and model selection without leaking test information
+  \item \textbf{Test set} remains untouched during training and provides the final unbiased performance evaluation
+  \item \textbf{Standard splitting ratios} typically allocate 7080\% for training and the remainder for validation and testing
+\end{itemize}
+\begin{block}{Detail}
+Data partition example: Train 70\%, Validation 15\%, Test 15\%
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Linear Regression: The Simplest Predictor}
+\begin{itemize}
+  \item \textbf{Linear regression} models the relationship between a continuous target variable and one or more input features
+  \item The model equation computes $\hat{y}$ as the weighted sum of features plus a bias intercept term
+  \item \textbf{Ordinary Least Squares} finds optimal parameters by minimizing the sum of squared residuals
+  \item Assumes a \textbf{linear relationship} between inputs and output, making it sensitive to nonlinear complexities
+\end{itemize}
+\begin{block}{Detail}
+Equation: $\hat{y}=w_{0}+w_{1}x_{1}+w_{2}x_{2}+\dots+w_{d}x_{d}$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Logistic Regression: Binary Classification}
+\begin{itemize}
+  \item \textbf{Logistic regression} is a classification algorithm used for predicting binary outcomes despite its name
+  \item \textbf{Sigmoid activation} function squashes any real-valued number into an output range between zero and one
+  \item \textbf{Outputs} represent estimated probabilities of belonging to the positive class given the input feature vector
+  \item \textbf{Decision boundaries} are established by thresholding the predicted probability at 0.5
+\end{itemize}
+\begin{block}{Sigmoid Function}
+$\sigma(z) = \frac{1}{1 + e^{-z}}$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Decision Trees: Rule-Based Splits}
+\begin{itemize}
+  \item \textbf{Decision trees} partition feature space into rectangular regions through a hierarchy of binary conditional splits
+  \item \textbf{Node evaluation} examines every feature to find the split that maximizes information gain
+  \item \textbf{Impurity metrics} such as Gini impurity and Entropy measure the disorder or mixture of classes in a node
+  \item \textbf{Interpretability} is high and preprocessing minimal, but trees are prone to severe overfitting
+\end{itemize}
+\begin{block}{Information Gain}
+$\text{Information Gain} = \text{Parent Impurity} - \text{Weighted Average of Child Impurities}$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{K-Nearest Neighbors Algorithm}
+\begin{itemize}
+  \item \textbf{KNN} is a lazy learning algorithm that stores the entire training dataset without building an explicit parametric model
+  \item \textbf{Distance calculation} uses Euclidean or Manhattan metrics to compare a new point to all training examples
+  \item \textbf{Neighbor voting} identifies the $k$ closest training neighbors and assigns the majority class label or averages regression values
+  \item \textbf{Inference cost} is computationally expensive because distance calculation scales linearly with dataset size
+\end{itemize}
+\begin{block}{Euclidean Distance}
+$d(p, q) = \sqrt{\sum_{i}(p_{i} - q_{i})^{2}}$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Introduction to Artificial Neural Networks}
+\begin{itemize}
+  \item \textbf{Artificial neurons} are inspired by biological neurons and consist of layered nodes connected by weighted edges
+  \item \textbf{Layer roles}: input layers receive feature vectors, hidden layers extract hierarchical representations, output layers produce predictions
+  \item \textbf{Non-linear activations} such as ReLU, tanh, or sigmoid enable networks to learn complex decision boundaries
+  \item \textbf{Universal approximation} theorem states feedforward networks can approximate any continuous function given sufficient hidden units
+\end{itemize}
+\begin{block}{Neuron Computation}
+$\text{output} = \text{activation}\big(\sum_{i} w_{i} x_{i} + \text{bias}\big)$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Loss Functions and Optimization}
+\begin{itemize}
+  \item \textbf{Loss functions} quantify the error or penalty between model predictions and ground truth labels
+  \item \textbf{Gradient descent} iteratively updates weights in the opposite direction of the gradient of the loss
+  \item \textbf{Learning rate} controls step size; too large causes divergence, too small stalls convergence
+  \item \textbf{Advanced optimizers} such as SGD and Adam compute gradients on minibatches to accelerate training on massive datasets
+\end{itemize}
+\begin{block}{Gradient Update Rule}
+$w_{\text{new}} = w_{\text{old}} - \eta \; \nabla_{w}\text{Loss}$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Overfitting and Underfitting}
+  \small
+\begin{itemize}
+  \item \textbf{Underfitting} occurs when a model is too simple to capture underlying patterns, resulting in high training and test error.
+  \begin{itemize}
+    \item Model lacks sufficient capacity to represent the true data distribution.
+  \end{itemize}
+  \item \textbf{Overfitting} happens when a model memorizes training noise and outliers, yielding near-zero training error but terrible test performance.
+  \begin{itemize}
+    \item Fails to generalize beyond the specific samples seen during training.
+  \end{itemize}
+  \item \textbf{Bias} represents the error from simplistic assumptions; \textbf{variance} represents sensitivity to training set fluctuations.
+  \begin{itemize}
+    \item High bias causes underfitting; high variance causes overfitting.
+  \end{itemize}
+  \item Model complexity must be balanced carefully against dataset size to achieve optimal generalization performance.
+\end{itemize}
+\begin{block}{Bias-Variance Tradeoff}
+Total expected error is composed of $\text{Bias}^2 + \text{Variance} + \text{Irreducible Noise}$. The optimal model complexity minimizes the sum of bias and variance.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Regularization Techniques}
+  \small
+\begin{itemize}
+  \item Regularization adds a \textbf{penalty term} to the loss function to discourage overly complex models and large weight values.
+  \begin{itemize}
+    \item Controls model capacity without reducing the number of input features.
+  \end{itemize}
+  \item \textbf{L1 regularization (Lasso)} adds the absolute sum of weights, driving insignificant feature coefficients exactly to zero.
+  \begin{itemize}
+    \item Performs automatic feature selection by eliminating useless variables.
+  \end{itemize}
+  \item \textbf{L2 regularization (Ridge)} adds the squared sum of weights, shrinking coefficients smoothly toward zero without elimination.
+  \item \textbf{Dropout} randomly deactivates a percentage of neural network nodes during training batches to prevent co-adaptation.
+\end{itemize}
+\begin{exampleblock}{Mathematical Penalties}
+Ridge penalty adds $\lambda \sum w_i^2$ to the loss. Lasso penalty adds $\lambda \sum |w_i|$ to the loss, where $\lambda$ controls regularization strength.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Evaluating Classification Models}
+\begin{itemize}
+  \item A \textbf{confusion matrix} tallies true positives, false positives, true negatives, and false negatives for binary classification.
+  \item \textbf{Accuracy} measures overall correct predictions but can be highly misleading on severely imbalanced datasets.
+  \item \textbf{Precision} measures the proportion of positive identifications that were actually correct, minimizing false positives.
+  \item \textbf{Recall} measures the proportion of actual positives that were identified correctly, minimizing false negatives.
+\end{itemize}
+\begin{block}{Confusion Matrix Structure}
+Rows represent Actual classes (Positive, Negative) and Columns represent Predicted classes (Positive, Negative), creating four fundamental outcome quadrants.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Advanced Evaluation: ROC and AUC Curves}
+  \small
+\begin{itemize}
+  \item \textbf{ROC curve} plots True Positive Rate against False Positive Rate across various classification decision thresholds.
+  \begin{itemize}
+    \item Visualizes the trade-off between sensitivity and specificity across all possible cutoffs.
+  \end{itemize}
+  \item \textbf{Area Under the Curve (AUC)} summarizes overall model discrimination capability from $0.5$ (random guess) to $1.0$ (perfect).
+  \item \textbf{F1-score} calculates the harmonic mean of precision and recall to provide a single balanced performance metric.
+  \item \textbf{Cross-validation} partitions training data into $k$ folds, training and evaluating $k$ times to ensure robust estimates.
+\end{itemize}
+\begin{block}{Metric Definitions}
+$\text{TPR} = \frac{\text{TP}}{\text{TP} + \text{FN}}$ and $\text{FPR} = \frac{\text{FP}}{\text{FP} + \text{TN}}$. The AUC integrates the ROC curve from $0$ to $1$.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Machine Learning Tooling Ecosystem}
+\begin{itemize}
+  \item \textbf{Python} is the dominant programming language for machine learning due to its vast scientific computing ecosystem.
+  \item \textbf{NumPy and Pandas} provide efficient vectorized array operations and tabular data manipulation primitives in memory.
+  \item \textbf{Scikit-learn} offers robust, standardized implementations of classical machine learning algorithms and preprocessing utilities.
+  \item \textbf{PyTorch and TensorFlow} provide automatic differentiation and GPU acceleration for training deep neural networks.
+\end{itemize}
+\begin{block}{The Software Stack}
+Hardware (GPUs) $\rightarrow$ Low-level kernels (CUDA/C++) $\rightarrow$ Frameworks (PyTorch/TensorFlow) $\rightarrow$ Application APIs.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Ethical Considerations in Machine Learning}
+  \small
+\begin{itemize}
+  \item \textbf{Algorithmic bias} occurs when training data reflects historical prejudices, leading to discriminatory predictions.
+  \begin{itemize}
+    \item Models perpetuate societal inequalities if input data contains systemic skews.
+  \end{itemize}
+  \item \textbf{Fairness and transparency} are essential requirements for deploying automated decision systems in society.
+  \begin{itemize}
+    \item Stakeholders must understand how and why high-stakes decisions are made.
+  \end{itemize}
+  \item \textbf{Data privacy regulations} like GDPR mandate strict consent and data minimization practices in pipelines.
+  \begin{itemize}
+    \item Protecting user identity prevents unauthorized tracking and profiling.
+  \end{itemize}
+  \item \textbf{Model interpretability tools} help developers explain individual predictions in regulated domains.
+  \begin{itemize}
+    \item Techniques like SHAP and LIME attribute prediction scores back to original features.
+  \end{itemize}
+\end{itemize}
+\begin{block}{Ethics Pipeline}
+Bias audit $\rightarrow$ Fairness testing $\rightarrow$ Transparent reporting $\rightarrow$ Human-in-the-loop oversight.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Current State of the Art and Future Trends}
+  \small
+\begin{itemize}
+  \item \textbf{Foundation models} have transformed natural language processing, computer vision, and multimodal tasks.
+  \begin{itemize}
+    \item Massive pre-trained networks serve as general-purpose backbones for diverse applications.
+  \end{itemize}
+  \item \textbf{Transfer learning} allows practitioners to fine-tune pre-trained architectures on small domain datasets.
+  \begin{itemize}
+    \item Significantly reduces computation costs and training time for specialized tasks.
+  \end{itemize}
+  \item \textbf{Edge AI} deploys quantized machine learning models onto resource-constrained mobile and IoT devices.
+  \begin{itemize}
+    \item Enables real-time inference locally without requiring constant cloud connectivity.
+  \end{itemize}
+  \item \textbf{AutoML platforms} automate feature engineering, algorithm selection, and hyperparameter tuning.
+  \begin{itemize}
+    \item Democratizes model building while requiring human guidance for problem framing.
+  \end{itemize}
+\end{itemize}
+\begin{exampleblock}{Paradigm Shift}
+The industry has shifted decisively from training custom models from scratch to fine-tuning massive pre-trained foundation models.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Common Pitfalls for Beginning Practitioners}
+  \small
+\begin{itemize}
+  \item \textbf{Data leakage} occurs when test set information inadvertently contaminates training during preprocessing.
+  \begin{itemize}
+    \item Leads to overly optimistic validation scores that collapse during real-world deployment.
+  \end{itemize}
+  \item \textbf{Ignoring simple baselines} often leads to complex neural networks when linear models suffice.
+  \begin{itemize}
+    \item Always establish a naive baseline before implementing sophisticated architectures.
+  \end{itemize}
+  \item \textbf{Failing to scale features} destroys gradient descent convergence and degrades model performance.
+  \begin{itemize}
+    \item Unnormalized inputs cause distance metrics and gradient updates to skew toward larger scales.
+  \end{itemize}
+  \item \textbf{Confusing correlation with causation} results in flawed predictive models for policy decisions.
+  \begin{itemize}
+    \item Machine learning identifies statistical associations, not underlying causal mechanisms.
+  \end{itemize}
+\end{itemize}
+\begin{alertblock}{Debugging Checklist}
+Check data splits $\rightarrow$ Verify feature scaling $\rightarrow$ Establish simple baselines $\rightarrow$ Audit evaluation metrics.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Key Takeaways and Foundations for Further Study}
+  \small
+\begin{itemize}
+  \item \textbf{Empirical learning} replaces hard-coded procedural rules with statistical models trained on data.
+  \begin{itemize}
+    \item Optimization algorithms minimize loss functions to iteratively improve predictive accuracy.
+  \end{itemize}
+  \item \textbf{Mathematical prerequisites} including linear algebra and probability form the bedrock of algorithms.
+  \begin{itemize}
+    \item Understanding vector spaces and probability distributions is crucial for advanced study.
+  \end{itemize}
+  \item \textbf{Rigorous evaluation} demands proper data splitting, cross-validation, and context-aware metrics.
+  \begin{itemize}
+    \item Accuracy alone is insufficient; precision, recall, and ROC-AUC reveal true model behavior.
+  \end{itemize}
+  \item \textbf{Balanced competency} requires combining theoretical algorithmic insights with practical framework skills.
+  \begin{itemize}
+    \item First-year students are now prepared to tackle specialized coursework in deep learning and data science.
+  \end{itemize}
+\end{itemize}
+\begin{block}{Core Competencies Established}
+Mastery of machine learning paradigms, data preprocessing workflows, core algorithms, and responsible engineering practices.
+\end{block}
+\end{frame}
+
+\end{document}

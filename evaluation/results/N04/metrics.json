@@ -1,0 +1,207 @@
+{
+ "id": "N04",
+ "group": "slide-count",
+ "requested": 30,
+ "theme": "dark",
+ "pacingWaitS": 32.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 27.2,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 13970,
+   "output_tokens": 4940,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 8265,
+   "output_tokens": 1229,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 7716,
+   "output_tokens": 1182,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 8117,
+   "output_tokens": 1253,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 9730,
+   "output_tokens": 1548,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 8028,
+   "output_tokens": 1262,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 7752,
+   "output_tokens": 1033,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 7775,
+   "output_tokens": 1080,
+   "reason": null
+  }
+ ],
+ "okCalls": 8,
+ "promptTokens": 71353,
+ "outputTokens": 13527,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 8
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 30,
+ "pagesMatch": true,
+ "overfull": [
+  {
+   "kind": "hbox",
+   "pt": 7.70369,
+   "slide": 6
+  },
+  {
+   "kind": "hbox",
+   "pt": 7.70369,
+   "slide": 26
+  }
+ ],
+ "shrunkSlides": {
+  "27": {
+   "overflowPt": 23.2,
+   "approxScale": 0.9
+  }
+ },
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  61,
+  70,
+  75,
+  73,
+  92,
+  81,
+  75,
+  76,
+  80,
+  65,
+  76,
+  93,
+  69,
+  92,
+  51,
+  64,
+  87,
+  59,
+  77,
+  74,
+  108,
+  91,
+  82,
+  89,
+  92,
+  92,
+  87,
+  66,
+  90
+ ],
+ "avgWords": 78.9,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "bullets": 25,
+  "table": 4,
+  "text": 3,
+  "box": 7,
+  "equation": 2
+ },
+ "math": {
+  "inline": 75,
+  "inlineFallback": 0,
+  "equations": 2,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 6,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "An In-Depth Analysis of the Transformer Model Architecture",
+ "sources": {
+  "withFooter": 27,
+  "withoutFooter": [
+   2,
+   30
+  ],
+  "outOfRange": [],
+  "labels": [
+   "p. 2",
+   "p. 2",
+   "p. 6",
+   "p. 6",
+   "pp. 2, 6",
+   "p. 3",
+   "p. 3",
+   "pp. 3, 5",
+   "pp. 3–4",
+   "p. 4",
+   "p. 4",
+   "pp. 4–5",
+   "pp. 4–5",
+   "pp. 4–5",
+   "pp. 3, 5",
+   "pp. 3, 5",
+   "pp. 3, 5",
+   "p. 5",
+   "p. 6",
+   "p. 6",
+   "p. 7",
+   "pp. 7–8",
+   "p. 8",
+   "pp. 1, 8",
+   "p. 9",
+   "pp. 9–10",
+   "pp. 7, 15"
+  ]
+ },
+ "pptxBytes": 3214873,
+ "analyseSeconds": 12.3,
+ "verdict": "pass"
+}

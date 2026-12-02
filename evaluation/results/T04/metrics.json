@@ -1,0 +1,91 @@
+{
+ "id": "T04",
+ "group": "topic",
+ "requested": 8,
+ "theme": "academic",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 8.8,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 809,
+   "output_tokens": 1525,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1465,
+   "output_tokens": 544,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1910,
+   "output_tokens": 1201,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 4184,
+ "outputTokens": 3270,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 8,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  65,
+  77,
+  77,
+  75,
+  66,
+  95,
+  93
+ ],
+ "avgWords": 78.3,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 2,
+  "box": 2,
+  "bullets": 4,
+  "table": 1,
+  "text": 1
+ },
+ "math": {
+  "inline": 3,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "Mastering Cryptobiosis: The Extreme Survival Mechanisms of Tardigrades",
+ "pptxBytes": 968895,
+ "analyseSeconds": 5.5,
+ "verdict": "pass"
+}

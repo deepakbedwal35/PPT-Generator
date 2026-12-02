@@ -1,0 +1,146 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{Madrid}
+\usecolortheme[RGB={0,102,94}]{structure}
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Kubernetes for Backend Engineers]{Kubernetes for Backend Engineers: Moving Beyond Docker}
+\subtitle{Bridging single-container habits to distributed cluster orchestration}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Agenda and Core Kubernetes Primitives}
+\begin{enumerate}
+  \item Transitioning mental models from \textbf{Docker Compose} to distributed \textbf{Kubernetes controllers}.
+  \item Understanding \textbf{pods}, \textbf{deployments}, and \textbf{services} as fundamental application building blocks.
+  \item Managing \textbf{configuration}, \textbf{secrets}, and application \textbf{health probes} securely.
+  \item Executing \textbf{zero-downtime deployments} and analyzing common architectural pitfalls.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{From Docker Compose to Kubernetes Architecture}
+\begin{itemize}
+  \item Docker runs containers on a single host; Kubernetes \textbf{schedules containers} across a cluster of nodes.
+  \item The \textbf{control plane} maintains desired state via API server, scheduler, and $\text{etcd}$ database.
+  \item The \textbf{kubelet agent} on each worker node executes and monitors local container runtimes.
+  \item \textbf{Declarative configuration} replaces imperative docker run commands with YAML manifests stored in git.
+\end{itemize}
+\begin{block}{Desired State Reconciliation}
+$\text{kubectl apply} \rightarrow \text{API Server} \rightarrow \text{etcd} \rightarrow \text{Scheduler} \rightarrow \text{Kubelet} \rightarrow \text{Container Runtime}$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Pods: The Atomic Unit of Scheduling}
+\begin{itemize}
+  \item A \textbf{Pod} represents a single instance of a running process containing one or more tightly coupled containers.
+  \begin{itemize}
+    \item Containers share a network namespace, localhost IP, and storage volumes.
+  \end{itemize}
+  \item Pods are inherently \textbf{ephemeral and disposable}; they are terminated and replaced rather than upgraded.
+  \begin{itemize}
+    \item Never rely on local container storage for persistent state.
+  \end{itemize}
+  \item Multi-pod patterns are reserved for \textbf{sidecars} like log shippers or proxy agents.
+\end{itemize}
+\begin{exampleblock}{Pod Manifest Structure}
+apiVersion: v1\textbackslash{}nkind: Pod\textbackslash{}nmetadata:\textbackslash{}n name: web-api\textbackslash{}nspec:\textbackslash{}n containers:\textbackslash{}n - name: api\textbackslash{}n image: myapp:v1\textbackslash{}n ports:\textbackslash{}n - containerPort: 8080
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Deployments and ReplicaSets}
+\begin{itemize}
+  \item \textbf{Deployments} manage ReplicaSets to ensure a specified number of identical pod replicas run continuously.
+  \item ReplicaSets \textbf{automatically replace} crashed, deleted, or evicted pods to maintain cluster desired state.
+  \item \textbf{Label selectors} bind deployment definitions dynamically to their underlying managed pod populations.
+  \item Scaling horizontally requires simply updating the \textbf{replica count integer} in your deployment manifest.
+\end{itemize}
+\begin{exampleblock}{Replica Specification}
+spec:\textbackslash{}n replicas: 3\textbackslash{}n selector:\textbackslash{}n matchLabels:\textbackslash{}n app: web-api\textbackslash{}n template:\textbackslash{}n metadata:\textbackslash{}n labels:\textbackslash{}n app: web-api
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Services and Cluster Networking}
+\begin{itemize}
+  \item Pods receive \textbf{ephemeral IP addresses} whenever rescheduled, making direct hardcoded references impossible.
+  \item \textbf{ClusterIP services} provide a stable internal IP and load balancing across matching backend pods.
+  \item NodePort and LoadBalancer service types \textbf{expose internal applications} to external client traffic.
+  \item \textbf{Internal DNS} automatically resolves service names to their corresponding cluster IP addresses.
+\end{itemize}
+\begin{block}{ClusterIP Service Example}
+apiVersion: v1\textbackslash{}nkind: Service\textbackslash{}nmetadata:\textbackslash{}n name: web-api-svc\textbackslash{}nspec:\textbackslash{}n selector:\textbackslash{}n app: web-api\textbackslash{}n ports:\textbackslash{}n - port: 80\textbackslash{}n targetPort: 8080\textbackslash{}n type: ClusterIP
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{ConfigMaps and Secrets for Environment Separation}
+\begin{itemize}
+  \item \textbf{ConfigMaps} store non-confidential key-value configuration data decoupled entirely from container image builds
+  \begin{itemize}
+    \item Enables single immutable container images to run across development, staging, and production environments
+  \end{itemize}
+  \item \textbf{Secrets} manage sensitive information like database credentials and API tokens using base64 encoding layers
+  \begin{itemize}
+    \item Can be mounted as volumes or injected as environment variables securely into running containers
+  \end{itemize}
+  \item External secret operators integrate cluster workflows with enterprise vaults like \textbf{AWS Secrets Manager} or \textbf{HashiCorp Vault}
+\end{itemize}
+\begin{block}{ConfigMap Manifest Example}
+apiVersion: v1 kind: ConfigMap metadata: name: app-config data: DATABASE\_HOST: postgres.internal LOG\_LEVEL: debug
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Health Probes: Liveness, Readiness, and Startup}
+\begin{itemize}
+  \item \textbf{Liveness probes} detect deadlocked or frozen processes and restart unhealthy containers automatically via HTTP or TCP checks
+  \begin{itemize}
+    \item Prevents applications from lingering in a broken state indefinitely without manual intervention
+  \end{itemize}
+  \item \textbf{Readiness probes} determine when a pod can accept traffic, preventing user requests from hitting initializing services
+  \begin{itemize}
+    \item Removes pods from Service load balancer endpoints during startup sequences or heavy cache warming
+  \end{itemize}
+  \item \textbf{Startup probes} protect slow-starting legacy applications from premature liveness probe termination failures
+\end{itemize}
+\begin{block}{Liveness Probe Configuration}
+livenessProbe: httpGet: path: /healthz port: 8080 initialDelaySeconds: 5 periodSeconds: 10
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Worked Example: Deploying a Web API}
+\begin{exampleblock}{Production Deployment Pipeline}
+kubectl apply -f deployment.yaml \&\& kubectl apply -f service.yaml \&\& kubectl rollout status deployment/web-api
+\end{exampleblock}
+\begin{enumerate}
+  \item Containerize a lightweight backend web API listening on port $8080$ using a multi-stage Dockerfile
+  \item Create a \textbf{Deployment manifest} defining 3 replicas, environment variables, and explicit resource requests
+  \item Define a \textbf{ClusterIP service manifest} mapping port $80$ externally to targetPort $8080$ internally
+  \item Apply manifests using CLI tools and verify pod health using kubectl get pods and real-time logs
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Common Beginner Mistakes to Avoid}
+\begin{itemize}
+  \item Using \textbf{latest image tags} instead of immutable semantic versioning tags or specific git commit hashes
+  \item Failing to set \textbf{CPU and memory resource requests and limits}, causing noisy-neighbor cluster instability
+  \item Hardcoding internal IP addresses or environment URLs instead of relying on \textbf{Kubernetes DNS services}
+  \item Neglecting to define readiness probes, causing dropped incoming traffic during rolling deployment updates
+\end{itemize}
+\begin{alertblock}{Production Readiness Checklist}
+Immutable tags + Resource quotas + DNS service discovery + Health probes
+\end{alertblock}
+\end{frame}
+
+\end{document}

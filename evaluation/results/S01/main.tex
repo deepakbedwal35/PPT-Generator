@@ -1,0 +1,54 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{default}
+\usecolortheme[RGB={40,44,52}]{structure}
+\setbeamercolor{block title}{fg=black!85,bg=black!8}
+\setbeamercolor{block body}{fg=black,bg=black!3}
+\setbeamercolor{block title example}{fg=black!85,bg=black!8}
+\setbeamercolor{block body example}{fg=black,bg=black!3}
+\setbeamercolor{block title alerted}{fg=white,bg=black!70}
+\setbeamercolor{block body alerted}{fg=black,bg=black!3}
+\setbeamertemplate{footline}[frame number]
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Engineering Team Code Review Process]{Engineering Team Code Review Process}
+\subtitle{Guidelines and expectations for pull request reviews before merge}
+\author{}
+\institute[]{Based on: pasted text}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Core Workflow and Turnaround Rules}
+\begin{enumerate}
+  \item Ensure \textbf{automated tests and the linter} pass successfully as a prerequisite before requesting review.
+  \item Submit all code changes through a pull request requiring approval from \textbf{one other engineer}.
+  \item Complete reviews within \textbf{one working day} to maintain active development momentum.
+  \item Ensure authors actively \textbf{respond to every comment} left by the assigned reviewer.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Pull Request Best Practices and Review Priorities}
+\begin{itemize}
+  \item Keep pull requests \textbf{small and targeted}, staying under $400$ lines of code for faster and more effective reviews.
+  \item Enforce a strict priority order: evaluate \textbf{Correctness first}, followed by code \textbf{Readability}.
+  \item Explicitly mark \textbf{style nits as optional} to prevent unnecessary blocking of the merge process.
+\end{itemize}
+\begin{block}{Review Priority Order}
+Correctness > Readability > Optional Style Nits
+\end{block}
+\end{frame}
+
+\end{document}

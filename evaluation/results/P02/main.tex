@@ -1,0 +1,147 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{Madrid}
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Architectural Analysis of the Transformer]{Architectural Analysis of the Transformer from Attention Is All You Need}
+\subtitle{Dispensing with recurrence and convolutions through pure attention mechanisms}
+\author{}
+\institute[]{Based on: attention.pdf}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Overview of the Transformer Architecture}
+Core shift: Replacing sequential processing with pure attention and feed-forward networks.\par
+\begin{itemize}
+  \item Dominant sequence transduction models rely on complex \textbf{recurrent or convolutional} neural networks with encoders and decoders.
+  \item The Transformer is proposed as a new simple network architecture based solely on \textbf{attention mechanisms}.
+  \item Recurrence and convolutions are dispensed with entirely to enable significantly more \textbf{parallelization}.
+  \item The model achieves superior translation quality while requiring a fraction of the \textbf{training time and cost} of prior models.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Encoder and Decoder Stacks}
+\begin{itemize}
+  \item Both the encoder and decoder are composed of a stack of $N = 6$ identical layers producing outputs of dimension $d_{\text{model}} = 512$.
+  \item Each encoder layer contains two sub-layers: a \textbf{multi-head self-attention mechanism} and a position-wise fully connected feed-forward network.
+  \item The decoder contains a third sub-layer that performs multi-head attention over the \textbf{output of the encoder stack}.
+  \item Residual connections are employed around each sub-layer, followed by layer normalization expressed as $\text{LayerNorm}(x + \text{Sublayer}(x))$.
+\end{itemize}
+\begin{block}{Auto-Regressive Property in Decoder}
+Decoder self-attention is modified with masking to prevent attending to subsequent positions, preserving the auto-regressive property.
+\end{block}
+  \par\vfill{\tiny\color{gray} Source: p. 3}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Scaled Dot-Product Attention Mechanics}
+  \small
+\begin{itemize}
+  \item The input consists of queries and keys of dimension $d_k$, and values of dimension $d_v$ packed into matrices $Q$, $K$, and $V$.
+  \item Compatibility is computed via \textbf{dot products} of the query with all keys, divided by the scaling factor $\sqrt{d_k}$.
+  \item A \textbf{softmax function} is applied to the scaled dot products to obtain the weights assigned to the values.
+  \item The output matrix is computed as $\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$.
+\end{itemize}
+\begin{block}{Why Scaling Matters}
+The scaling factor $\frac{1}{\sqrt{d_k}}$ prevents the softmax function from entering regions with extremely small gradients for large $d_k$.
+\end{block}
+  \par\vfill{\tiny\color{gray} Source: p. 4}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Multi-Head Attention Design}
+\begin{itemize}
+  \item Multi-head attention linearly projects queries, keys, and values $h$ times with different \textbf{learned linear projections}.
+  \item Parallel attention layers run on these projected versions, yielding $d_v$-dimensional output values that are \textbf{concatenated and projected}.
+  \item The model employs $h = 8$ parallel attention layers or heads, using reduced dimensions $d_k = d_v = d_{\text{model}} / h = 64$.
+  \item This allows the model to jointly attend to information from \textbf{different representation subspaces} at different positions.
+\end{itemize}
+\[ \text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)W^O \]
+  \par\vfill{\tiny\color{gray} Source: pp. 4--5}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Applications of Attention in the Transformer}
+Three distinct use cases of attention power the entire sequence transduction pipeline.\par
+\begin{itemize}
+  \item In \textbf{encoder-decoder attention} layers, queries come from the previous decoder layer and memory keys and values come from the encoder output.
+  \item In encoder \textbf{self-attention} layers, all keys, values, and queries come from the output of the previous layer in the encoder.
+  \item In decoder self-attention layers, each position can attend to all positions in the decoder \textbf{up to and including} that position.
+  \item Leftward information flow in the decoder is prevented by \textbf{masking out} illegal connections by setting them to $-\infty$ before softmax.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 3, 5}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Position-wise Feed-Forward Networks and Embeddings}
+  \small
+\begin{itemize}
+  \item Each layer in the encoder and decoder contains a \textbf{fully connected feed-forward network} applied to each position separately and identically.
+  \begin{itemize}
+    \item Consists of two linear transformations with a ReLU activation in between.
+    \item Input and output dimensionality is $d_{\text{model}} = 512$, with inner-layer dimension $d_{ff} = 2048$.
+  \end{itemize}
+  \item Because the model contains \textbf{no recurrence and no convolution}, positional encodings are added to input embeddings at the bottom of the stacks.
+  \begin{itemize}
+    \item Allows the model to inject information about the relative or absolute position of tokens.
+  \end{itemize}
+\end{itemize}
+\[ PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right), \quad PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right) \]
+The sinusoidal positional encodings form wavelengths from $2\pi$ to $10000 \cdot 2\pi$, enabling the model to extrapolate to longer sequence lengths than encountered during training.\par
+  \par\vfill{\tiny\color{gray} Source: pp. 5--6}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Computational Complexity and Layer Type Comparison}
+  \small
+\begin{itemize}
+  \item Self-attention layers connect all positions with \textbf{$O(1)$ sequential operations}, compared to $O(n)$ sequential operations for recurrent layers.
+  \begin{itemize}
+    \item Maximum path length between any two positions is $O(1)$ for self-attention, making long-range dependencies much easier to learn.
+  \end{itemize}
+  \item Per-layer complexity of self-attention is \textbf{$O(n^2 \cdot d)$}, which is faster than recurrent layers when sequence length $n$ is smaller than representation dimension $d$.
+  \item Restricting self-attention to a local neighborhood of size $r$ reduces the complexity to $O(r \cdot n \cdot d)$ for very long sequences.
+\end{itemize}
+\begin{block}{Table 1 Metric Summary}
+Self-attention achieves $O(1)$ sequential operations and $O(1)$ maximum path length, outperforming recurrent ($O(n)$ path) and convolutional ($O(\log_k(n))$ path) layers.
+\end{block}
+  \par\vfill{\tiny\color{gray} Source: pp. 6--7}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Empirical Performance on Machine Translation}
+  \small
+\begin{itemize}
+  \item The big Transformer model establishes a \textbf{new state-of-the-art BLEU score of 28.4} on WMT 2014 English-to-German, outperforming prior ensembles by over 2 BLEU.
+  \begin{itemize}
+    \item Training the big English-to-German model took 3.5 days on 8 P100 GPUs.
+  \end{itemize}
+  \item On WMT 2014 English-to-French, the big model achieves a \textbf{BLEU score of 41.0} at less than a quarter of the training cost of previous state-of-the-art models.
+  \item Base models surpass all previously published models and ensembles at a fraction of training cost.
+\end{itemize}
+\begin{exampleblock}{Regularization Hyperparameters}
+Training regimes utilized residual dropout $P_{\text{drop}} = 0.1$ and label smoothing of value $\epsilon_{\text{ls}} = 0.1$, which improves accuracy and BLEU score despite hurting perplexity.
+\end{exampleblock}
+  \par\vfill{\tiny\color{gray} Source: pp. 1, 8}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Key Takeaways on Attention-Based Transduction}
+\begin{itemize}
+  \item The Transformer proves that sequence transduction can be performed \textbf{entirely via attention}, eliminating recurrence and convolutions entirely.
+  \item Parallelization is radically improved, reducing training times significantly on standard machine translation benchmarks.
+  \item The architecture generalizes effectively beyond translation, achieving strong results on \textbf{English constituency parsing} without task-specific tuning.
+  \item Future directions include extending the Transformer to modalities other than text, such as \textbf{images, audio, and video}.
+\end{itemize}
+\begin{alertblock}{Core Takeaway}
+Pure attention delivers superior quality, parallelizability, and generalization across sequence transduction tasks.
+\end{alertblock}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,303 @@
+{
+ "title": "Demystifying Hypothesis Testing: A Guide for Undergraduates",
+ "subtitle": "Core statistical inference principles, test statistics, and decision-making frameworks",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Agenda and Learning Roadmap",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Formulating research questions into **null and alternative hypotheses** for statistical testing",
+       "children": []
+      },
+      {
+       "text": "Understanding sampling distributions and selecting appropriate **test statistics**",
+       "children": []
+      },
+      {
+       "text": "Defining **Type I and Type II errors** alongside the significance level $\\alpha$",
+       "children": []
+      },
+      {
+       "text": "Interpreting **p-values and confidence intervals** for robust decision-making",
+       "children": []
+      },
+      {
+       "text": "Walking through a complete **two-sample independent t-test** worked example",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Formulating Null and Alternative Hypotheses",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The **null hypothesis** ($H_0$) assumes no effect, no difference, or status quo conditions in the population.",
+       "children": []
+      },
+      {
+       "text": "The **alternative hypothesis** ($H_a$) represents the research claim or suspected effect you aim to support.",
+       "children": []
+      },
+      {
+       "text": "Hypotheses must always be framed using **population parameters** rather than sample statistics.",
+       "children": []
+      },
+      {
+       "text": "Decide between **one-tailed and two-tailed tests** based on the directional nature of your research question.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Hypothesis Pair Example",
+     "text": "Null: $H_0: \\mu_1 - \\mu_2 = 0$ versus Alternative: $H_a: \\mu_1 - \\mu_2 \\neq 0$ for a two-tailed difference test."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Normal and Student s t Distributions",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The **standard normal distribution** applies when population standard deviation is known and sample size is large.",
+       "children": []
+      },
+      {
+       "text": "Student's **t-distribution** features heavier tails to account for added uncertainty when population variance is unknown.",
+       "children": []
+      },
+      {
+       "text": "**Degrees of freedom** dictate the specific shape of the t-distribution curve used in all calculations.",
+       "children": []
+      },
+      {
+       "text": "Both distributions serve as theoretical probability models for calculating the likelihood of observed sample data.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Degrees of Freedom",
+     "text": "Calculated as $df = n - 1$ for single samples, and $df = n_1 + n_2 - 2$ for pooled two-sample tests."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Z-Statistics Versus T-Statistics",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Feature",
+      "Z-Statistic",
+      "T-Statistic"
+     ],
+     "rows": [
+      [
+       "Population Variance",
+       "Known ($\\sigma$)",
+       "Unknown ($s$ used instead)"
+      ],
+      [
+       "Sample Size",
+       "Large ($n \\geq 30$)",
+       "Small ($n < 30$)"
+      ],
+      [
+       "Formula",
+       "$Z = \\frac{\\bar{x} - \\mu}{\\sigma / \\sqrt{n}}$",
+       "$t = \\frac{\\bar{x} - \\mu}{s / \\sqrt{n}}$"
+      ],
+      [
+       "Distribution",
+       "Standard Normal ($Z$)",
+       "Student's t with $n-1$ df"
+      ]
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Navigating Type I and Type II Errors",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "A **Type I error** occurs when researchers reject a true null hypothesis, controlled by significance level $\\alpha$.",
+       "children": []
+      },
+      {
+       "text": "A **Type II error** happens when researchers fail to reject a false null hypothesis, represented by $\\beta$.",
+       "children": []
+      },
+      {
+       "text": "**Statistical power** ($1 - \\beta$) measures the probability of correctly rejecting a false null hypothesis.",
+       "children": []
+      },
+      {
+       "text": "Balancing $\\alpha$ and $\\beta$ requires careful consideration of real-world consequences for each error type.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Significance Threshold",
+     "text": "Alpha is set by the researcher prior to analysis, conventionally chosen at $\\alpha = 0.05$ or $\\alpha = 0.01$."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Piecewise Decision Rules and Critical Regions",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "**Critical regions** define the extreme tail areas of the probability distribution where the null hypothesis is rejected.",
+       "children": [
+        "Two-tailed tests split $\\alpha$ equally across both distribution tails.",
+        "One-tailed tests concentrate the entire $\\alpha$ in a single direction."
+       ]
+      },
+      {
+       "text": "**Critical values** act as mathematical thresholds separating the acceptance region from the rejection region.",
+       "children": []
+      },
+      {
+       "text": "Compare the calculated test statistic directly against the critical value to determine statistical significance.",
+       "children": []
+      },
+      {
+       "text": "Reject the null hypothesis if the absolute value of the calculated test statistic exceeds the critical value.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Interpreting P-Values and Confidence Intervals",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The **p-value** quantifies the probability of obtaining test results at least as extreme as observed, assuming the null is true.",
+       "children": [
+        "Reject the null hypothesis when the resulting p-value falls below the predetermined significance threshold $\\alpha$."
+       ]
+      },
+      {
+       "text": "**Confidence intervals** provide a range of plausible values for the population parameter at a specified confidence level.",
+       "children": [
+        "A $95\\%$ confidence interval means $95$ out of $100$ calculated intervals will capture the true population parameter."
+       ]
+      },
+      {
+       "text": "A confidence interval that excludes the null hypothesized value aligns with a statistically significant p-value result.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Worked Example: Two-Sample Independent T-Test",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Pedagogical Experiment Scenario",
+     "text": "Comparing test scores between Teaching Method A ($n_1=15, \\bar{x}_1=82, s_1=5$) and Method B ($n_2=15, \\bar{x}_2=78, s_2=6$)."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Step 1**: Formulate $H_0: \\mu_1 = \\mu_2$ and $H_1: \\mu_1 \\neq \\mu_2$.",
+       "children": []
+      },
+      {
+       "text": "**Step 2**: Calculate pooled variance $s_p^2 = \\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$ for standard error.",
+       "children": []
+      },
+      {
+       "text": "**Step 3**: Compute the t-statistic and compare against the critical t-value for $\\alpha = 0.05$ with $28$ degrees of freedom.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways for Empirical Research",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Hypothesis testing provides a rigorous mathematical framework to separate genuine effects from random sampling noise.",
+       "children": []
+      },
+      {
+       "text": "Choosing between **z and t tests** depends strictly on sample size and knowledge of population variance parameters.",
+       "children": []
+      },
+      {
+       "text": "**P-values and confidence intervals** offer complementary perspectives on statistical evidence and parameter estimation.",
+       "children": []
+      },
+      {
+       "text": "Always evaluate statistical significance alongside practical effect size and the inherent risk of decision errors.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

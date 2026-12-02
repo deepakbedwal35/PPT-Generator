@@ -1,0 +1,124 @@
+{
+ "id": "P01",
+ "group": "pdf-match",
+ "requested": 12,
+ "theme": "academic",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 17.0,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 16197,
+   "output_tokens": 2589,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 3122,
+   "output_tokens": 258,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 9360,
+   "output_tokens": 1214,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 11830,
+   "output_tokens": 1267,
+   "reason": null
+  }
+ ],
+ "okCalls": 4,
+ "promptTokens": 40509,
+ "outputTokens": 5328,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 4
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 12,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  3,
+  12
+ ],
+ "wordsPerSlide": [
+  84,
+  101,
+  86,
+  83,
+  88,
+  100,
+  88,
+  72,
+  72,
+  74,
+  126
+ ],
+ "avgWords": 88.5,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "bullets": 11,
+  "box": 4,
+  "equation": 7
+ },
+ "math": {
+  "inline": 68,
+  "inlineFallback": 0,
+  "equations": 7,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Markov Chains: Transition Matrices, Absorbing Chains, and the Fundamental Matrix",
+ "sources": {
+  "withFooter": 9,
+  "withoutFooter": [
+   2,
+   12
+  ],
+  "outOfRange": [],
+  "labels": [
+   "p. 1",
+   "p. 2",
+   "p. 3",
+   "pp. 5–6",
+   "pp. 12, 15",
+   "p. 13",
+   "pp. 14–15",
+   "pp. 15–16",
+   "pp. 16, 27"
+  ]
+ },
+ "pptxBytes": 1338089,
+ "analyseSeconds": 7.3,
+ "verdict": "pass"
+}

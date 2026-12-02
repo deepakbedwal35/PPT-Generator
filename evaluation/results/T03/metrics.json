@@ -1,0 +1,109 @@
+{
+ "id": "T03",
+ "group": "topic",
+ "requested": 12,
+ "theme": "crimson",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 9.4,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 786,
+   "output_tokens": 1760,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1234,
+   "output_tokens": 360,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1649,
+   "output_tokens": 1053,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1684,
+   "output_tokens": 1405,
+   "reason": null
+  }
+ ],
+ "okCalls": 4,
+ "promptTokens": 5353,
+ "outputTokens": 4578,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 4
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 12,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {
+  "12": {
+   "overflowPt": 26.4,
+   "approxScale": 0.89
+  }
+ },
+ "smallFontSlides": [
+  12
+ ],
+ "wordsPerSlide": [
+  57,
+  71,
+  67,
+  66,
+  75,
+  111,
+  91,
+  87,
+  95,
+  94,
+  127
+ ],
+ "avgWords": 85.5,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "text": 1,
+  "numbered": 1,
+  "box": 5,
+  "bullets": 10
+ },
+ "math": {
+  "inline": 2,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "A Brief History of Human Civilization",
+ "pptxBytes": 1226292,
+ "analyseSeconds": 7.4,
+ "verdict": "pass"
+}

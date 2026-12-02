@@ -1,0 +1,18 @@
+Classical mechanics: formula sheet
+
+Newton's second law: F = m a, or in general F = dp/dt where p = m v is momentum.
+Work-energy theorem: W = ∫ F · dr = ΔK, with kinetic energy K = (1/2) m v².
+Gravitational potential energy near Earth: U = m g h, with g ≈ 9.81 m/s². In general U = -G M m / r.
+Conservation of mechanical energy: K₁ + U₁ = K₂ + U₂ when only conservative forces act.
+Impulse: J = ∫ F dt = Δp. In an isolated system total momentum is conserved: Σ pᵢ = constant.
+Uniform circular motion: centripetal acceleration a = v²/r = ω² r, where ω = 2π/T.
+Rotational dynamics: τ = r × F, τ = I α, angular momentum L = I ω, rotational kinetic energy K = (1/2) I ω².
+Moments of inertia: solid sphere I = (2/5) M R², thin rod about centre I = (1/12) M L², solid disc I = (1/2) M R².
+Simple harmonic motion: x(t) = A cos(ω t + φ) with ω = √(k/m) for a spring and ω = √(g/L) for a small-angle pendulum.
+Period of a spring: T = 2π √(m/k). Energy in SHM: E = (1/2) k A².
+Kepler's third law: T² = (4π² / (G M)) a³ for a planet orbiting a star of mass M.
+Escape velocity: v_esc = √(2 G M / R); for Earth about 11.2 km/s.
+Projectile motion without drag: range R = v₀² sin(2θ) / g, maximum height H = v₀² sin²θ / (2g).
+Lagrangian mechanics: L = T − V and the Euler–Lagrange equation d/dt (∂L/∂q̇) − ∂L/∂q = 0.
+Hamiltonian: H = Σ pᵢ q̇ᵢ − L, with Hamilton's equations q̇ = ∂H/∂p and ṗ = −∂H/∂q.
+Damped oscillator: m ẍ + b ẋ + k x = 0; it is underdamped when b² < 4 m k, critically damped when b² = 4 m k.

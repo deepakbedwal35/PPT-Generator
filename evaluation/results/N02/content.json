@@ -1,0 +1,1036 @@
+{
+ "title": "Foundations of Machine Learning",
+ "subtitle": "A First-Year Computer Science Introduction to Core Concepts and Algorithms",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Lecture Roadmap and Core Objectives",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Foundations: Understanding machine learning paradigms and distinguishing them from traditional programming.",
+       "children": []
+      },
+      {
+       "text": "Paradigms: Exploring supervised, unsupervised, and reinforcement learning strategies for diverse computational tasks.",
+       "children": []
+      },
+      {
+       "text": "Algorithms & Engineering: Examining core mathematical predictors, data preprocessing pipelines, and model evaluation metrics.",
+       "children": []
+      },
+      {
+       "text": "Practicality: Discussing critical engineering considerations including overfitting, bias, and ethical implications in deployment.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "This 29-slide curriculum is specifically designed for first-year computer science undergraduates to bridge theoretical concepts with practical implementation."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "What is Machine Learning?",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Definition**: Arthur Samuel defined machine learning as providing computers the ability to learn without being explicitly programmed.",
+       "children": []
+      },
+      {
+       "text": "**Traditional Logic**: Conventional software relies on hard-coded rules and explicit logic to transform inputs into outputs.",
+       "children": []
+      },
+      {
+       "text": "**Statistical Induction**: Machine learning ingests large datasets to automatically induce governing rules from input-output pairs.",
+       "children": []
+      },
+      {
+       "text": "**Generalization Goal**: The primary objective is performing accurately on unseen data rather than memorizing training examples.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Core Comparison",
+     "text": "Traditional Programming: Rules + Data $\\rightarrow$ Output. Machine Learning: Data + Output $\\rightarrow$ Rules."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Traditional Programming vs Machine Learning",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Feature",
+      "Traditional",
+      "Machine Learning"
+     ],
+     "rows": [
+      [
+       "Engineering Focus",
+       "Manual logic",
+       "Data & Loss"
+      ],
+      [
+       "Input Handling",
+       "Structured/Small",
+       "Unstructured/Large"
+      ],
+      [
+       "Transparency",
+       "Deterministic",
+       "Probabilistic"
+      ],
+      [
+       "Edge Cases",
+       "Hand-coded",
+       "Model learned"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "While rule-based systems are transparent and predictable, machine learning models effectively handle high-dimensional, noisy data through statistical patterns."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Machine Learning Lifecycle",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "**Problem Formulation**: Define whether the task requires supervised, unsupervised, or reinforcement learning approaches.",
+       "children": []
+      },
+      {
+       "text": "**Data Ingestion**: Gather raw information from databases, APIs, or real-time user interactions for processing.",
+       "children": []
+      },
+      {
+       "text": "**Data Engineering**: Clean raw inputs and perform feature extraction to create high-quality numerical vectors.",
+       "children": []
+      },
+      {
+       "text": "**Model Execution**: Iterate through training, evaluation, and deployment to build robust, scalable predictive systems.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Supervised Learning: Concepts and Goals",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Core Definition**: Algorithms train on a dataset consisting of input features paired with ground truth labels.",
+       "children": []
+      },
+      {
+       "text": "**Mapping Function**: The model attempts to learn a function $f: X \\rightarrow Y$ to predict labels for new inputs.",
+       "children": []
+      },
+      {
+       "text": "**Regression Tasks**: Predict continuous numerical values such as housing prices, stock trends, or temperature variations.",
+       "children": []
+      },
+      {
+       "text": "**Classification Tasks**: Predict discrete categorical labels such as identifying spam emails or classifying medical images.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "D = \\{(x_1, y_1), (x_2, y_2), \\dots, (x_n, y_n)\\}"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Supervised Learning: Regression Examples",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Regression Example",
+     "text": "Task: predict a continuous variable $y$ from feature vector $\\mathbf{x}$."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Predicting residential real estate prices** using square footage, neighborhood, and number of bedrooms",
+       "children": []
+      },
+      {
+       "text": "**Forecasting hourly energy consumption** for the next day based on weather forecasts and historical demand",
+       "children": []
+      },
+      {
+       "text": "**Estimating remaining useful life** of an industrial aircraft engine from sensor telemetry data",
+       "children": []
+      },
+      {
+       "text": "**Continuous outputs** require continuous evaluation metrics such as Mean Squared Error or Mean Absolute Error",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Supervised Learning: Classification Examples",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Binary Classification Example",
+     "text": "Task: separate data into two distinct classes using a binary label $y\\in\\{0,1\\}$."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Categorizing email** as legitimate inbox mail or malicious phishing spam",
+       "children": []
+      },
+      {
+       "text": "**Diagnosing medical imaging** to label tissue samples as benign or malignant tumors",
+       "children": []
+      },
+      {
+       "text": "**Optical character recognition** for handwritten digits in postal zip code databases",
+       "children": []
+      },
+      {
+       "text": "**Discrete outputs** require categorical metrics such as accuracy, precision, recall, and F1‑score",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Unsupervised Learning: Finding Hidden Structure",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Unsupervised algorithms** operate on datasets containing only input features without any accompanying labels",
+       "children": []
+      },
+      {
+       "text": "**Clustering** groups data points into natural clusters based on feature similarity and distance metrics",
+       "children": []
+      },
+      {
+       "text": "**Dimensionality reduction** compresses high‑dimensional feature spaces while preserving essential variance",
+       "children": []
+      },
+      {
+       "text": "**Anomaly detection** identifies rare items that differ significantly from the majority of the data",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Unsupervised Learning: Clustering and Dimensionality",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Clustering & PCA Example",
+     "text": "Illustrates $k$-means clustering and PCA visualization in multi‑dimensional space."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Customer segmentation** groups retail buyers by purchasing behavior for targeted marketing",
+       "children": []
+      },
+      {
+       "text": "**Gene expression analysis** clusters DNA microarray data to identify distinct cancer subclasses",
+       "children": []
+      },
+      {
+       "text": "**Principal Component Analysis** compresses hundreds of financial indicators into uncorrelated principal components",
+       "children": []
+      },
+      {
+       "text": "**Unsupervised models** lack ground‑truth labels, so evaluation is qualitative or based on internal cohesion metrics",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Reinforcement Learning: Learning Through Action",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Markov Decision Process (MDP)",
+     "text": "An MDP is defined by a set of states $S$, actions $A$, transition probabilities $T(s'\\mid s,a)$, and reward function $R(s,a)$."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Agent‑environment interaction**: the agent observes a state, selects an action, and receives a numerical reward",
+       "children": []
+      },
+      {
+       "text": "**Goal**: learn a policy $\\pi(a\\mid s)$ that maximizes expected cumulative discounted reward $\\sum_{t}\\gamma^{t}R_{t}$",
+       "children": []
+      },
+      {
+       "text": "**Exploration vs. exploitation** requires balancing trying new actions with leveraging known rewarding actions",
+       "children": []
+      },
+      {
+       "text": "**Applications** include autonomous robotics, game‑playing systems like AlphaGo, and dynamic resource management",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Linear Algebra Foundations for Machine Learning",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Scalars** represent single numerical values, while **vectors** are 1‑D arrays of features for one sample",
+       "children": []
+      },
+      {
+       "text": "**Matrices** represent 2‑D datasets where rows correspond to samples and columns correspond to distinct features",
+       "children": []
+      },
+      {
+       "text": "**Matrix multiplication** forms the computational backbone of linear transformations and neural‑network layer operations",
+       "children": []
+      },
+      {
+       "text": "**Dot products** calculate geometric similarity and projections between feature vectors in multi‑dimensional space",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Detail",
+     "text": "Matrix dimensions: Dataset $X$ is shape $(N\\,\\text{samples}\\times D\\,\\text{features})$; weight vector $w$ is shape $(D\\times 1)$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Probability and Statistics Prerequisites",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Probability distributions** model uncertainty in data‑generating processes, e.g., Gaussian normal distribution",
+       "children": []
+      },
+      {
+       "text": "**Expected value** and **variance** summarize central tendency and spread within numerical feature columns",
+       "children": []
+      },
+      {
+       "text": "**Conditional probability** $P(A|B)$ underpins Bayes Theorem for probabilistic classification models like Naive Bayes",
+       "children": []
+      },
+      {
+       "text": "**Maximum Likelihood Estimation** estimates model parameters that maximize the probability of observing the training data",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Detail",
+     "text": "Bayes Theorem: $P(Y|X)=\\frac{P(X|Y)\\,P(Y)}{P(X)}$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Data Preprocessing and Feature Engineering",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Handle missing values through imputation or row removal to prevent runtime errors during model training",
+       "children": []
+      },
+      {
+       "text": "Apply feature scaling via standardization or min‑max normalization to ensure gradient descent converges efficiently",
+       "children": []
+      },
+      {
+       "text": "Encode categorical variables into numeric form using one‑hot encoding or label encoding",
+       "children": []
+      },
+      {
+       "text": "Select relevant features to remove redundant or noisy columns, reducing complexity and overfitting risk",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Detail",
+     "text": "Standardization formula: $z = \\frac{x - \\text{mean}}{\\text{standard\\_deviation}}$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Training, Validation, and Test Data Splitting",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Training set** is used by optimization algorithms to adjust model weights and learn underlying patterns",
+       "children": []
+      },
+      {
+       "text": "**Validation set** guides hyperparameter tuning and model selection without leaking test information",
+       "children": []
+      },
+      {
+       "text": "**Test set** remains untouched during training and provides the final unbiased performance evaluation",
+       "children": []
+      },
+      {
+       "text": "**Standard splitting ratios** typically allocate 70‑80% for training and the remainder for validation and testing",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Detail",
+     "text": "Data partition example: Train 70%, Validation 15%, Test 15%"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Linear Regression: The Simplest Predictor",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Linear regression** models the relationship between a continuous target variable and one or more input features",
+       "children": []
+      },
+      {
+       "text": "The model equation computes $\\hat{y}$ as the weighted sum of features plus a bias intercept term",
+       "children": []
+      },
+      {
+       "text": "**Ordinary Least Squares** finds optimal parameters by minimizing the sum of squared residuals",
+       "children": []
+      },
+      {
+       "text": "Assumes a **linear relationship** between inputs and output, making it sensitive to non‑linear complexities",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Detail",
+     "text": "Equation: $\\hat{y}=w_{0}+w_{1}x_{1}+w_{2}x_{2}+\\dots+w_{d}x_{d}$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Logistic Regression: Binary Classification",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Logistic regression** is a classification algorithm used for predicting binary outcomes despite its name",
+       "children": []
+      },
+      {
+       "text": "**Sigmoid activation** function squashes any real-valued number into an output range between zero and one",
+       "children": []
+      },
+      {
+       "text": "**Outputs** represent estimated probabilities of belonging to the positive class given the input feature vector",
+       "children": []
+      },
+      {
+       "text": "**Decision boundaries** are established by thresholding the predicted probability at 0.5",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Sigmoid Function",
+     "text": "$\\sigma(z) = \\frac{1}{1 + e^{-z}}$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Decision Trees: Rule-Based Splits",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Decision trees** partition feature space into rectangular regions through a hierarchy of binary conditional splits",
+       "children": []
+      },
+      {
+       "text": "**Node evaluation** examines every feature to find the split that maximizes information gain",
+       "children": []
+      },
+      {
+       "text": "**Impurity metrics** such as Gini impurity and Entropy measure the disorder or mixture of classes in a node",
+       "children": []
+      },
+      {
+       "text": "**Interpretability** is high and preprocessing minimal, but trees are prone to severe overfitting",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Information Gain",
+     "text": "$\\text{Information Gain} = \\text{Parent Impurity} - \\text{Weighted Average of Child Impurities}$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "K-Nearest Neighbors Algorithm",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**KNN** is a lazy learning algorithm that stores the entire training dataset without building an explicit parametric model",
+       "children": []
+      },
+      {
+       "text": "**Distance calculation** uses Euclidean or Manhattan metrics to compare a new point to all training examples",
+       "children": []
+      },
+      {
+       "text": "**Neighbor voting** identifies the $k$ closest training neighbors and assigns the majority class label or averages regression values",
+       "children": []
+      },
+      {
+       "text": "**Inference cost** is computationally expensive because distance calculation scales linearly with dataset size",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Euclidean Distance",
+     "text": "$d(p, q) = \\sqrt{\\sum_{i}(p_{i} - q_{i})^{2}}$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Introduction to Artificial Neural Networks",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Artificial neurons** are inspired by biological neurons and consist of layered nodes connected by weighted edges",
+       "children": []
+      },
+      {
+       "text": "**Layer roles**: input layers receive feature vectors, hidden layers extract hierarchical representations, output layers produce predictions",
+       "children": []
+      },
+      {
+       "text": "**Non-linear activations** such as ReLU, tanh, or sigmoid enable networks to learn complex decision boundaries",
+       "children": []
+      },
+      {
+       "text": "**Universal approximation** theorem states feedforward networks can approximate any continuous function given sufficient hidden units",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Neuron Computation",
+     "text": "$\\text{output} = \\text{activation}\\big(\\sum_{i} w_{i} x_{i} + \\text{bias}\\big)$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Loss Functions and Optimization",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Loss functions** quantify the error or penalty between model predictions and ground truth labels",
+       "children": []
+      },
+      {
+       "text": "**Gradient descent** iteratively updates weights in the opposite direction of the gradient of the loss",
+       "children": []
+      },
+      {
+       "text": "**Learning rate** controls step size; too large causes divergence, too small stalls convergence",
+       "children": []
+      },
+      {
+       "text": "**Advanced optimizers** such as SGD and Adam compute gradients on mini‑batches to accelerate training on massive datasets",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Gradient Update Rule",
+     "text": "$w_{\\text{new}} = w_{\\text{old}} - \\eta \\; \\nabla_{w}\\text{Loss}$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Overfitting and Underfitting",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Underfitting** occurs when a model is too simple to capture underlying patterns, resulting in high training and test error.",
+       "children": [
+        "Model lacks sufficient capacity to represent the true data distribution."
+       ]
+      },
+      {
+       "text": "**Overfitting** happens when a model memorizes training noise and outliers, yielding near-zero training error but terrible test performance.",
+       "children": [
+        "Fails to generalize beyond the specific samples seen during training."
+       ]
+      },
+      {
+       "text": "**Bias** represents the error from simplistic assumptions; **variance** represents sensitivity to training set fluctuations.",
+       "children": [
+        "High bias causes underfitting; high variance causes overfitting."
+       ]
+      },
+      {
+       "text": "Model complexity must be balanced carefully against dataset size to achieve optimal generalization performance.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Bias-Variance Tradeoff",
+     "text": "Total expected error is composed of $\\text{Bias}^2 + \\text{Variance} + \\text{Irreducible Noise}$. The optimal model complexity minimizes the sum of bias and variance."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Regularization Techniques",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Regularization adds a **penalty term** to the loss function to discourage overly complex models and large weight values.",
+       "children": [
+        "Controls model capacity without reducing the number of input features."
+       ]
+      },
+      {
+       "text": "**L1 regularization (Lasso)** adds the absolute sum of weights, driving insignificant feature coefficients exactly to zero.",
+       "children": [
+        "Performs automatic feature selection by eliminating useless variables."
+       ]
+      },
+      {
+       "text": "**L2 regularization (Ridge)** adds the squared sum of weights, shrinking coefficients smoothly toward zero without elimination.",
+       "children": []
+      },
+      {
+       "text": "**Dropout** randomly deactivates a percentage of neural network nodes during training batches to prevent co-adaptation.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Mathematical Penalties",
+     "text": "Ridge penalty adds $\\lambda \\sum w_i^2$ to the loss. Lasso penalty adds $\\lambda \\sum |w_i|$ to the loss, where $\\lambda$ controls regularization strength."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Evaluating Classification Models",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "A **confusion matrix** tallies true positives, false positives, true negatives, and false negatives for binary classification.",
+       "children": []
+      },
+      {
+       "text": "**Accuracy** measures overall correct predictions but can be highly misleading on severely imbalanced datasets.",
+       "children": []
+      },
+      {
+       "text": "**Precision** measures the proportion of positive identifications that were actually correct, minimizing false positives.",
+       "children": []
+      },
+      {
+       "text": "**Recall** measures the proportion of actual positives that were identified correctly, minimizing false negatives.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Confusion Matrix Structure",
+     "text": "Rows represent Actual classes (Positive, Negative) and Columns represent Predicted classes (Positive, Negative), creating four fundamental outcome quadrants."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Advanced Evaluation: ROC and AUC Curves",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**ROC curve** plots True Positive Rate against False Positive Rate across various classification decision thresholds.",
+       "children": [
+        "Visualizes the trade-off between sensitivity and specificity across all possible cutoffs."
+       ]
+      },
+      {
+       "text": "**Area Under the Curve (AUC)** summarizes overall model discrimination capability from $0.5$ (random guess) to $1.0$ (perfect).",
+       "children": []
+      },
+      {
+       "text": "**F1-score** calculates the harmonic mean of precision and recall to provide a single balanced performance metric.",
+       "children": []
+      },
+      {
+       "text": "**Cross-validation** partitions training data into $k$ folds, training and evaluating $k$ times to ensure robust estimates.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Metric Definitions",
+     "text": "$\\text{TPR} = \\frac{\\text{TP}}{\\text{TP} + \\text{FN}}$ and $\\text{FPR} = \\frac{\\text{FP}}{\\text{FP} + \\text{TN}}$. The AUC integrates the ROC curve from $0$ to $1$."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Machine Learning Tooling Ecosystem",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Python** is the dominant programming language for machine learning due to its vast scientific computing ecosystem.",
+       "children": []
+      },
+      {
+       "text": "**NumPy and Pandas** provide efficient vectorized array operations and tabular data manipulation primitives in memory.",
+       "children": []
+      },
+      {
+       "text": "**Scikit-learn** offers robust, standardized implementations of classical machine learning algorithms and preprocessing utilities.",
+       "children": []
+      },
+      {
+       "text": "**PyTorch and TensorFlow** provide automatic differentiation and GPU acceleration for training deep neural networks.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "The Software Stack",
+     "text": "Hardware (GPUs) $\\rightarrow$ Low-level kernels (CUDA/C++) $\\rightarrow$ Frameworks (PyTorch/TensorFlow) $\\rightarrow$ Application APIs."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Ethical Considerations in Machine Learning",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Algorithmic bias** occurs when training data reflects historical prejudices, leading to discriminatory predictions.",
+       "children": [
+        "Models perpetuate societal inequalities if input data contains systemic skews."
+       ]
+      },
+      {
+       "text": "**Fairness and transparency** are essential requirements for deploying automated decision systems in society.",
+       "children": [
+        "Stakeholders must understand how and why high-stakes decisions are made."
+       ]
+      },
+      {
+       "text": "**Data privacy regulations** like GDPR mandate strict consent and data minimization practices in pipelines.",
+       "children": [
+        "Protecting user identity prevents unauthorized tracking and profiling."
+       ]
+      },
+      {
+       "text": "**Model interpretability tools** help developers explain individual predictions in regulated domains.",
+       "children": [
+        "Techniques like SHAP and LIME attribute prediction scores back to original features."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Ethics Pipeline",
+     "text": "Bias audit $\\rightarrow$ Fairness testing $\\rightarrow$ Transparent reporting $\\rightarrow$ Human-in-the-loop oversight."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Current State of the Art and Future Trends",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Foundation models** have transformed natural language processing, computer vision, and multimodal tasks.",
+       "children": [
+        "Massive pre-trained networks serve as general-purpose backbones for diverse applications."
+       ]
+      },
+      {
+       "text": "**Transfer learning** allows practitioners to fine-tune pre-trained architectures on small domain datasets.",
+       "children": [
+        "Significantly reduces computation costs and training time for specialized tasks."
+       ]
+      },
+      {
+       "text": "**Edge AI** deploys quantized machine learning models onto resource-constrained mobile and IoT devices.",
+       "children": [
+        "Enables real-time inference locally without requiring constant cloud connectivity."
+       ]
+      },
+      {
+       "text": "**AutoML platforms** automate feature engineering, algorithm selection, and hyperparameter tuning.",
+       "children": [
+        "Democratizes model building while requiring human guidance for problem framing."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Paradigm Shift",
+     "text": "The industry has shifted decisively from training custom models from scratch to fine-tuning massive pre-trained foundation models."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Common Pitfalls for Beginning Practitioners",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Data leakage** occurs when test set information inadvertently contaminates training during preprocessing.",
+       "children": [
+        "Leads to overly optimistic validation scores that collapse during real-world deployment."
+       ]
+      },
+      {
+       "text": "**Ignoring simple baselines** often leads to complex neural networks when linear models suffice.",
+       "children": [
+        "Always establish a naive baseline before implementing sophisticated architectures."
+       ]
+      },
+      {
+       "text": "**Failing to scale features** destroys gradient descent convergence and degrades model performance.",
+       "children": [
+        "Unnormalized inputs cause distance metrics and gradient updates to skew toward larger scales."
+       ]
+      },
+      {
+       "text": "**Confusing correlation with causation** results in flawed predictive models for policy decisions.",
+       "children": [
+        "Machine learning identifies statistical associations, not underlying causal mechanisms."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Debugging Checklist",
+     "text": "Check data splits $\\rightarrow$ Verify feature scaling $\\rightarrow$ Establish simple baselines $\\rightarrow$ Audit evaluation metrics."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways and Foundations for Further Study",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Empirical learning** replaces hard-coded procedural rules with statistical models trained on data.",
+       "children": [
+        "Optimization algorithms minimize loss functions to iteratively improve predictive accuracy."
+       ]
+      },
+      {
+       "text": "**Mathematical prerequisites** including linear algebra and probability form the bedrock of algorithms.",
+       "children": [
+        "Understanding vector spaces and probability distributions is crucial for advanced study."
+       ]
+      },
+      {
+       "text": "**Rigorous evaluation** demands proper data splitting, cross-validation, and context-aware metrics.",
+       "children": [
+        "Accuracy alone is insufficient; precision, recall, and ROC-AUC reveal true model behavior."
+       ]
+      },
+      {
+       "text": "**Balanced competency** requires combining theoretical algorithmic insights with practical framework skills.",
+       "children": [
+        "First-year students are now prepared to tackle specialized coursework in deep learning and data science."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Core Competencies Established",
+     "text": "Mastery of machine learning paradigms, data preprocessing workflows, core algorithms, and responsible engineering practices."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

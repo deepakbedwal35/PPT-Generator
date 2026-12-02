@@ -1,0 +1,161 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{Boadilla}
+\usecolortheme[RGB={31,58,96}]{structure}
+\usefonttheme{serif}
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Markov Chains]{Markov Chains: Transition Matrices, Absorbing Chains, and the Fundamental Matrix}
+\subtitle{An in-depth study of discrete-time stochastic processes, transition dynamics, and absorbing state analysis}
+\author{}
+\institute[]{Based on: textbook\_chapter.pdf}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Agenda and Overview of Markov Chains}
+\begin{itemize}
+  \item Transition from classical \textbf{independent trials processes} to dependent chance processes in modern probability theory.
+  \item Definition of transition probabilities and construction of square transition matrices using named examples.
+  \item Analysis of long-range behavior, regular Markov chains, and state probability vectors over multiple steps.
+  \item Introduction to absorbing Markov chains, transient states, and canonical matrix partitioning.
+  \item Derivation and application of the \textbf{fundamental matrix N}, expected time to absorption, and absorption probabilities.
+\end{itemize}
+\begin{block}{Scope of Study}
+Covers foundational concepts through advanced absorbing chain analysis.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Introduction to Markov Chains vs. Independent Trials}
+  \small
+\begin{itemize}
+  \item Classical probability relies on \textbf{independent trials processes} governed by the Law of Large Numbers and Central Limit Theorem.
+  \item In independent trials, outcomes for each experiment are identical and past outcomes do not influence future predictions.
+  \item Modern probability studies chance processes where knowledge of previous outcomes actively influences predictions for future experiments.
+  \item R. A. Howard describes a Markov chain as a frog jumping from \textbf{lily pad to lily pad} with specific transition probabilities.
+\end{itemize}
+\begin{block}{Markov Property}
+The probability of the next outcome depends strictly on the current state, not on the entire history of previous outcomes.
+\end{block}
+  \par\vfill{\tiny\color{gray} Source: p. 1}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Transition Probabilities and the Transition Matrix}
+\begin{itemize}
+  \item Transition probabilities $p_{ij}$ specify the conditional probability of moving from state $s_i$ to state $s_j$ in a single step.
+  \item The process can remain in its current state with probability $p_{ii}$, and an initial distribution specifies the starting state.
+  \item The \textbf{Land of Oz} weather example (Rainy $R$, Nice $N$, Snowy $S$) uses a $3 \times 3$ square transition matrix $P$.
+  \item Multi-step transition probabilities $p_{ij}^{(n)}$ are computed by taking matrix powers via dot products of rows and columns.
+\end{itemize}
+\[ P = \begin{pmatrix} 1/2 & 1/4 & 1/4 \\ 1/2 & 0 & 1/2 \\ 1/4 & 1/4 & 1/2 \end{pmatrix} \]
+  \par\vfill{\tiny\color{gray} Source: p. 2}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Multi-Step Transitions and Powers of P}
+\begin{itemize}
+  \item Theorem 11.1 states that the $ij$-th entry of $P^n$ gives the probability that a chain starting in $s_i$ reaches $s_j$ after $n$ steps.
+  \item Computing successive powers of $P$ reveals how predictions evolve over time toward long-term stability.
+  \item In the Land of Oz, after six days weather predictions become independent of today's weather, settling at $(.4, .2, .4)$.
+  \item Chains where long-range predictions become completely independent of the starting state are classified as \textbf{regular Markov chains}.
+\end{itemize}
+\[ u^{(n)} = u P^n \]
+  \par\vfill{\tiny\color{gray} Source: p. 3}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Diverse Applications and Modeling Examples}
+\begin{itemize}
+  \item Example 11.4 models message transmission with probability $a$ of changing yes to no and $b$ of changing no to yes.
+  \item Examples 11.6 and 11.7 model generational transitions in elite university admissions (Harvard, Yale, Dartmouth).
+  \item Example 11.8 (\textbf{Ehrenfest Model}) represents gas diffusion by tracking balls moving randomly between two urns.
+  \item Example 11.12 (\textbf{Stepping Stone model}) simulates spatial color competition, demonstrating ultimate absorbing behavior.
+\end{itemize}
+\begin{exampleblock}{Universal Modeling}
+Markov chains effectively model diverse phenomena spanning genetics, statistical mechanics, economics, and social transmission.
+\end{exampleblock}
+  \par\vfill{\tiny\color{gray} Source: pp. 5--6}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Definition and Canonical Form of Absorbing Chains}
+\begin{itemize}
+  \item An \textbf{absorbing state} $s_i$ is a state where $p_{ii} = 1$, making it impossible to leave once entered.
+  \begin{itemize}
+    \item A Markov chain is absorbing if it has at least one absorbing state and can reach one from any state.
+  \end{itemize}
+  \item Any state in an absorbing Markov chain that fails to be absorbing is classified as a \textbf{transient state}.
+  \begin{itemize}
+    \item In the Drunkard's Walk example, corners 0 and 4 are absorbing, while 1, 2, and 3 are transient.
+  \end{itemize}
+  \item The \textbf{canonical form} is achieved by renumbering states so that all $t$ transient states precede all $r$ absorbing states.
+\end{itemize}
+\[ P = \begin{pmatrix} Q & R \\ 0 & I \end{pmatrix} \]
+  \par\vfill{\tiny\color{gray} Source: pp. 12, 15}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Probability of Absorption and Long-Term Behavior}
+\begin{itemize}
+  \item The powers of the transient submatrix, $Q^n$, govern the probabilities of remaining in transient states after $n$ steps.
+  \item \textbf{Theorem 11.3} proves that in an absorbing Markov chain, the probability of remaining in transient states vanishes as $n$ approaches infinity.
+  \item Every entry of $Q^n$ approaches zero because each nonabsorbing state can reach an absorbing state within a bounded number of steps.
+  \item Consequently, the probability that the process will eventually be absorbed equals $1$ with certainty as $n$ tends to infinity.
+\end{itemize}
+\[ \lim_{n \to \infty} Q^n = 0 \]
+  \par\vfill{\tiny\color{gray} Source: p. 13}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Fundamental Matrix N}
+\begin{itemize}
+  \item \textbf{Theorem 11.4} establishes that for any absorbing Markov chain, the matrix $I - Q$ is invertible and yields the \textbf{fundamental matrix} $N$.
+  \item The ij-entry $n_{ij}$ of matrix $N$ gives the expected number of times the process visits transient state $s_j$ when started in $s_i$.
+  \item The initial state visit is explicitly counted in $n_{ij}$ if $i$ equals $j$, corresponding to the identity term in the series expansion.
+\end{itemize}
+\[ N = (I - Q)^{-1} = I + Q + Q^2 + Q^3 + \dots \]
+  \par\vfill{\tiny\color{gray} Source: pp. 14--15}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Expected Time to Absorption}
+\begin{itemize}
+  \item \textbf{Theorem 11.5} states that the expected time $t_i$ required before absorption, starting from transient state $s_i$, is the sum of row entries in $N$.
+  \item In matrix form, the vector $t$ representing expected absorption times is calculated using a column vector $c$ of all ones.
+  \item In the 4-block Drunkard's Walk, expected times to absorption are $3$, $4$, and $3$ steps starting from states $1$, $2$, and $3$ respectively.
+\end{itemize}
+\[ t = Nc \]
+  \par\vfill{\tiny\color{gray} Source: pp. 15--16}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Calculating Absorption Probabilities with B = NR}
+\begin{itemize}
+  \item \textbf{Theorem 11.6} defines $b_{ij}$ as the probability that an absorbing chain starting in transient state $s_i$ is absorbed in absorbing state $s_j$.
+  \item The $t$-by-$r$ matrix $B$ containing all absorption probabilities is computed via the matrix product $B = NR$.
+  \item In the Drunkard's Walk, starting from state $1$ yields a probability of $3/4$ of absorption at home ($0$) and $1/4$ at the bar ($4$).
+\end{itemize}
+\[ B = NR \]
+  \par\vfill{\tiny\color{gray} Source: pp. 16, 27}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Key Takeaways on Markov Chains and Absorbing States}
+  \small
+\begin{itemize}
+  \item Markov chains extend classical probability by modeling dependent trials where future states depend exclusively on the \textbf{current state}.
+  \item Transition matrices $P$ and their powers $P^n$ determine multi-step transition probabilities and reveal long-range regular behavior.
+  \item Absorbing Markov chains feature absorbing states ($p_{ii} = 1$) and transient states, structured in canonical form as $P = \begin{pmatrix} Q & R \\ 0 & I \end{pmatrix}$.
+  \item The fundamental matrix $N = (I - Q)^{-1}$ quantifies expected visits to transient states and expected time to absorption via $t = Nc$.
+  \item Absorption probabilities are precisely determined by the matrix product \textbf{$B = NR$}, linking transient dynamics to absorbing outcomes.
+\end{itemize}
+\begin{alertblock}{Core Principles}
+Mastering transition matrices, fundamental matrices, and absorption analysis provides the complete mathematical framework for discrete-time stochastic processes.
+\end{alertblock}
+\end{frame}
+
+\end{document}

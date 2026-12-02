@@ -1,0 +1,85 @@
+{
+ "id": "T06",
+ "group": "topic",
+ "requested": 6,
+ "theme": "dark",
+ "pacingWaitS": 6.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 14.4,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 801,
+   "output_tokens": 1193,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1896,
+   "output_tokens": 1384,
+   "reason": null
+  }
+ ],
+ "okCalls": 2,
+ "promptTokens": 2697,
+ "outputTokens": 2577,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 2
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 6,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  229,
+  184,
+  221,
+  193,
+  222
+ ],
+ "avgWords": 209.8,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "blockTypes": {
+  "bullets": 4,
+  "numbered": 1,
+  "box": 3
+ },
+ "math": {
+  "inline": 0,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 77,
+ "titlePage": {
+  "title": "missing",
+  "subtitle": "partial"
+ },
+ "deckTitle": "भारत में जल संरक्षण और प्रबंधन",
+ "pptxBytes": 41867,
+ "analyseSeconds": 3.0,
+ "verdict": "pass"
+}

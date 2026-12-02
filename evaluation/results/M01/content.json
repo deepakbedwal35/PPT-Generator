@@ -1,0 +1,308 @@
+{
+ "title": "Fourier Series: Theory, Analysis, and Applications",
+ "subtitle": "Mathematical foundations, coefficient derivation, and spectral phenomena of periodic signals",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Presentation Agenda and Core Topics",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Reviewing **periodic functions** and foundational concepts of harmonic signal decomposition.",
+       "children": []
+      },
+      {
+       "text": "Deriving **trigonometric coefficients** using fundamental orthogonality relations.",
+       "children": []
+      },
+      {
+       "text": "Exploring the **complex exponential form** and its significant computational advantages.",
+       "children": []
+      },
+      {
+       "text": "Establishing **Dirichlet conditions** and the mathematical nature of pointwise convergence.",
+       "children": []
+      },
+      {
+       "text": "Analyzing the **Gibbs phenomenon** and overshoot behavior at signal discontinuities.",
+       "children": []
+      },
+      {
+       "text": "Applying **Parseval's identity** to verify energy conservation in the frequency domain.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Periodic Functions and Harmonic Decomposition",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Defining **periodic signals** satisfying the fundamental condition $x(t) = x(t + T)$ for all time $t$.",
+       "children": []
+      },
+      {
+       "text": "Introducing the **fundamental frequency** $\\omega_0 = \\frac{2\\pi}{T}$ alongside its integer harmonic multiples $n\\omega_0$.",
+       "children": []
+      },
+      {
+       "text": "Building complex waveforms through the **linear superposition** of harmonically related sinusoids.",
+       "children": []
+      },
+      {
+       "text": "Transitioning from **time-domain** amplitude waveforms to discrete **frequency-domain** spectrum analysis.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "x(t) = a_0 + \\sum_{n=1}^{\\infty} [a_n \\cos(n \\omega_0 t) + b_n \\sin(n \\omega_0 t)]"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Orthogonality of Trigonometric Functions",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Defining **orthogonal functions** via the inner product integral evaluated over one full period $T$.",
+       "children": []
+      },
+      {
+       "text": "Proving that integrating the product of sines and cosines with **distinct frequencies** yields exactly zero.",
+       "children": []
+      },
+      {
+       "text": "Utilizing orthogonality to **isolate individual coefficients** from an infinite series sum without matrix inversion.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\int_{-T/2}^{T/2} \\cos(m \\omega_0 t) \\cos(n \\omega_0 t) \\, dt = \\frac{T}{2} \\delta_{mn}"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Derivation of Trigonometric Coefficients",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Integrating the entire Fourier series over $[-T/2, T/2]$ to isolate the **DC term** $a_0$.",
+       "children": []
+      },
+      {
+       "text": "Multiplying the series by $\\cos(n\\omega_0 t)$ and integrating to extract the **cosine coefficients** $a_n$.",
+       "children": []
+      },
+      {
+       "text": "Multiplying the series by $\\sin(n\\omega_0 t)$ and integrating to extract the **sine coefficients** $b_n$.",
+       "children": []
+      },
+      {
+       "text": "Leveraging **even and odd symmetry** properties to simplify and shorten integral evaluations.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "a_n = \\frac{2}{T} \\int_{-T/2}^{T/2} x(t) \\cos(n \\omega_0 t) \\, dt"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Complex Exponential Fourier Series",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Applying **Euler's formula** to convert trigonometric sines and cosines into bilateral complex exponentials.",
+       "children": []
+      },
+      {
+       "text": "Expressing the Fourier series as a **bilateral sum** ranging from negative infinity to positive infinity.",
+       "children": []
+      },
+      {
+       "text": "Relating complex coefficients $C_n$ directly to the real **trigonometric coefficients** $a_n$ and $b_n$.",
+       "children": []
+      },
+      {
+       "text": "Simplifying **phase and amplitude** calculations in linear time-invariant system frequency analysis.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "C_n = \\frac{1}{T} \\int_{-T/2}^{T/2} x(t) e^{-j n \\omega_0 t} \\, dt"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Dirichlet Conditions and Pointwise Convergence",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Establishing the fundamental mathematical criteria required for a Fourier series to **converge pointwise** to its generating function.",
+       "children": [
+        "Requires the function to be absolutely integrable, meaning $\\int_{-T/2}^{T/2} |x(t)|\\,dt < \\infty$.",
+        "Ensures bounded total variation by containing a finite number of extrema within any bounded interval."
+       ]
+      },
+      {
+       "text": "Restricting the allowable **discontinuities** to ensure the integrals defining the Fourier coefficients remain well-behaved.",
+       "children": [
+        "The function must possess only a finite number of finite jump discontinuities per period."
+       ]
+      },
+      {
+       "text": "Addressing the convergence behavior exactly at points where the function exhibits a **jump discontinuity**.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Dirichlet Convergence Theorem",
+     "text": "At any discontinuity $t_0$, the Fourier series converges not to the function value, but to the midpoint of the jump: $x(t_0) = 0.5 \\cdot [x(t_0^+) + x(t_0^-)]$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Gibbs Phenomenon at Discontinuities",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Observing a persistent **overshoot** near jump discontinuities when truncating a Fourier series to a finite number of terms.",
+       "children": [
+        "Adding more harmonic terms narrows the spatial width of the overshoot spike but never reduces its peak amplitude."
+       ]
+      },
+      {
+       "text": "Linking this anomalous oscillation directly to the failure of Fourier series to achieve **uniform convergence** near sharp step transitions.",
+       "children": []
+      },
+      {
+       "text": "Tracing the mathematical origin to the properties of truncated **Dirichlet kernel** convolution integrals acting on step functions.",
+       "children": []
+      },
+      {
+       "text": "Accounting for unavoidable **ringing artifacts** in digital signal processing filters and edge-enhanced digital image processing.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "The Nine Percent Limit",
+     "text": "As the number of terms $n$ approaches infinity, the maximum overshoot magnitude approaches approximately $9\\%$ of the total jump height at the discontinuity."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Parseval's Identity and Energy Conservation",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Equating the total **signal energy** computed in the time domain to the sum of energy contributions across the frequency spectrum.",
+       "children": [
+        "Integrating the squared signal magnitude over one period yields the total time-domain energy.",
+        "Summing the squared magnitudes of all harmonic coefficients yields the total spectral energy."
+       ]
+      },
+      {
+       "text": "Proving that Parseval's identity represents a direct generalization of the **Pythagorean theorem** applied within infinite-dimensional Hilbert spaces.",
+       "children": []
+      },
+      {
+       "text": "Providing engineers with a quantitative tool to evaluate **convergence rates** and calculate truncation error when approximating signals.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\frac{1}{T} \\int_{-T/2}^{T/2} |x(t)|^2 \\, dt = |C_0|^2 + \\sum_{n=1}^{\\infty} 2|C_n|^2"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Worked Example: Full Square-Wave Synthesis",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Defining a symmetric **square wave** swinging between $-1$ and $+1$ with fundamental period $T$ and frequency $\\omega_0 = 2\\pi/T$.",
+       "children": [
+        "The average value $a_0$ is zero due to the odd function anti-symmetry of the chosen waveform.",
+        "All even cosine coefficients $a_n$ vanish identically because of horizontal half-wave symmetry."
+       ]
+      },
+      {
+       "text": "Integrating the function product over one period to extract the **odd sine coefficients** $b_n = \\frac{4}{n\\pi}$ for all odd values of $n$.",
+       "children": [
+        "Even harmonics evaluate to zero, leaving only contributions from the fundamental and higher odd harmonics."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Square-Wave Fourier Series",
+     "text": "Assembling the infinite series yields the synthesis equation: $x(t) = \\frac{4}{\\pi} \\sum_{n=1,3,5,\\dots}^{\\infty} \\frac{1}{n} \\sin(n \\omega_0 t)$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

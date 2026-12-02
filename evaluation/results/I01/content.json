@@ -1,0 +1,323 @@
+{
+ "title": "Worlds of the Solar System: A Comprehensive Tour",
+ "subtitle": "Exploring the geology, atmospheres, and unique features of our eight planets",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Tour Agenda and Structural Overview",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Journey outward from the Sun across eight distinct planetary bodies, moving sequentially through our stellar neighborhood.",
+       "children": []
+      },
+      {
+       "text": "Contrast the four dense inner **terrestrial worlds** with the four massive outer **giant planets**.",
+       "children": []
+      },
+      {
+       "text": "Examine key geological, atmospheric, and magnetic features that shape the environment of each world.",
+       "children": []
+      },
+      {
+       "text": "Synthesize current scientific understanding of planetary formation, accretionary processes, and orbital evolution.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Mercury: The Extreme Inner World",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Experiences the most extreme temperature fluctuations in the solar system, ranging from $430^\\circ\\text{C}$ to $-180^\\circ\\text{C}$.",
+       "children": [
+        "Radius: $2,440\\,\\text{km}$ | Orbit: $0.39\\,\\text{AU}$ | Moons: $0$"
+       ]
+      },
+      {
+       "text": "Possesses a massive **iron core** that accounts for roughly $85\\,\\%$ of the planet's total radius.",
+       "children": []
+      },
+      {
+       "text": "Features heavily cratered terrain alongside unique **lobate scarps** formed by global planetary contraction.",
+       "children": []
+      },
+      {
+       "text": "Retains a remarkably thin **exosphere** composed of atoms blasted from its surface by the solar wind.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img3",
+    "query": "Mercury planet cratered surface"
+   },
+   "source": ""
+  },
+  {
+   "title": "Venus: The Runaway Greenhouse",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Exhibits surface temperatures hot enough to melt lead due to a runaway **greenhouse effect** driven by carbon dioxide.",
+       "children": [
+        "Atmosphere: $96.5\\,\\%\\,\\text{CO}_2$, $3.5\\,\\%\\,\\text{N}_2$ | Pressure: $92\\,\\text{bar}$"
+       ]
+      },
+      {
+       "text": "Maintains a crushing **surface pressure** equivalent to $90$ times Earth ocean pressure at sea level.",
+       "children": []
+      },
+      {
+       "text": "Rotates in a **retrograde direction** on its axis, resulting in a sunrise in the west and sunset in the east.",
+       "children": []
+      },
+      {
+       "text": "Displays a young volcanic surface dominated by vast plains, shield volcanoes, and deformed tectonic **coronae**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img4",
+    "query": "Venus cloud cover radar map"
+   },
+   "source": ""
+  },
+  {
+   "title": "Earth: The Habitable Oasis",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Stands as the only known astronomical body to harbor **liquid surface water** and complex carbon-based life.",
+       "children": [
+        "Surface water: $71\\,\\%$ | Atmosphere: $78\\,\\%\\,\\text{N}_2$, $21\\,\\%\\,\\text{O}_2$"
+       ]
+      },
+      {
+       "text": "Maintains active **plate tectonics** that continuously recycle crustal material and regulate long-term climate stability.",
+       "children": []
+      },
+      {
+       "text": "Generates a powerful global **magnetic field** that deflects lethal solar radiation and protects the atmosphere.",
+       "children": []
+      },
+      {
+       "text": "Maintains a nitrogen-oxygen atmosphere shaped fundamentally by **biological activity** over billions of years.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img5",
+    "query": "Planet Earth global view"
+   },
+   "source": ""
+  },
+  {
+   "title": "Mars: The Red Rust Desert",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Derives its distinct reddish hue from **iron oxide dust** distributed widely across its arid desert landscape.",
+       "children": [
+        "Axial tilt: $25.19^\\circ$ | Moons: Phobos and Deimos"
+       ]
+      },
+      {
+       "text": "Hosts **Valles Marineris**, a colossal tectonic canyon system stretching nearly $4,000\\,\\text{km}$ across the surface.",
+       "children": []
+      },
+      {
+       "text": "Contains **Olympus Mons**, the tallest known volcano in the solar system, standing over $21\\,\\text{km}$ high.",
+       "children": []
+      },
+      {
+       "text": "Exhibits dried riverbeds, polar ice caps, and subsurface water ice indicating a warmer, wetter **ancient past**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img6",
+    "query": "Mars landscape rover view"
+   },
+   "source": ""
+  },
+  {
+   "title": "Jupiter: The King of Planets",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Massive scale: Contains $318$ **Earth masses**, surpassing the combined mass of all other planets in the solar system.",
+       "children": []
+      },
+      {
+       "text": "Rapid rotation: Completes one full rotation in just **$9.9$ hours**, flattening the planet noticeably at its poles.",
+       "children": []
+      },
+      {
+       "text": "Atmospheric dynamics: Features the **Great Red Spot**, a gigantic anticyclonic storm system larger than Earth.",
+       "children": []
+      },
+      {
+       "text": "Satellite system: Hosts the four **Galilean moons**, displaying intense tidal heating driven by orbital resonance.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Magnetosphere",
+     "text": "Jupiter generates the largest magnetosphere in the solar system, trapping high-energy particles across a vast expanse."
+    }
+   ],
+   "image": {
+    "name": "img7",
+    "query": "Jupiter Great Red Spot"
+   },
+   "source": ""
+  },
+  {
+   "title": "Saturn: The Crowned Ringed Giant",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Dazzling ring system: Spans **$282,000$ kilometers** in diameter but measures only about ten meters in thickness.",
+       "children": [
+        "Composed almost entirely of billions of water ice particles ranging from dust to boulders."
+       ]
+      },
+      {
+       "text": "Low density: Possesses the lowest **density** of any planet, making it physically lighter than water if an ocean existed.",
+       "children": []
+      },
+      {
+       "text": "Polar vortex: Features a permanent **hexagonal storm pattern** locked into the atmospheric circulation at the north pole.",
+       "children": []
+      },
+      {
+       "text": "Titan moon: Hosts **Titan**, a massive moon with a dense nitrogen atmosphere and stable lakes of liquid methane.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img8",
+    "query": "Saturn ring system Cassini"
+   },
+   "source": ""
+  },
+  {
+   "title": "The Ice Giants: Uranus and Neptune",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Feature",
+      "Uranus",
+      "Neptune"
+     ],
+     "rows": [
+      [
+       "Axial Tilt",
+       "$98^\\circ$ (Side-spinning)",
+       "$28.3^\\circ$ (Earth-like)"
+      ],
+      [
+       "Wind Speeds",
+       "Moderate ($900\\,\\text{km/h}$)",
+       "Extreme ($2,100\\,\\text{km/h}$)"
+      ],
+      [
+       "Mantle Chemistry",
+       "Water, ammonia, methane fluids",
+       "Water, ammonia, methane fluids"
+      ],
+      [
+       "Magnetic Fields",
+       "Heavily offset and tilted",
+       "Heavily offset and tilted"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Both ice giants diverge fundamentally from gas giants by containing dense, electrically conductive fluid mantles rather than massive hydrogen gas envelopes."
+    }
+   ],
+   "image": {
+    "name": "img9",
+    "query": "Uranus and Neptune side by side"
+   },
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways on Planetary Diversity",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Formation dichotomy: Planetary accretion models successfully separate rocky inner worlds from massive fluid outer worlds.",
+       "children": []
+      },
+      {
+       "text": "Atmospheric retention: Relies strictly on a delicate balance between planetary mass, surface temperature, and solar wind.",
+       "children": []
+      },
+      {
+       "text": "Geological variety: Driven by internal heat retention, radioactive decay, tidal flexing, and volatile inventory.",
+       "children": []
+      },
+      {
+       "text": "Comparative planetology: Remains essential for contextualizing Earth habitability and interpreting exoplanetary systems.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Conclusion",
+     "text": "The solar system's architecture reflects a dynamic interplay of gravitational capture, volatile condensation, and collisional evolution."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

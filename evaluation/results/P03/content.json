@@ -1,0 +1,248 @@
+{
+ "title": "Ridge Regression: Bias-Variance Trade-Off, Estimator Properties, and Penalty Selection",
+ "subtitle": "An analytical and methodological examination of ridge regularization in linear models",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "ridge_notes.pdf"
+ },
+ "slides": [
+  {
+   "title": "Agenda and Core Topics Overview",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Formulate exact analytical expressions for the **bias and variance** of the ridge regression estimator.",
+       "children": []
+      },
+      {
+       "text": "Examine the bias decomposition into **regularization bias** and high-dimensionality projection bias components.",
+       "children": []
+      },
+      {
+       "text": "Analyze the **variance-reduction mechanism** compared to the unpenalized maximum likelihood estimator.",
+       "children": []
+      },
+      {
+       "text": "Evaluate the bias-variance trade-off and its direct impact on the overall **mean squared error** ($\\text{MSE}$).",
+       "children": []
+      },
+      {
+       "text": "Review **debiasing methodologies** designed to retain variance benefits while reducing parameter bias.",
+       "children": []
+      },
+      {
+       "text": "Explore generalized ridge structures including **target-based estimation** and covariate scaling effects.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Bias Decomposition of the Ridge Estimator",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The expectation of the **ridge regression estimator** departs from the true parameter value through a structured linear decomposition that isolates the sources of model discrepancy."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The first summand represents the **projection bias** of the estimator onto the subspace $\\mathcal{R}(\\mathbf{X})$ defined by the design projection matrix $\\mathbf{P}_\\mathbf{X}$.",
+       "children": []
+      },
+      {
+       "text": "The second summand $(\\mathbf{P}_\\mathbf{X} - \\mathbf{I}_{pp})\\boldsymbol{\\beta}$ is the **high-dimensionality bias** introduced by the study design when $p > n$.",
+       "children": []
+      },
+      {
+       "text": "This second term vanishes if either the design is low-dimensional ($\\text{rank}(\\mathbf{X}) = n$) or if the true parameter equals its projection $\\boldsymbol{\\beta} = \\mathbf{P}_\\mathbf{X}\\boldsymbol{\\beta}$.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\mathbb{E}[\\boldsymbol{\\hat{\\beta}}(\\lambda)] - \\boldsymbol{\\beta} = \\mathbf{P}_\\mathbf{X} \\mathbb{E}[\\boldsymbol{\\hat{\\beta}}(\\lambda) - \\boldsymbol{\\beta}] + (\\mathbf{P}_\\mathbf{X} - \\mathbf{I}_{pp})\\boldsymbol{\\beta}"
+    }
+   ],
+   "image": null,
+   "source": "p. 16"
+  },
+  {
+   "title": "Variance Behavior and Comparison with ML",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The second moment yields the analytic variance: $\\text{Var}[\\boldsymbol{\\hat{\\beta}}(\\lambda)] = \\sigma^2 (\\mathbf{X}^\\top\\mathbf{X} + \\lambda\\mathbf{I}_{pp})^{-1} \\mathbf{X}^\\top\\mathbf{X} (\\mathbf{X}^\\top\\mathbf{X} + \\lambda\\mathbf{I}_{pp})^{-1}$.",
+       "children": []
+      },
+      {
+       "text": "As the regularization parameter grows large, the estimator variance vanishes: $\\lim_{\\lambda \\rightarrow \\infty} \\text{Var}[\\boldsymbol{\\hat{\\beta}}(\\lambda)] = \\mathbf{0}$.",
+       "children": []
+      },
+      {
+       "text": "The maximum likelihood estimator variance exceeds that of ridge regression in the positive definite ordering sense: $\\text{Var}(\\boldsymbol{\\hat{\\beta}}) \\succ \\text{Var}[\\boldsymbol{\\hat{\\beta}}(\\lambda)]$.",
+       "children": []
+      },
+      {
+       "text": "For an **orthonormal design matrix**, the ridge variance simplifies to $\\sigma^2 (1 + \\lambda)^{-2} \\mathbf{I}_{pp}$, explicitly decreasing as $\\lambda$ increases.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\text{Var}(\\boldsymbol{\\hat{\\beta}}) - \\text{Var}[\\boldsymbol{\\hat{\\beta}}(\\lambda)] = \\sigma^2 \\left[ (\\mathbf{X}^\\top\\mathbf{X})^{-1} - \\mathbf{W}_\\lambda (\\mathbf{X}^\\top\\mathbf{X})^{-1} \\mathbf{W}_\\lambda^\\top \\right] \\succeq 0"
+    }
+   ],
+   "image": null,
+   "source": "pp. 16–17, 22"
+  },
+  {
+   "title": "The Bias-Variance Trade-Off and Mean Squared Error",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The **mean squared error** ($\\text{MSE}$) combines squared bias and variance, reaching an optimal balance at intermediate values of the penalty parameter $\\lambda$.",
+       "children": []
+      },
+      {
+       "text": "For small $\\lambda$, **variance dominates** the $\\text{MSE}$ because the model remains close to the unbiased maximum likelihood estimator.",
+       "children": []
+      },
+      {
+       "text": "For large $\\lambda$, variance vanishes while **squared bias dominates**, leading to severe model underfitting.",
+       "children": []
+      },
+      {
+       "text": "When $\\lambda$ is small enough, the reduction in variance exceeds the increase in bias, allowing ridge to **outperform maximum likelihood** in total $\\text{MSE}$.",
+       "children": []
+      },
+      {
+       "text": "**Collinearity** among covariates inflates variance, making ridge regularization an effective mechanism to stabilize coefficient estimates.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\text{MSE}[\\boldsymbol{\\hat{\\beta}}(\\lambda)] = \\left\\|\\text{Bias}[\\boldsymbol{\\hat{\\beta}}(\\lambda)]\\right\\|_2^2 + \\text{tr}\\left\\{\\text{Var}[\\boldsymbol{\\hat{\\beta}}(\\lambda)]\\right\\}"
+    }
+   ],
+   "image": null,
+   "source": "pp. 20–21"
+  },
+  {
+   "title": "Debiasing Approaches for Ridge Regression",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Despite superior $\\text{MSE}$ performance, ridge estimators remain biased, which complicates standard statistical inference, hypothesis testing, and confidence interval construction."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Zhang and Politis (2022)** propose a direct debiased estimator that corrects for the parameter bias using the non-debiased ridge estimator.",
+       "children": [
+        "$\\boldsymbol{\\hat{\\beta}}_d(\\lambda) = \\boldsymbol{\\hat{\\beta}}(\\lambda) + \\lambda(\\mathbf{X}^\\top\\mathbf{X} + \\lambda\\mathbf{I}_{pp})^{-1}\\boldsymbol{\\hat{\\beta}}(\\lambda)$"
+       ]
+      },
+      {
+       "text": "Under this formulation, the bias drops to $-\\lambda^2 (\\mathbf{X}^\\top\\mathbf{X} + \\lambda\\mathbf{I}_{pp})^{-2}\\boldsymbol{\\beta}$ while asymptotic variance differences remain negligible.",
+       "children": []
+      },
+      {
+       "text": "**Bühlmann (2013)** proposes an alternative approach by substituting an accurate pilot estimator (such as the lasso) to eliminate high-dimensional projection bias.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 21"
+  },
+  {
+   "title": "Covariate Rescaling and Generalized Ridge Penalty",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Ridge regularization paths show that **covariates with larger variances** dominate those with lower variances in their shrinkage behavior.",
+       "children": [
+        "Coefficient estimates follow the relation $[\\hat{\\beta}(\\lambda)]_j = j(j + 50\\lambda)^{-1} [\\beta]_j$",
+        "Larger covariate variances directly result in larger coefficient estimates"
+       ]
+      },
+      {
+       "text": "The ridge estimator can be expressed via covariate covariance as $\\hat{\\beta}(\\lambda) = (\\text{Var}(X) + \\lambda I)^{-1} \\text{Cov}(X, Y)$.",
+       "children": []
+      },
+      {
+       "text": "To prevent unequal shrinkage driven by arbitrary scaling, covariates are frequently **rescaled to have a common unit variance**.",
+       "children": []
+      },
+      {
+       "text": "Generalized ridge penalties incorporate a target parameter $\\beta_0$ and penalty matrix $\\Delta$, modifying the constraint to $(\\beta - \\beta_0)^T \\Delta (\\beta - \\beta_0) \\leq c$.",
+       "children": []
+      },
+      {
+       "text": "Structured penalties like the **fused ridge penalty** penalize differences between adjacent coefficients via penalties of the form $\\sum (\\beta_j - \\beta_{j-1})^2$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 34, 51, 70, 77"
+  },
+  {
+   "title": "Key Takeaways on Ridge Estimation and Penalty Selection",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Mean squared error superiority**: Ridge regression achieves a superior MSE over maximum likelihood by trading off controlled bias for a substantial variance reduction.",
+       "children": []
+      },
+      {
+       "text": "**Bias decomposition**: Estimator bias decomposes into a regularization component and a high-dimensionality projection component dependent on design matrix rank.",
+       "children": []
+      },
+      {
+       "text": "**Penalty selection**: Optimal $\\lambda$ selection balances model complexity and mitigates multicollinearity, utilizing data-driven methods in practice since true parameters are unknown.",
+       "children": []
+      },
+      {
+       "text": "**Covariate preprocessing**: Covariate variance directly influences shrinkage magnitude, necessitating careful feature standardization to ensure equitable penalization.",
+       "children": []
+      },
+      {
+       "text": "**Advanced extensions**: Debiased estimators and generalized penalty matrices allow practitioners to perform valid statistical inference while maintaining predictive stability.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

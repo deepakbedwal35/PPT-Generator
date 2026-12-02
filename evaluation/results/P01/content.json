@@ -1,0 +1,371 @@
+{
+ "title": "Markov Chains: Transition Matrices, Absorbing Chains, and the Fundamental Matrix",
+ "subtitle": "An in-depth study of discrete-time stochastic processes, transition dynamics, and absorbing state analysis",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "textbook_chapter.pdf"
+ },
+ "slides": [
+  {
+   "title": "Agenda and Overview of Markov Chains",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Transition from classical **independent trials processes** to dependent chance processes in modern probability theory.",
+       "children": []
+      },
+      {
+       "text": "Definition of transition probabilities and construction of square transition matrices using named examples.",
+       "children": []
+      },
+      {
+       "text": "Analysis of long-range behavior, regular Markov chains, and state probability vectors over multiple steps.",
+       "children": []
+      },
+      {
+       "text": "Introduction to absorbing Markov chains, transient states, and canonical matrix partitioning.",
+       "children": []
+      },
+      {
+       "text": "Derivation and application of the **fundamental matrix N**, expected time to absorption, and absorption probabilities.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Scope of Study",
+     "text": "Covers foundational concepts through advanced absorbing chain analysis."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Introduction to Markov Chains vs. Independent Trials",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Classical probability relies on **independent trials processes** governed by the Law of Large Numbers and Central Limit Theorem.",
+       "children": []
+      },
+      {
+       "text": "In independent trials, outcomes for each experiment are identical and past outcomes do not influence future predictions.",
+       "children": []
+      },
+      {
+       "text": "Modern probability studies chance processes where knowledge of previous outcomes actively influences predictions for future experiments.",
+       "children": []
+      },
+      {
+       "text": "R. A. Howard describes a Markov chain as a frog jumping from **lily pad to lily pad** with specific transition probabilities.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Markov Property",
+     "text": "The probability of the next outcome depends strictly on the current state, not on the entire history of previous outcomes."
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Transition Probabilities and the Transition Matrix",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Transition probabilities $p_{ij}$ specify the conditional probability of moving from state $s_i$ to state $s_j$ in a single step.",
+       "children": []
+      },
+      {
+       "text": "The process can remain in its current state with probability $p_{ii}$, and an initial distribution specifies the starting state.",
+       "children": []
+      },
+      {
+       "text": "The **Land of Oz** weather example (Rainy $R$, Nice $N$, Snowy $S$) uses a $3 \\times 3$ square transition matrix $P$.",
+       "children": []
+      },
+      {
+       "text": "Multi-step transition probabilities $p_{ij}^{(n)}$ are computed by taking matrix powers via dot products of rows and columns.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "P = \\begin{pmatrix} 1/2 & 1/4 & 1/4 \\\\ 1/2 & 0 & 1/2 \\\\ 1/4 & 1/4 & 1/2 \\end{pmatrix}"
+    }
+   ],
+   "image": null,
+   "source": "p. 2"
+  },
+  {
+   "title": "Multi-Step Transitions and Powers of P",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Theorem 11.1 states that the $ij$-th entry of $P^n$ gives the probability that a chain starting in $s_i$ reaches $s_j$ after $n$ steps.",
+       "children": []
+      },
+      {
+       "text": "Computing successive powers of $P$ reveals how predictions evolve over time toward long-term stability.",
+       "children": []
+      },
+      {
+       "text": "In the Land of Oz, after six days weather predictions become independent of today's weather, settling at $(.4, .2, .4)$.",
+       "children": []
+      },
+      {
+       "text": "Chains where long-range predictions become completely independent of the starting state are classified as **regular Markov chains**.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "u^{(n)} = u P^n"
+    }
+   ],
+   "image": null,
+   "source": "p. 3"
+  },
+  {
+   "title": "Diverse Applications and Modeling Examples",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Example 11.4 models message transmission with probability $a$ of changing yes to no and $b$ of changing no to yes.",
+       "children": []
+      },
+      {
+       "text": "Examples 11.6 and 11.7 model generational transitions in elite university admissions (Harvard, Yale, Dartmouth).",
+       "children": []
+      },
+      {
+       "text": "Example 11.8 (**Ehrenfest Model**) represents gas diffusion by tracking balls moving randomly between two urns.",
+       "children": []
+      },
+      {
+       "text": "Example 11.12 (**Stepping Stone model**) simulates spatial color competition, demonstrating ultimate absorbing behavior.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Universal Modeling",
+     "text": "Markov chains effectively model diverse phenomena spanning genetics, statistical mechanics, economics, and social transmission."
+    }
+   ],
+   "image": null,
+   "source": "pp. 5–6"
+  },
+  {
+   "title": "Definition and Canonical Form of Absorbing Chains",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "An **absorbing state** $s_i$ is a state where $p_{ii} = 1$, making it impossible to leave once entered.",
+       "children": [
+        "A Markov chain is absorbing if it has at least one absorbing state and can reach one from any state."
+       ]
+      },
+      {
+       "text": "Any state in an absorbing Markov chain that fails to be absorbing is classified as a **transient state**.",
+       "children": [
+        "In the Drunkard's Walk example, corners 0 and 4 are absorbing, while 1, 2, and 3 are transient."
+       ]
+      },
+      {
+       "text": "The **canonical form** is achieved by renumbering states so that all $t$ transient states precede all $r$ absorbing states.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "P = \\begin{pmatrix} Q & R \\\\ 0 & I \\end{pmatrix}"
+    }
+   ],
+   "image": null,
+   "source": "pp. 12, 15"
+  },
+  {
+   "title": "Probability of Absorption and Long-Term Behavior",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The powers of the transient submatrix, $Q^n$, govern the probabilities of remaining in transient states after $n$ steps.",
+       "children": []
+      },
+      {
+       "text": "**Theorem 11.3** proves that in an absorbing Markov chain, the probability of remaining in transient states vanishes as $n$ approaches infinity.",
+       "children": []
+      },
+      {
+       "text": "Every entry of $Q^n$ approaches zero because each nonabsorbing state can reach an absorbing state within a bounded number of steps.",
+       "children": []
+      },
+      {
+       "text": "Consequently, the probability that the process will eventually be absorbed equals $1$ with certainty as $n$ tends to infinity.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\lim_{n \\to \\infty} Q^n = 0"
+    }
+   ],
+   "image": null,
+   "source": "p. 13"
+  },
+  {
+   "title": "The Fundamental Matrix N",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Theorem 11.4** establishes that for any absorbing Markov chain, the matrix $I - Q$ is invertible and yields the **fundamental matrix** $N$.",
+       "children": []
+      },
+      {
+       "text": "The ij-entry $n_{ij}$ of matrix $N$ gives the expected number of times the process visits transient state $s_j$ when started in $s_i$.",
+       "children": []
+      },
+      {
+       "text": "The initial state visit is explicitly counted in $n_{ij}$ if $i$ equals $j$, corresponding to the identity term in the series expansion.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "N = (I - Q)^{-1} = I + Q + Q^2 + Q^3 + \\dots"
+    }
+   ],
+   "image": null,
+   "source": "pp. 14–15"
+  },
+  {
+   "title": "Expected Time to Absorption",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Theorem 11.5** states that the expected time $t_i$ required before absorption, starting from transient state $s_i$, is the sum of row entries in $N$.",
+       "children": []
+      },
+      {
+       "text": "In matrix form, the vector $t$ representing expected absorption times is calculated using a column vector $c$ of all ones.",
+       "children": []
+      },
+      {
+       "text": "In the 4-block Drunkard's Walk, expected times to absorption are $3$, $4$, and $3$ steps starting from states $1$, $2$, and $3$ respectively.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "t = Nc"
+    }
+   ],
+   "image": null,
+   "source": "pp. 15–16"
+  },
+  {
+   "title": "Calculating Absorption Probabilities with B = NR",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Theorem 11.6** defines $b_{ij}$ as the probability that an absorbing chain starting in transient state $s_i$ is absorbed in absorbing state $s_j$.",
+       "children": []
+      },
+      {
+       "text": "The $t$-by-$r$ matrix $B$ containing all absorption probabilities is computed via the matrix product $B = NR$.",
+       "children": []
+      },
+      {
+       "text": "In the Drunkard's Walk, starting from state $1$ yields a probability of $3/4$ of absorption at home ($0$) and $1/4$ at the bar ($4$).",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "B = NR"
+    }
+   ],
+   "image": null,
+   "source": "pp. 16, 27"
+  },
+  {
+   "title": "Key Takeaways on Markov Chains and Absorbing States",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Markov chains extend classical probability by modeling dependent trials where future states depend exclusively on the **current state**.",
+       "children": []
+      },
+      {
+       "text": "Transition matrices $P$ and their powers $P^n$ determine multi-step transition probabilities and reveal long-range regular behavior.",
+       "children": []
+      },
+      {
+       "text": "Absorbing Markov chains feature absorbing states ($p_{ii} = 1$) and transient states, structured in canonical form as $P = \\begin{pmatrix} Q & R \\\\ 0 & I \\end{pmatrix}$.",
+       "children": []
+      },
+      {
+       "text": "The fundamental matrix $N = (I - Q)^{-1}$ quantifies expected visits to transient states and expected time to absorption via $t = Nc$.",
+       "children": []
+      },
+      {
+       "text": "Absorption probabilities are precisely determined by the matrix product **$B = NR$**, linking transient dynamics to absorbing outcomes.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Principles",
+     "text": "Mastering transition matrices, fundamental matrices, and absorption analysis provides the complete mathematical framework for discrete-time stochastic processes."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

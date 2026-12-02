@@ -1,0 +1,73 @@
+{
+ "title": "Engineering Team Code Review Process",
+ "subtitle": "Guidelines and expectations for pull request reviews before merge",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "pasted text"
+ },
+ "slides": [
+  {
+   "title": "Core Workflow and Turnaround Rules",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Ensure **automated tests and the linter** pass successfully as a prerequisite before requesting review.",
+       "children": []
+      },
+      {
+       "text": "Submit all code changes through a pull request requiring approval from **one other engineer**.",
+       "children": []
+      },
+      {
+       "text": "Complete reviews within **one working day** to maintain active development momentum.",
+       "children": []
+      },
+      {
+       "text": "Ensure authors actively **respond to every comment** left by the assigned reviewer.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Pull Request Best Practices and Review Priorities",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Keep pull requests **small and targeted**, staying under $400$ lines of code for faster and more effective reviews.",
+       "children": []
+      },
+      {
+       "text": "Enforce a strict priority order: evaluate **Correctness first**, followed by code **Readability**.",
+       "children": []
+      },
+      {
+       "text": "Explicitly mark **style nits as optional** to prevent unnecessary blocking of the merge process.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Review Priority Order",
+     "text": "Correctness > Readability > Optional Style Nits"
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

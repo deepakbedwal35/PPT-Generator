@@ -1,0 +1,303 @@
+{
+ "title": "Black Holes: Foundations, Thermodynamics, and Observation",
+ "subtitle": "An overview based on general relativity, quantum effects, and astronomical evidence",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "wiki_black_hole.pdf"
+ },
+ "slides": [
+  {
+   "title": "Overview of Black Hole Topics",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Classification systems and mass ranges spanning stellar, intermediate, supermassive, and micro black holes.",
+       "children": []
+      },
+      {
+       "text": "Formation mechanisms including stellar gravitational collapse, early universe density fluctuations, and direct gas collapse.",
+       "children": []
+      },
+      {
+       "text": "Spacetime geometry featuring event horizons, singularities, gravitational time dilation, and alternative nonsingular models.",
+       "children": []
+      },
+      {
+       "text": "Thermodynamic properties and quantum field theory predictions such as Hawking radiation emission.",
+       "children": []
+      },
+      {
+       "text": "Observational evidence from indirect binary interactions, stellar orbits, and direct interferometry.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Classification and Mass Ranges",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Classification is tied to formation theory, ranging from stellar remnants to ultramassive galactic cores."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Stellar black holes** are formed by stellar gravitational collapse with masses ranging from roughly $2$ to upwards of $100\\,\\text{M}_\\odot$.",
+       "children": []
+      },
+      {
+       "text": "**Intermediate-mass black holes** span $10^2$ to $10^5\\,\\text{M}_\\odot$, residing primarily in star clusters or low-mass galaxy centers.",
+       "children": []
+      },
+      {
+       "text": "**Supermassive black holes** possess masses exceeding $10^6\\,\\text{M}_\\odot$ and sit at the center of nearly every large galaxy.",
+       "children": []
+      },
+      {
+       "text": "**Micro black holes** and hypothetical primordial black holes could have formed with much smaller masses soon after the Big Bang.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 9"
+  },
+  {
+   "title": "Mechanisms of Black Hole Formation",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Gravitational collapse requires specific density and spatial expansion conditions to overcome internal pressure."
+    },
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "**Stellar black holes** form via the gravitational collapse of massive stars through direct collapse or supernova fallback.",
+       "children": []
+      },
+      {
+       "text": "**Binary pathways** include the merger of two neutron stars or the accretion of material within a common stellar envelope.",
+       "children": []
+      },
+      {
+       "text": "**Supermassive black holes** may form through the rapid direct collapse of low-metallicity hydrogen gas clouds in the early universe.",
+       "children": []
+      },
+      {
+       "text": "**Primordial black holes** are theorized to have formed from density fluctuations and rapid early expansion during the Big Bang.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 15–16"
+  },
+  {
+   "title": "The Event Horizon and Spacetime Geometry",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Geometry is spherical for non-rotating black holes and oblate for rotating configurations."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The **event horizon** defines the boundary through which matter and light can pass only inward toward the center.",
+       "children": []
+      },
+      {
+       "text": "For non-rotating uncharged black holes, the **Schwarzschild radius** is proportional to mass, expressed as $r_s = \\frac{2GM}{c^2}$.",
+       "children": []
+      },
+      {
+       "text": "**Gravitational time dilation** causes a clock near the horizon to appear to tick more slowly to a distant observer.",
+       "children": []
+      },
+      {
+       "text": "Infalling material appears to slow, redden, and fade near the horizon, meaning external observers never directly witness horizon formation.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 13, 16"
+  },
+  {
+   "title": "Ergosphere and Rotational Energy",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The ergosurface coincides with the event horizon at the poles but bulges outward around the equator."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Frame dragging** causes spinning spacetime to pull matter and light into rotation around a spinning black hole.",
+       "children": []
+      },
+      {
+       "text": "The **ergosphere** is the region outside the event horizon bounded by the stationary limit surface where staying still is impossible.",
+       "children": []
+      },
+      {
+       "text": "Matter and radiation can escape from the ergosphere, unlike the interior of the event horizon.",
+       "children": []
+      },
+      {
+       "text": "The **Penrose process** allows objects to emerge from the ergosphere with more energy by extracting the black hole's rotational energy.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 12–13"
+  },
+  {
+   "title": "Thermodynamics and Hawking Radiation",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Quantum field theory in curved spacetime predicts that event horizons emit thermal **Hawking radiation** proportional to surface gravity.",
+       "children": [
+        "Temperature is inversely proportional to mass, causing smaller black holes to radiate faster."
+       ]
+      },
+      {
+       "text": "The laws of black hole mechanics map directly to the classical laws of thermodynamics, linking **area to entropy** and **gravity to temperature**.",
+       "children": []
+      },
+      {
+       "text": "Large astrophysical black holes have extremely low Hawking temperatures and absorb **cosmic microwave background** radiation faster than they emit it.",
+       "children": []
+      },
+      {
+       "text": "Only microscopic or sub-Moon mass black holes have temperatures exceeding the $2.7\\,\\text{K}$ cosmic background and experience **net evaporation**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 1, 5, 18–19"
+  },
+  {
+   "title": "Observational Evidence: Stellar Binaries",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Cygnus X-1 Binary System",
+     "text": "Cygnus X-1 provided the first candidate black hole with measured companion masses, consisting of a massive star transferring gas to an invisible compact companion."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Orbital periods and companion star masses allow astrophysicists to calculate the mass of the **compact object**.",
+       "children": []
+      },
+      {
+       "text": "The Tolman-Oppenheimer-Volkoff (**TOV limit**) establishes that nonrotating neutron stars cannot exceed approximately two solar masses.",
+       "children": []
+      },
+      {
+       "text": "Compact objects observed significantly above the TOV limit cannot be neutron stars and are classified as **black holes**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 5, 21"
+  },
+  {
+   "title": "Observational Evidence: Galactic Centers",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Sagittarius A* and Mass Confinement",
+     "text": "No alternative physical scenario can confine such mass into such a small volume without forming a black hole."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Tracking the proper motions of over 100 stars orbiting **Sagittarius A*** confirms a compact supermassive object at the Milky Way center.",
+       "children": []
+      },
+      {
+       "text": "Keplerian orbit analysis of star S2 establishes a central mass of $4.3 \\times 10^6\\,\\text{M}_\\odot$ within a tight radius.",
+       "children": []
+      },
+      {
+       "text": "The **M-sigma relation** demonstrates a close observational correlation between supermassive black hole mass and host galaxy velocity dispersion.",
+       "children": []
+      },
+      {
+       "text": "Active galactic nuclei (AGN) powered by accretion disks and relativistic jets provide extensive **high-energy observational data**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 20–21"
+  },
+  {
+   "title": "Key Takeaways on Black Hole Physics",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Black holes range from stellar remnants to supermassive galactic centers, formed primarily through **gravitational collapse**.",
+       "children": []
+      },
+      {
+       "text": "The event horizon defines a one-way boundary in spacetime, accompanied by relativistic phenomena like **time dilation** and frame dragging.",
+       "children": []
+      },
+      {
+       "text": "Quantum mechanics introduces Hawking radiation and black hole thermodynamics, linking **surface area to entropy**.",
+       "children": []
+      },
+      {
+       "text": "Indirect and direct observational methods—including stellar kinematics, X-ray binaries, and **Event Horizon Telescope** imaging—provide robust confirmation.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Conclusion",
+     "text": "While general relativity and thermodynamics describe black hole properties robustly, their true quantum nature remains an active frontier of theoretical physics."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

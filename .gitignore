@@ -20,8 +20,7 @@ dist/
 build/
 
 # Generated outputs & logs
-output/
-*.log
+
 
 # LaTeX build artifacts
 *.aux
@@ -43,3 +42,5 @@ Thumbs.db
 # Frontend
 node_modules/
 NOTES.md
+# Evaluation inputs and outputs
+

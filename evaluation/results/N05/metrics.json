@@ -1,0 +1,124 @@
+{
+ "id": "N05",
+ "group": "slide-count",
+ "requested": 12,
+ "theme": "crimson",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 1,
+  "pdfFigures": 1,
+  "web": 0,
+  "found": 1
+ },
+ "status": "ok",
+ "generateSeconds": 20.4,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 17281,
+   "output_tokens": 2937,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2600,
+   "output_tokens": 446,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 8543,
+   "output_tokens": 1242,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 8288,
+   "output_tokens": 1445,
+   "reason": null
+  }
+ ],
+ "okCalls": 4,
+ "promptTokens": 36712,
+ "outputTokens": 6070,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 4
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 12,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  4,
+  12
+ ],
+ "wordsPerSlide": [
+  77,
+  99,
+  97,
+  96,
+  87,
+  102,
+  106,
+  103,
+  95,
+  110,
+  112
+ ],
+ "avgWords": 98.5,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 1,
+  "bullets": 10,
+  "box": 3
+ },
+ "math": {
+  "inline": 0,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Gothic Architecture: Evolution, Mechanics, and Regional Styles",
+ "sources": {
+  "withFooter": 9,
+  "withoutFooter": [
+   2,
+   12
+  ],
+  "outOfRange": [],
+  "labels": [
+   "pp. 1–2, 7",
+   "pp. 2–3, 7",
+   "pp. 1, 31, 59",
+   "pp. 9, 19, 50",
+   "p. 20",
+   "pp. 24–25, 27, 29, 31",
+   "pp. 1, 23, 59, 61, 63",
+   "pp. 1–2, 14–15",
+   "pp. 1, 16–17"
+  ]
+ },
+ "pptxBytes": 1765378,
+ "analyseSeconds": 7.2,
+ "verdict": "pass"
+}

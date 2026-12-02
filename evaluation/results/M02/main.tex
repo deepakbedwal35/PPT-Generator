@@ -1,0 +1,185 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{default}
+\definecolor{deckcanvas}{RGB}{28,31,36}
+\setbeamercolor{background canvas}{bg=deckcanvas}
+\setbeamercolor{normal text}{fg=white!90!black,bg=deckcanvas}
+\usecolortheme[RGB={120,196,170}]{structure}
+\setbeamercolor{block title}{fg=white,bg=white!16!deckcanvas}
+\setbeamercolor{block body}{fg=white!90!black,bg=white!8!deckcanvas}
+\setbeamercolor{block title example}{fg=white,bg=white!16!deckcanvas}
+\setbeamercolor{block body example}{fg=white!90!black,bg=white!8!deckcanvas}
+\setbeamercolor{block title alerted}{fg=white,bg=red!45!deckcanvas}
+\setbeamercolor{block body alerted}{fg=white!90!black,bg=white!8!deckcanvas}
+\setbeamertemplate{footline}[frame number]
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Electrodynamics Foundations]{Electrodynamics Foundations: From Maxwell to Waves}
+\subtitle{Bridging Integral Laws, Differential Equations, and Electromagnetic Propagation}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Agenda and Learning Objectives}
+\begin{enumerate}
+  \item Reviewing foundational laws of electricity and magnetism in \textbf{integral form}.
+  \item Transitioning to \textbf{differential form} using vector calculus theorems and physical intuition.
+  \item Identifying inconsistency in Ampere's Law and adding Maxwell's \textbf{displacement current}.
+  \item Deriving the \textbf{electromagnetic wave equation} step-by-step in vacuum.
+  \item Analyzing \textbf{wave velocity}, transverse polarization, and the Poynting vector.
+\end{enumerate}
+Prerequisites include working knowledge of the \textbf{divergence theorem}, \textbf{Stokes theorem}, and vector identities.\par
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Maxwell's Equations in Integral Form}
+  \small
+\begin{itemize}
+  \item Gauss's Law for electricity relates total electric flux through a closed surface to enclosed free \textbf{charge density}.
+  \begin{itemize}
+    \item $\oint_S \mathbf{E} \cdot d\mathbf{A} = \frac{Q_{\text{enc}}}{\varepsilon_0}$
+  \end{itemize}
+  \item Gauss's Law for magnetism proves the absolute \textbf{non-existence of magnetic monopoles} via zero closed surface flux.
+  \begin{itemize}
+    \item $\oint_S \mathbf{B} \cdot d\mathbf{A} = 0$
+  \end{itemize}
+  \item Faraday's Law of induction shows a changing magnetic flux through a surface induces an \textbf{electromotive force}.
+  \begin{itemize}
+    \item $\oint_C \mathbf{E} \cdot d\mathbf{l} = -\frac{d}{dt} \int_S \mathbf{B} \cdot d\mathbf{A}$
+  \end{itemize}
+  \item Ampere-Maxwell Law relates magnetic field circulation around a loop to \textbf{conduction current} and displacement current.
+\end{itemize}
+\begin{block}{Symmetry and Integration}
+Integral forms are ideal for problems with high spatial symmetry like spherical, cylindrical, or planar geometries.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Transitioning to Differential Form}
+\begin{itemize}
+  \item Applying the \textbf{Divergence Theorem} converts surface integrals of vector fields into volume integrals of their divergences.
+  \begin{itemize}
+    \item $\oint_S \mathbf{V} \cdot d\mathbf{A} = \int_V (\nabla \cdot \mathbf{V}) \, dV$
+  \end{itemize}
+  \item Applying \textbf{Stokes' Theorem} converts closed line loop integrals into surface integrals of the curl of the vector field.
+  \begin{itemize}
+    \item $\oint_C \mathbf{V} \cdot d\mathbf{l} = \int_S (\nabla \times \mathbf{V}) \cdot d\mathbf{A}$
+  \end{itemize}
+  \item Differential forms describe \textbf{local physics} at every specific point in space rather than macroscopic regions.
+  \item Local formulations are prerequisites for differential equations, \textbf{wave propagation studies}, and relativity.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Four Differential Maxwell Equations}
+\begin{itemize}
+  \item Gauss's Law states that the \textbf{divergence of the electric field} equals charge density divided by permittivity.
+  \begin{itemize}
+    \item $\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$
+  \end{itemize}
+  \item Magnetic Gauss's Law states that the divergence of the \textbf{magnetic field} is identically zero everywhere in space.
+  \begin{itemize}
+    \item $\nabla \cdot \mathbf{B} = 0$
+  \end{itemize}
+  \item Faraday's Law shows that the \textbf{curl of the electric field} equals the negative time derivative of magnetic field.
+  \begin{itemize}
+    \item $\nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}$
+  \end{itemize}
+  \item Ampere-Maxwell Law shows the \textbf{curl of the magnetic field} depends on current density and time-varying electric field.
+\end{itemize}
+\begin{block}{Del Operator Notation}
+Divergence is expressed as the dot product $\nabla \cdot$, while curl is expressed as the cross product $\nabla \times$.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Missing Link: Displacement Current}
+\begin{itemize}
+  \item Original Ampere's Law violated \textbf{conservation of charge} for time-dependent circuits involving charging capacitors.
+  \item Taking the divergence of the original Ampere curl equation yields a \textbf{non-zero divergence of a curl} contradiction.
+  \begin{itemize}
+    \item $\nabla \cdot (\nabla \times \mathbf{B}) = 0 \neq \mu_0 \nabla \cdot \mathbf{J}$
+  \end{itemize}
+  \item James Clerk Maxwell introduced the \textbf{displacement current} term representing the time derivative of the electric field.
+  \item Adding this term restored mathematical consistency and theoretically predicted \textbf{propagating electromagnetic disturbances}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Deriving the Wave Equation for Electric Fields}
+\begin{itemize}
+  \item Start in a \textbf{charge-free vacuum} region where charge density $\rho = 0$ and current density $\mathbf{J} = 0$.
+  \begin{itemize}
+    \item Simplifies field equations by removing source terms.
+  \end{itemize}
+  \item Take the \textbf{spatial curl} of the differential Faraday Law equation relating electric and magnetic fields.
+  \begin{itemize}
+    \item Equation: $\nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}$
+  \end{itemize}
+  \item Apply the vector identity expressing \textbf{curl of curl} as gradient of divergence minus Laplacian.
+  \begin{itemize}
+    \item Vector identity: $\nabla \times (\nabla \times \mathbf{E}) = \nabla(\nabla \cdot \mathbf{E}) - \nabla^2 \mathbf{E}$.
+  \end{itemize}
+  \item Substitute the vacuum forms of \textbf{Gauss and Ampere-Maxwell laws} to eliminate magnetic field terms.
+  \begin{itemize}
+    \item Yields $\nabla^2 \mathbf{E} = \mu_0 \epsilon_0 \frac{\partial^2 \mathbf{E}}{\partial t^2}$.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Deriving the Wave Equation for Magnetic Fields}
+\begin{itemize}
+  \item Begin with the vacuum differential form of the \textbf{Ampere-Maxwell Law} linking magnetic curl to time-varying electric fields.
+  \begin{itemize}
+    \item Equation: $\nabla \times \mathbf{B} = \mu_0 \epsilon_0 \frac{\partial \mathbf{E}}{\partial t}$
+  \end{itemize}
+  \item Take the \textbf{spatial curl} of both sides of the modified Ampere-Maxwell equation to prepare for vector identity substitution.
+  \begin{itemize}
+    \item Applies derivative operations consistently across the field equation.
+  \end{itemize}
+  \item Apply the curl of curl identity, noting that the \textbf{magnetic divergence} is identically zero everywhere.
+  \begin{itemize}
+    \item Reduces the left side strictly to the negative Laplacian of the magnetic field vector.
+  \end{itemize}
+  \item Substitute the differential Faraday Law into the resulting expression to yield a \textbf{second-order wave equation}.
+  \begin{itemize}
+    \item Both electric and magnetic fields satisfy identical wave equations in vacuum.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Properties of Electromagnetic Waves}
+\begin{tabular}{p{0.450\textwidth}p{0.450\textwidth}}
+\toprule
+\textbf{Wave Property} & \textbf{Physical Description} \\
+\midrule
+Wave Speed ($c$) & Derived as $c = \frac{1}{\sqrt{\mu_0 \epsilon_0}} \approx 3 \times 10^8\,\text{m/s}$ \\
+Polarization & $\mathbf{E}$ and $\mathbf{B}$ are mutually orthogonal and perpendicular to propagation direction $\mathbf{k}$ \\
+Field Amplitude Ratio & The magnitude ratio $E / B$ equals the speed of light $c$ in vacuum \\
+Energy and Momentum & Transported through space and quantified directionally by the Poynting vector $\mathbf{S}$ \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Key Takeaways}
+\begin{itemize}
+  \item Maxwell equations successfully unify \textbf{electricity, magnetism, and optics} into a single elegant theoretical framework.
+  \item Integral forms suit macroscopic symmetric systems, while \textbf{differential forms} govern local continuous field behavior.
+  \item Maxwell's addition of \textbf{displacement current} resolved charge conservation paradoxes and enabled electromagnetic wave solutions.
+  \item Vacuum wave equations naturally yield the \textbf{speed of light} from fundamental constants $\epsilon_0$ and $\mu_0$.
+  \item Transverse electric and magnetic oscillations form \textbf{self-sustaining} propagating electromagnetic radiation across space.
+\end{itemize}
+\begin{alertblock}{Core Significance}
+Mastery of these equations is the direct gateway to special relativity, modern field theory, and advanced electrodynamics.
+\end{alertblock}
+\end{frame}
+
+\end{document}

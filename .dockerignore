@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+output/
+evaluation/
+tests/
+test_app.py
+verify_workflow.py
+NOTES.md

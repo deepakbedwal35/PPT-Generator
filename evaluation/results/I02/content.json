@@ -1,0 +1,297 @@
+{
+ "title": "A History of Western Architectural Styles",
+ "subtitle": "From Classical Antiquity to Modernism and Beyond",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Agenda and Historical Scope",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "**Classical Antiquity**: Exploring structural perfection in Greek post-and-lintel systems and Roman concrete engineering.",
+       "children": []
+      },
+      {
+       "text": "**Medieval Epochs**: Analyzing the transition from heavy Romanesque fortress walls to soaring Gothic skeleton frames.",
+       "children": []
+      },
+      {
+       "text": "**Early Modern Periods**: Tracing Renaissance humanism, proportion, and the theatrical drama of the Baroque style.",
+       "children": []
+      },
+      {
+       "text": "**Twentieth Century**: Investigating streamlined Art Deco geometry and the functionalist steel frames of Modernism.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Ancient Greece: The Order of Post and Lintel",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Utilization of the **post-and-lintel** system, creating rigid rectangular frameworks without arches or mortar.",
+       "children": []
+      },
+      {
+       "text": "Codification of the **classical orders**—Doric, Ionic, and Corinthian—establishing rigorous proportional rules.",
+       "children": [
+        "Doric: heavy fluted shafts without bases",
+        "Ionic and Corinthian: slender profiles with volute and acanthus capitals"
+       ]
+      },
+      {
+       "text": "Incorporation of **optical refinements** like entasis and stylobate curvature to correct visual perspective illusions.",
+       "children": []
+      },
+      {
+       "text": "Prioritization of exterior civic monumentality and sculptural harmony, epitomized by the Parthenon.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img3",
+    "query": "Parthenon facade Athens"
+   },
+   "source": ""
+  },
+  {
+   "title": "Ancient Rome: Concrete, Arches, and Domes",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Development of **opus caementicium** (Roman concrete), enabling unprecedented interior volumes and spatial fluidity.",
+       "children": []
+      },
+      {
+       "text": "Mastery of the semicircular arch, barrel vault, and groin vault to efficiently channel massive structural loads.",
+       "children": []
+      },
+      {
+       "text": "Engineering of vast civic infrastructure, including aqueducts, amphitheaters, and sprawling imperial bath complexes.",
+       "children": []
+      },
+      {
+       "text": "Construction of monumental unreinforced concrete domes featuring central oculus openings for natural light.",
+       "children": [
+        "The Pantheon dome spans $43.3\\,\\text{m}$ and remains an engineering marvel"
+       ]
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img4",
+    "query": "Pantheon interior dome"
+   },
+   "source": ""
+  },
+  {
+   "title": "Romanesque: Massive Walls and Round Arches",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Resurgence of monumental **stone masonry** in Western Europe following the stabilization of the early medieval period.",
+       "children": []
+      },
+      {
+       "text": "Deployment of heavy **load-bearing walls** required to support thick barrel and groin vaults over pilgrimage churches.",
+       "children": []
+      },
+      {
+       "text": "Incorporation of small, deeply splayed windows yielding dark, fortress-like interiors focused on spiritual sanctuary.",
+       "children": []
+      },
+      {
+       "text": "Extensive use of robust piers, rhythmic exterior blind arcading, and sturdy semicircular arches.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Gothic: Skeleton Frames and Vertical Light",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Adoption of the **pointed arch**, which directed thrust lines more vertically and allowed variable span widths.",
+       "children": []
+      },
+      {
+       "text": "Implementation of **ribbed vaulting** to concentrate ceiling weight onto discrete piers rather than continuous walls.",
+       "children": []
+      },
+      {
+       "text": "Externalization of support via **flying buttresses**, absorbing lateral forces and eliminating solid wall requirements.",
+       "children": []
+      },
+      {
+       "text": "Replacement of masonry with expansive stained glass programs, flooding sacred interiors with transcendent celestial light.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img6",
+    "query": "Gothic cathedral flying buttresses"
+   },
+   "source": ""
+  },
+  {
+   "title": "Renaissance: Humanism, Symmetry, and Proportion",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Revival of classical Roman **architectural treatises**, inspired by the recovered writings of Vitruvius.",
+       "children": [
+        "Focus on mathematical proportion and geometric harmony based on the human scale."
+       ]
+      },
+      {
+       "text": "Integration of centralized floor plans, domes, pediments, and symmetrical column arrangements in villas.",
+       "children": []
+      },
+      {
+       "text": "Pioneering of **linear perspective** in architectural drawing by masters like Brunelleschi and Alberti.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Engineering Marvel",
+     "text": "Brunelleschi engineered the dome of Florence Cathedral using a revolutionary double-shell herringbone brick pattern without centering scaffolding."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Baroque: Theatricality, Curves, and Illusion",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Utilization of architecture as an emotional and **theatrical tool** by the Counter-Reformation and absolute monarchs.",
+       "children": [
+        "Rejection of static Renaissance geometry in favor of dynamic oval plans and undulating facades."
+       ]
+      },
+      {
+       "text": "Elaborate integration of architecture, painting, and sculpture to create **illusions of limitless space**.",
+       "children": []
+      },
+      {
+       "text": "Deliberate play of dramatic light and shadow through deep recesses, complex moldings, and lavish ornamentation.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Master Architects",
+     "text": "Francesco Borromini and Gian Lorenzo Bernini pioneered undulating wall planes, trapezoidal piazzas, and dramatic theatrical colonnades in Rome."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Art Deco: Streamlined Modernity and Geometry",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Embrace of the machine age through sleek **geometric motifs**, vertical emphasis, and stylized zig-zag patterns.",
+       "children": [
+        "Adoption of modern industrial materials including stainless steel, chrome, and vitrolite glass."
+       ]
+      },
+      {
+       "text": "Celebration of commercial ambition and urban growth, exemplified by landmark skyscraper architecture in New York.",
+       "children": []
+      },
+      {
+       "text": "Fusion of traditional craftsmanship with mass-production aesthetics, drawing inspiration from ancient Egyptian and Aztec art.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Iconic Monuments",
+     "text": "The Chrysler Building and Empire State Building remain definitive monuments of Art Deco verticality, combining decorative sunbursts with structural steel."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Modernism: Form Follows Function",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Rejection of historicist ornamentation in favor of absolute **functionalism** and honest expression of industrial materials.",
+       "children": [
+        "Exploitation of steel frames, reinforced concrete, and large glass curtain walls to create open-plan interiors."
+       ]
+      },
+      {
+       "text": "Pioneering work by visionary masters including Le Corbusier, Ludwig Mies van der Rohe, and Walter Gropius.",
+       "children": []
+      },
+      {
+       "text": "Legacy defined by the International Style, shaping global skylines with standardized, unadorned corporate towers.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Design Ethos",
+     "text": "Mies van der Rohe's dictum 'less is more' came to define the minimalist, stripped-down ethos of mid-century modern architecture."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

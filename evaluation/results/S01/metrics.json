@@ -1,0 +1,80 @@
+{
+ "id": "S01",
+ "group": "pasted-text",
+ "requested": 3,
+ "theme": "minimal",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 3.9,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1138,
+   "output_tokens": 462,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1537,
+   "output_tokens": 435,
+   "reason": null
+  }
+ ],
+ "okCalls": 2,
+ "promptTokens": 2675,
+ "outputTokens": 897,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 2
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 3,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  56,
+  59
+ ],
+ "avgWords": 57.5,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 1,
+  "bullets": 1,
+  "box": 1
+ },
+ "math": {
+  "inline": 1,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Engineering Team Code Review Process",
+ "sources": {
+  "basedOn": "pasted text"
+ },
+ "pptxBytes": 194465,
+ "analyseSeconds": 2.6,
+ "verdict": "pass"
+}

@@ -1,0 +1,249 @@
+{
+ "title": "Urban Heat Islands: Causes, Measurement and Mitigation",
+ "subtitle": "An analysis of metropolitan temperature differentials, physical mechanisms, and effective intervention strategies",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "two_column.pdf"
+ },
+ "slides": [
+  {
+   "title": "Presentation Overview",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Introduction to urban heat islands and their broad impacts on energy demand, air quality, and public health.",
+       "children": []
+      },
+      {
+       "text": "Measurement methods comparing satellite surface thermal imaging with canopy-layer air temperature networks.",
+       "children": []
+      },
+      {
+       "text": "Four physical causes driving urban warmth, including albedo, thermal mass, evaporative cooling loss, and geometry.",
+       "children": []
+      },
+      {
+       "text": "Mitigation strategies involving cool roofs, cool pavements, urban greening, and ventilation planning.",
+       "children": []
+      },
+      {
+       "text": "Trade-offs and local interactions of mitigation measures with climate and urban form.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Introduction to Urban Heat Islands",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Urban heat islands** (UHIs) are metropolitan areas that are significantly warmer than their rural surroundings.",
+       "children": [
+        "Temperature differences reach several degrees Celsius in large cities."
+       ]
+      },
+      {
+       "text": "Temperature differences are **largest at night** when city surfaces release heat stored during the day.",
+       "children": []
+      },
+      {
+       "text": "UHIs raise **cooling energy demand** across metropolitan infrastructure during peak periods.",
+       "children": []
+      },
+      {
+       "text": "Higher temperatures worsen air quality by speeding up **ozone formation** in the urban boundary layer.",
+       "children": []
+      },
+      {
+       "text": "Heat-related illness and mortality increase significantly during heat waves in vulnerable **urban populations**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Measurement Methods: Surface and Canopy",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Surface UHIs are mapped using thermal infrared satellite sensors like **Landsat and MODIS** for land surface temperatures.",
+       "children": []
+      },
+      {
+       "text": "Canopy-layer UHIs describing the air people breathe are measured using **fixed weather stations** and mobile vehicle traverses.",
+       "children": []
+      },
+      {
+       "text": "Satellite surface temperatures typically display larger urban-rural differences during the **daytime hours**.",
+       "children": []
+      },
+      {
+       "text": "Canopy-layer air temperature differences consistently **peak at night** across the urban core.",
+       "children": []
+      },
+      {
+       "text": "Low-cost sensor networks and **crowdsourced data** from personal weather stations now provide much denser coverage.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Four Physical Causes of UHIs",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Dark materials such as asphalt and roofing have **low albedo** and absorb most incoming solar radiation.",
+       "children": []
+      },
+      {
+       "text": "Buildings and concrete possess **high thermal mass**, releasing absorbed heat slowly after sunset.",
+       "children": []
+      },
+      {
+       "text": "Replacing vegetation and soil with impervious surfaces removes **evaporative cooling**, converting energy into sensible heat.",
+       "children": []
+      },
+      {
+       "text": "Tall buildings trap long-wave radiation in narrow **street canyons**, reducing the sky view factor.",
+       "children": []
+      },
+      {
+       "text": "**Anthropogenic heat** from vehicles, air conditioners, and industry adds further energy to the boundary layer.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Mitigation Strategies and Cool Infrastructure",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Cool roofs** coated with high-albedo materials reflect sunlight and lower roof surface temperatures by tens of degrees.",
+       "children": []
+      },
+      {
+       "text": "**Cool pavements** apply high-albedo concepts to roads and parking lots to reduce heat absorption.",
+       "children": []
+      },
+      {
+       "text": "**Urban greening** including street trees, parks, and green roofs cools environments via shading and evapotranspiration.",
+       "children": []
+      },
+      {
+       "text": "Large parks create a distinct **park cool island** effect that extends cooling into nearby streets.",
+       "children": []
+      },
+      {
+       "text": "Planning measures such as orienting streets to channel prevailing winds actively **improve ventilation**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Trade-offs in Mitigation Design",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Mitigation measures interact complexly with climate and urban form, requiring targeted, multi-strategy planning."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Highly reflective pavements can inadvertently raise the **radiant load** on pedestrians by reflecting sunlight directly onto them.",
+       "children": []
+      },
+      {
+       "text": "Trees require significant **water and root space**, and dense crowns can reduce ventilation in narrow street canyons.",
+       "children": []
+      },
+      {
+       "text": "Cool roofs reduce beneficial **winter solar gains**, presenting a seasonal disadvantage in cold climates.",
+       "children": []
+      },
+      {
+       "text": "Effective planning must combine multiple complementary measures tailored to specific **local climates** and urban forms.",
+       "children": []
+      },
+      {
+       "text": "Interventions should target neighborhoods with the most **vulnerable residents**, such as the elderly and populations without air conditioning.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 2"
+  },
+  {
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Summary of UHI drivers, measurement approaches, mitigation tools, and climate change relevance."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Urban heat islands result from predictable physical processes driven by **low albedo**, thermal mass, loss of vegetation, and urban geometry.",
+       "children": []
+      },
+      {
+       "text": "Combining **satellite thermal sensing** and ground-level measurements provides the most complete picture of metropolitan overheating.",
+       "children": []
+      },
+      {
+       "text": "Greening and reflective surfaces are the most widely adopted interventions to lower both **surface and air temperatures**.",
+       "children": []
+      },
+      {
+       "text": "Effective mitigation must navigate trade-offs such as **winter solar penalties** and pedestrian radiant loads.",
+       "children": []
+      },
+      {
+       "text": "The benefits of UHI mitigation grow increasingly critical as heat waves become more frequent under **climate change**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

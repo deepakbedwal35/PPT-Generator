@@ -1,0 +1,265 @@
+{
+ "title": "Photosynthesis: Light Reactions and the Calvin Cycle",
+ "subtitle": "An in-depth analysis of biological energy conversion and carbon fixation",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "pasted text"
+ },
+ "slides": [
+  {
+   "title": "Overview of Photosynthesis and Global Impact",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Photosynthesis** converts light energy into chemical energy stored within intracellular organic compounds like carbohydrates.",
+       "children": [
+        "Discovered in 1779 by Jan Ingenhousz, who demonstrated that plants require light.",
+        "Maintains the Earth atmospheric oxygen content and supplies biological energy."
+       ]
+      },
+      {
+       "text": "The average rate of energy captured by **global photosynthesis** is approximately **130 terawatts**.",
+       "children": [
+        "This capture rate is about eight times the total power consumption of human civilization."
+       ]
+      },
+      {
+       "text": "Photosynthetic organisms convert approximately **100 to 115 billion tons** of carbon into biomass per year.",
+       "children": [
+        "Equivalent to 91 to 104 petagrams of carbon annually."
+       ]
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "General Equations and Chemical Overview",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Photosynthesis** is the functional opposite of cellular respiration, involving the reduction of carbon dioxide to carbohydrates.",
+       "children": []
+      },
+      {
+       "text": "Cornelis van Niel proposed the general equation utilizing a general electron donor $H_2A$.",
+       "children": []
+      },
+      {
+       "text": "In **oxygenic photosynthesis**, water acts as the electron donor, producing oxygen gas, water, and carbohydrates.",
+       "children": []
+      },
+      {
+       "text": "Canceling redundant water molecules yields the net equation for the overall process.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\text{CO}_2 + \\text{H}_2\\text{O} + \\text{light photons} \\rightarrow [\\text{CH}_2\\text{O}] + \\text{O}_2"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Two-Stage Process of Photosynthesis",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "**Stage 1: Light-dependent reactions** capture the energy of light and use it to synthesize NADPH and ATP.",
+       "children": []
+      },
+      {
+       "text": "**Stage 2: Light-independent reactions** utilize the produced ATP and NADPH to capture and reduce carbon dioxide.",
+       "children": []
+      },
+      {
+       "text": "Most oxygenic organisms utilize visible light for the light reactions, though some use far-red radiation.",
+       "children": []
+      },
+      {
+       "text": "Alternative variants exist, such as archaeal proton pumps that generate ATP directly without carbon fixation.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Mechanisms of the Light-Dependent Reactions",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Reaction center proteins containing photosynthetic pigments absorb **light energy** to initiate the process.",
+       "children": []
+      },
+      {
+       "text": "In plants, **chlorophylls** absorb red and blue spectra while reflecting green light inside leaf chloroplasts.",
+       "children": []
+      },
+      {
+       "text": "Light energy is used to strip electrons from water molecules, producing **oxygen gas** as a byproduct.",
+       "children": []
+      },
+      {
+       "text": "The splitting of water releases hydrogen used to create **ATP** and **NADPH**.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Reaction Summary",
+     "text": "Reactants: $\\text{H}_2\\text{O} + \\text{Light photons} \\rightarrow \\text{Products}: \\text{ATP} + \\text{NADPH} + \\text{O}_2$"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Introduction to the Calvin Cycle",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "In plants, algae, and cyanobacteria, sugars are synthesized via light-independent reactions known as the **Calvin cycle**.",
+       "children": []
+      },
+      {
+       "text": "Atmospheric carbon dioxide is incorporated into existing organic compounds such as **ribulose bisphosphate (RuBP)**.",
+       "children": []
+      },
+      {
+       "text": "The cycle utilizes the **ATP** and **NADPH** produced during the preceding light-dependent reactions.",
+       "children": []
+      },
+      {
+       "text": "Intermediate compounds are reduced and removed from the cycle to form further carbohydrates like **glucose**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Comparison of Oxygenic and Anoxygenic Variants",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Photosynthetic Type",
+      "Electron Donor",
+      "Byproduct / Product",
+      "Representative Organisms"
+     ],
+     "rows": [
+      [
+       "**Oxygenic photosynthesis**",
+       "$H_2O$ (Water)",
+       "$O_2$ (Molecular oxygen)",
+       "Plants, algae, cyanobacteria"
+      ],
+      [
+       "**Anoxygenic (Sulfur)**",
+       "$H_2S$ (Hydrogen sulfide)",
+       "Elemental sulfur ($S$) / No $O_2$",
+       "Purple bacteria"
+      ],
+      [
+       "**Anoxygenic (Archaea)**",
+       "None (Proton pump)",
+       "ATP / No carbon fixation",
+       "Halobacterium"
+      ],
+      [
+       "**Alternative donor**",
+       "Arsenite ($AsO_3^{3-}$)",
+       "Arsenate ($AsO_4^{3-}$)",
+       "Specific microbes"
+      ]
+     ]
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Oxygenic photosynthesis** uses water as the primary electron donor, releasing molecular oxygen into the atmosphere.",
+       "children": [
+        "Essential for maintaining the oxygen content of the Earth's atmosphere and supporting complex life."
+       ]
+      },
+      {
+       "text": "**Anoxygenic variants** utilize alternative electron donors such as hydrogen sulfide or arsenite without producing oxygen.",
+       "children": [
+        "Purple bacteria split hydrogen sulfide using bacteriochlorophyll, yielding sulfur instead of oxygen."
+       ]
+      },
+      {
+       "text": "**Archaeal photosynthesis** employs retinal to form a proton gradient directly, bypassing carbon fixation entirely.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways on Photosynthetic Energy Flow",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Energy Transformation Summary",
+     "text": "Solar radiation $\\rightarrow$ ATP and NADPH $\\rightarrow$ Carbohydrate chemical bonds. Global photosynthesis captures approximately $130\\,\\text{terawatts}$ of power, driving the biosphere."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Photosynthesis bridges solar radiation and biological energy by converting light into stable chemical bonds within **carbohydrates**.",
+       "children": []
+      },
+      {
+       "text": "The **light-dependent reactions** split water within pigment-bearing reaction centers to yield oxygen, ATP, and NADPH.",
+       "children": []
+      },
+      {
+       "text": "The **Calvin cycle** utilizes ATP and reducing power from light reactions to fix atmospheric carbon dioxide into sugars.",
+       "children": []
+      },
+      {
+       "text": "Evolutionary variations range from oxygenic plant pathways to primitive archaeal **proton pumps** and bacterial sulfur-releasing mechanisms.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

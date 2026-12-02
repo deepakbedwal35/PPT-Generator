@@ -1,0 +1,67 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{default}
+\usecolortheme[RGB={40,44,52}]{structure}
+\setbeamercolor{block title}{fg=black!85,bg=black!8}
+\setbeamercolor{block body}{fg=black,bg=black!3}
+\setbeamercolor{block title example}{fg=black!85,bg=black!8}
+\setbeamercolor{block body example}{fg=black,bg=black!3}
+\setbeamercolor{block title alerted}{fg=white,bg=black!70}
+\setbeamercolor{block body alerted}{fg=black,bg=black!3}
+\setbeamertemplate{footline}[frame number]
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Mastering Binary Search]{Mastering Binary Search: Algorithm, Mechanics, and Implementation}
+\subtitle{A rigorous examination of logarithmic time complexity and efficient array searching}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Core Mechanics and Prerequisites}
+\begin{itemize}
+  \item Requires a \textbf{sorted array} or dataset to operate correctly, relying on ordered values to eliminate halves.
+  \begin{itemize}
+    \item Sorting must be verified or enforced prior to initiating the search sequence.
+  \end{itemize}
+  \item Maintains \textbf{boundary pointers}, typically named low and high, to track the active search space.
+  \item Calculates the \textbf{middle index} during each iteration to compare the target against the median element.
+  \begin{itemize}
+    \item Formula: $\text{mid} = \text{low} + (\text{high} - \text{low}) / 2$ prevents integer overflow.
+  \end{itemize}
+  \item Eliminates \textbf{half the search space} instantly by determining if the target is smaller or larger than the midpoint.
+  \item Achieves a \textbf{logarithmic time complexity} of $O(\log n)$, drastically outperforming linear search on large datasets.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Implementation Trade-offs and Applications}
+\begin{tabular}{p{0.300\textwidth}p{0.300\textwidth}p{0.300\textwidth}}
+\toprule
+\textbf{Metric / Context} & \textbf{Linear Search} & \textbf{Binary Search} \\
+\midrule
+Time Complexity & $O(n)$ worst-case & $O(\log n)$ worst-case \\
+Data Requirement & Any order (unsorted) & Strictly sorted \\
+1,000,000 Elements & 1,000,000 comparisons & \textasciitilde{}20 comparisons max \\
+Data Structure & Arrays, Linked Lists & Direct-access Arrays \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+  \item Performs poorly on \textbf{linked lists} because random access to the middle element takes $O(n)$ time.
+  \item Applied in \textbf{systems programming} for virtual memory mapping, database indexing, and compiler lookups.
+  \item Extended variants solve complex problems like locating \textbf{lower bounds}, upper bounds, or insertion points.
+\end{itemize}
+\end{frame}
+
+\end{document}

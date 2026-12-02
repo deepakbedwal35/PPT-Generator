@@ -1,0 +1,143 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{Boadilla}
+\usecolortheme[RGB={31,58,96}]{structure}
+\usefonttheme{serif}
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Fourier Series]{Fourier Series: Theory, Analysis, and Applications}
+\subtitle{Mathematical foundations, coefficient derivation, and spectral phenomena of periodic signals}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Presentation Agenda and Core Topics}
+\begin{enumerate}
+  \item Reviewing \textbf{periodic functions} and foundational concepts of harmonic signal decomposition.
+  \item Deriving \textbf{trigonometric coefficients} using fundamental orthogonality relations.
+  \item Exploring the \textbf{complex exponential form} and its significant computational advantages.
+  \item Establishing \textbf{Dirichlet conditions} and the mathematical nature of pointwise convergence.
+  \item Analyzing the \textbf{Gibbs phenomenon} and overshoot behavior at signal discontinuities.
+  \item Applying \textbf{Parseval's identity} to verify energy conservation in the frequency domain.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Periodic Functions and Harmonic Decomposition}
+\begin{itemize}
+  \item Defining \textbf{periodic signals} satisfying the fundamental condition $x(t) = x(t + T)$ for all time $t$.
+  \item Introducing the \textbf{fundamental frequency} $\omega_0 = \frac{2\pi}{T}$ alongside its integer harmonic multiples $n\omega_0$.
+  \item Building complex waveforms through the \textbf{linear superposition} of harmonically related sinusoids.
+  \item Transitioning from \textbf{time-domain} amplitude waveforms to discrete \textbf{frequency-domain} spectrum analysis.
+\end{itemize}
+\[ x(t) = a_0 + \sum_{n=1}^{\infty} [a_n \cos(n \omega_0 t) + b_n \sin(n \omega_0 t)] \]
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Orthogonality of Trigonometric Functions}
+\begin{itemize}
+  \item Defining \textbf{orthogonal functions} via the inner product integral evaluated over one full period $T$.
+  \item Proving that integrating the product of sines and cosines with \textbf{distinct frequencies} yields exactly zero.
+  \item Utilizing orthogonality to \textbf{isolate individual coefficients} from an infinite series sum without matrix inversion.
+\end{itemize}
+\[ \int_{-T/2}^{T/2} \cos(m \omega_0 t) \cos(n \omega_0 t) \, dt = \frac{T}{2} \delta_{mn} \]
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Derivation of Trigonometric Coefficients}
+\begin{enumerate}
+  \item Integrating the entire Fourier series over $[-T/2, T/2]$ to isolate the \textbf{DC term} $a_0$.
+  \item Multiplying the series by $\cos(n\omega_0 t)$ and integrating to extract the \textbf{cosine coefficients} $a_n$.
+  \item Multiplying the series by $\sin(n\omega_0 t)$ and integrating to extract the \textbf{sine coefficients} $b_n$.
+  \item Leveraging \textbf{even and odd symmetry} properties to simplify and shorten integral evaluations.
+\end{enumerate}
+\[ a_n = \frac{2}{T} \int_{-T/2}^{T/2} x(t) \cos(n \omega_0 t) \, dt \]
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Complex Exponential Fourier Series}
+\begin{itemize}
+  \item Applying \textbf{Euler's formula} to convert trigonometric sines and cosines into bilateral complex exponentials.
+  \item Expressing the Fourier series as a \textbf{bilateral sum} ranging from negative infinity to positive infinity.
+  \item Relating complex coefficients $C_n$ directly to the real \textbf{trigonometric coefficients} $a_n$ and $b_n$.
+  \item Simplifying \textbf{phase and amplitude} calculations in linear time-invariant system frequency analysis.
+\end{itemize}
+\[ C_n = \frac{1}{T} \int_{-T/2}^{T/2} x(t) e^{-j n \omega_0 t} \, dt \]
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Dirichlet Conditions and Pointwise Convergence}
+  \small
+\begin{itemize}
+  \item Establishing the fundamental mathematical criteria required for a Fourier series to \textbf{converge pointwise} to its generating function.
+  \begin{itemize}
+    \item Requires the function to be absolutely integrable, meaning $\int_{-T/2}^{T/2} |x(t)|\,dt < \infty$.
+    \item Ensures bounded total variation by containing a finite number of extrema within any bounded interval.
+  \end{itemize}
+  \item Restricting the allowable \textbf{discontinuities} to ensure the integrals defining the Fourier coefficients remain well-behaved.
+  \begin{itemize}
+    \item The function must possess only a finite number of finite jump discontinuities per period.
+  \end{itemize}
+  \item Addressing the convergence behavior exactly at points where the function exhibits a \textbf{jump discontinuity}.
+\end{itemize}
+\begin{block}{Dirichlet Convergence Theorem}
+At any discontinuity $t_0$, the Fourier series converges not to the function value, but to the midpoint of the jump: $x(t_0) = 0.5 \cdot [x(t_0^+) + x(t_0^-)]$
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Gibbs Phenomenon at Discontinuities}
+  \small
+\begin{itemize}
+  \item Observing a persistent \textbf{overshoot} near jump discontinuities when truncating a Fourier series to a finite number of terms.
+  \begin{itemize}
+    \item Adding more harmonic terms narrows the spatial width of the overshoot spike but never reduces its peak amplitude.
+  \end{itemize}
+  \item Linking this anomalous oscillation directly to the failure of Fourier series to achieve \textbf{uniform convergence} near sharp step transitions.
+  \item Tracing the mathematical origin to the properties of truncated \textbf{Dirichlet kernel} convolution integrals acting on step functions.
+  \item Accounting for unavoidable \textbf{ringing artifacts} in digital signal processing filters and edge-enhanced digital image processing.
+\end{itemize}
+\begin{alertblock}{The Nine Percent Limit}
+As the number of terms $n$ approaches infinity, the maximum overshoot magnitude approaches approximately $9\%$ of the total jump height at the discontinuity.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Parseval's Identity and Energy Conservation}
+\begin{itemize}
+  \item Equating the total \textbf{signal energy} computed in the time domain to the sum of energy contributions across the frequency spectrum.
+  \begin{itemize}
+    \item Integrating the squared signal magnitude over one period yields the total time-domain energy.
+    \item Summing the squared magnitudes of all harmonic coefficients yields the total spectral energy.
+  \end{itemize}
+  \item Proving that Parseval's identity represents a direct generalization of the \textbf{Pythagorean theorem} applied within infinite-dimensional Hilbert spaces.
+  \item Providing engineers with a quantitative tool to evaluate \textbf{convergence rates} and calculate truncation error when approximating signals.
+\end{itemize}
+\[ \frac{1}{T} \int_{-T/2}^{T/2} |x(t)|^2 \, dt = |C_0|^2 + \sum_{n=1}^{\infty} 2|C_n|^2 \]
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Worked Example: Full Square-Wave Synthesis}
+  \small
+\begin{itemize}
+  \item Defining a symmetric \textbf{square wave} swinging between $-1$ and $+1$ with fundamental period $T$ and frequency $\omega_0 = 2\pi/T$.
+  \begin{itemize}
+    \item The average value $a_0$ is zero due to the odd function anti-symmetry of the chosen waveform.
+    \item All even cosine coefficients $a_n$ vanish identically because of horizontal half-wave symmetry.
+  \end{itemize}
+  \item Integrating the function product over one period to extract the \textbf{odd sine coefficients} $b_n = \frac{4}{n\pi}$ for all odd values of $n$.
+  \begin{itemize}
+    \item Even harmonics evaluate to zero, leaving only contributions from the fundamental and higher odd harmonics.
+  \end{itemize}
+\end{itemize}
+\begin{exampleblock}{Square-Wave Fourier Series}
+Assembling the infinite series yields the synthesis equation: $x(t) = \frac{4}{\pi} \sum_{n=1,3,5,\dots}^{\infty} \frac{1}{n} \sin(n \omega_0 t)$
+\end{exampleblock}
+\end{frame}
+
+\end{document}

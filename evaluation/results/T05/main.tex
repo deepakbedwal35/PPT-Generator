@@ -1,0 +1,144 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{default}
+\usecolortheme[RGB={40,44,52}]{structure}
+\setbeamercolor{block title}{fg=black!85,bg=black!8}
+\setbeamercolor{block body}{fg=black,bg=black!3}
+\setbeamercolor{block title example}{fg=black!85,bg=black!8}
+\setbeamercolor{block body example}{fg=black,bg=black!3}
+\setbeamercolor{block title alerted}{fg=white,bg=black!70}
+\setbeamercolor{block body alerted}{fg=black,bg=black!3}
+\setbeamertemplate{footline}[frame number]
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[La Energía Solar Fotovoltaica en]{La Energía Solar Fotovoltaica en España}
+\subtitle{Funcionamiento, eficiencia, evolución de costes y rol estratégico en la transición energética}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Agenda de la Presentación}
+\begin{enumerate}
+  \item Fundamentos físicos de la conversión fotoeléctrica en semiconductores
+  \begin{itemize}
+    \item Principio basado en la absorción de fotones y generación de pares electrón-hueco
+  \end{itemize}
+  \item Tipos de tecnología celular y límites teóricos de eficiencia
+  \begin{itemize}
+    \item Límite de Shockley-Queisser y alternativas de múltiples uniones
+  \end{itemize}
+  \item Evolución histórica y desglose actual de costes de inversión
+  \begin{itemize}
+    \item Reducción drástica del CAPEX y análisis de la curva de aprendizaje
+  \end{itemize}
+  \item Integración técnica y desafío de la intermitencia en el sistema
+  \begin{itemize}
+    \item Gestión de la red y necesidad de almacenamiento complementario
+  \end{itemize}
+  \item El marco geográfico y el potencial solar excepcional de España
+  \begin{itemize}
+    \item Irradiación superior a $1800\,\text{kWh/m}^2$ anuales en la península
+  \end{itemize}
+\end{enumerate}
+Estructura diseñada para cubrir desde la física de materiales hasta la política energética aplicada en el sistema eléctrico.\par
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Efecto Fotovoltaico y Células Solares}
+  \small
+\begin{block}{Principio Físico}
+Basado en la absorción de fotones cuya energía supera la banda prohibida ($E_g$) del material semiconductor.
+\end{block}
+\begin{itemize}
+  \item La radiación solar incidente excita electrones en la \textbf{banda de valencia} de un material semiconductor.
+  \begin{itemize}
+    \item Los fotones transfieren su energía superando la barrera energética del material.
+  \end{itemize}
+  \item La \textbf{unión PN} genera un campo eléctrico interno que separa eficazmente los pares electrón-hueco creados.
+  \begin{itemize}
+    \item Este campo actúa como fuerza impulsora impidiendo la recombinación inmediata.
+  \end{itemize}
+  \item El flujo de carga separada produce \textbf{corriente continua} al cerrar el circuito eléctrico externo.
+  \item El silicio monocristalino y policristalino dominan el mercado comercial por su \textbf{estabilidad} y abundancia.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Eficiencia y Límites Tecnológicos}
+\begin{block}{Eficiencia de Conversión}
+Relación porcentual entre la potencia eléctrica máxima generada y la potencia de la radiación solar incidente.
+\end{block}
+\begin{itemize}
+  \item El \textbf{límite de Shockley-Queisser} establece una eficiencia máxima teórica del 33\textbackslash{}\% para una célula de unión simple.
+  \item Las pérdidas por transmisión ocurren cuando los fotones tienen energía menor que la \textbf{banda prohibida}.
+  \item Las pérdidas térmicas se producen por fotones con \textbf{exceso de energía} que se disipan en forma de calor.
+  \item Las células de \textbf{múltiples uniones} apilan diferentes semiconductores superando el 40\textbackslash{}\% de eficiencia en laboratorio.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Evolución y Reducción de Costes}
+\begin{tabular}{p{0.225\textwidth}p{0.225\textwidth}p{0.225\textwidth}p{0.225\textwidth}}
+\toprule
+\textbf{Concepto Clave} & \textbf{Año 2010} & \textbf{Año Actual} & \textbf{Variación} \\
+\midrule
+Coste Nivelado LCOE & 0.15 - 0.30 $/kWh$ & 0.03 - 0.05 $/kWh$ & Reducción > 80\textbackslash{}\% \\
+Precio Módulo PV & > 1.00 $/W_p$ & < 0.25 $/W_p$ & Caída masiva \\
+Curva de aprendizaje & Base histórica & 20\textbackslash{}\% por duplicación & Economías de escala \\
+Peso del Balance (BoS) & Menor peso relativo & Mayor peso en CAPEX & Inversores y estructura \\
+\bottomrule
+\end{tabular}
+La financiación y los tipos de interés actuales condicionan fuertemente la rentabilidad de los nuevos proyectos de generación.\par
+\end{frame}
+
+\begin{frame}[t,shrink=1]{El Potencial Solar Excepcional de España}
+  \small
+\begin{exampleblock}{Recurso Primario}
+La península ibérica cuenta con un mapa de irradiación solar horizontal global de los más elevados de Europa.
+\end{exampleblock}
+\begin{itemize}
+  \item La península ibérica recibe niveles de irradiación anual superiores a los $1800\,\text{kWh/m}^2$.
+  \begin{itemize}
+    \item Las regiones del sur y centro presentan condiciones óptimas para la generación.
+  \end{itemize}
+  \item La alta disponibilidad de \textbf{terrenos llanos} facilita la instalación masiva de plantas fotovoltaicas de gran escala.
+  \item El \textbf{factor de capacidad} en España supera con frecuencia el 20\textbackslash{}\% en instalaciones optimizadas con seguidores solares.
+  \item La complementariedad estacional con la \textbf{energía eólica} mitiga parcialmente las fluctuaciones de generación en la red.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Retos de Integración y Transición Energética}
+\begin{enumerate}
+  \item La \textbf{intermitencia solar} exige un respaldo continuo de centrales de ciclo combinado y sistemas avanzados de almacenamiento.
+  \item La \textbf{saturación de la red} en horas punta provoca vertidos forzosos de energía y precios nulos en el mercado mayorista.
+  \item El almacenamiento mediante \textbf{baterías de litio y bombeo} es indispensable para desplazar la energía sobrante hacia las horas nocturnas.
+  \item El \textbf{autoconsumo industrial y residencial} reduce de forma directa las pérdidas técnicas por transporte en las redes de distribución.
+  \item El \textbf{Plan Nacional Integrado de Energía y Clima} establece objetivos muy ambiciosos de potencia instalada de cara al horizonte de 2030.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Conclusiones y Perspectivas Futuras}
+  \small
+\begin{itemize}
+  \item La fotovoltaica se ha consolidado como la tecnología de \textbf{generación eléctrica más económica} y competitiva en todo el territorio español.
+  \item Superar los retos de \textbf{almacenamiento y flexibilidad} de red determinará el límite técnico y económico de penetración renovable.
+  \item El desarrollo industrial futuro debe enfocarse estrictamente en la \textbf{sostenibilidad de los materiales} y los principios de la economía circular.
+  \item España posee una \textbf{ventaja competitiva estructural} única gracias a su recurso natural excepcional y a su consolidado tejido industrial técnico.
+  \item La \textbf{electrificación masiva} de la economía, impulsada por la energía solar, constituye el pilar fundamental de la senda de descarbonización.
+\end{itemize}
+\begin{alertblock}{Visión Estratégica}
+Planificadores, inversores y gestores de redes deben coordinar inversiones en flexibilidad para evitar la devaluación del recurso solar.
+\end{alertblock}
+\end{frame}
+
+\end{document}

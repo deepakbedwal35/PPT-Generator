@@ -1,0 +1,269 @@
+{
+ "title": "Fourier Analysis, Transforms, and Linear Systems",
+ "subtitle": "Comprehensive lecture notes on series, continuous transforms, discrete algorithms, and applications",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "math_heavy.pdf"
+ },
+ "slides": [
+  {
+   "title": "Lecture Overview and Agenda",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "**Fourier Series Expansion**: Defining series for periodic and piecewise smooth functions with harmonic coefficients.",
+       "children": []
+      },
+      {
+       "text": "**Convergence & Parseval**: Examining Parseval identity, convergence properties, and Dirichlet theorem implications.",
+       "children": []
+      },
+      {
+       "text": "**Continuous Transforms**: Transitioning from periodic series to the continuous Fourier transform for non-periodic signals.",
+       "children": []
+      },
+      {
+       "text": "**Discrete Systems**: Analyzing the discrete Fourier transform matrix, FFT optimization, LTI systems, and heat equations.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Fourier Series Representation",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "A $2L$-periodic and piecewise smooth function $f$ can be written as a Fourier series containing harmonic coefficients that measure the energy of each frequency component."
+    },
+    {
+     "type": "equation",
+     "latex": "f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left[ a_n \\cos\\left(\\frac{n\\pi x}{L}\\right) + b_n \\sin\\left(\\frac{n\\pi x}{L}\\right) \\right]"
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Coefficients $a_n$ and $b_n$ are calculated by integrating the function multiplied by respective trigonometric functions over one period.",
+       "children": []
+      },
+      {
+       "text": "For odd functions, all cosine coefficients **$a_n$ vanish** completely due to symmetry.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Square Wave Example and Gibbs Phenomenon",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Square Wave Expansion",
+     "text": "For an odd square wave alternating between $-1$ and $1$, the sine coefficients evaluate to $b_n = \\frac{2}{n\\pi}[1 - (-1)^n]$, yielding the series representation $f(x) = \\frac{4}{\\pi} \\left[ \\sin x + \\frac{\\sin 3x}{3} + \\frac{\\sin 5x}{5} + \\cdots \\right]$."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Near a jump discontinuity, partial sums **overshoot** the target height by approximately nine percent.",
+       "children": []
+      },
+      {
+       "text": "The **Gibbs phenomenon** does not disappear as more terms are added; the overshoot only becomes narrower.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "Parseval Identity and Convergence",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Parseval Identity**: Relates the integral of the signal energy to the sum of the squared harmonic coefficients via $\\frac{1}{L}\\int_{-L}^{L} |f(x)|^2 dx = \\frac{a_0^2}{2} + \\sum_{n=1}^{\\infty}(a_n^2 + b_n^2)$.",
+       "children": []
+      },
+      {
+       "text": "**Dirichlet Theorem**: States that at a jump discontinuity, the series converges to the **midpoint** $\\frac{1}{2}[f(x^-) + f(x^+)]$.",
+       "children": []
+      },
+      {
+       "text": "Applying Dirichlet theorem to the square wave yields the classical sum $\\sum_{k=0}^{\\infty} \\frac{1}{(2k+1)^2} = \\frac{\\pi^2}{8}$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 1"
+  },
+  {
+   "title": "The Continuous Fourier Transform",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "For non-periodic signals, the discrete harmonic sum becomes a continuous integral over angular frequency $\\omega$, bridging localized time domains with frequency spectra."
+    },
+    {
+     "type": "equation",
+     "latex": "\\hat{f}(\\omega) = \\frac{1}{2\\pi} \\int_{-\\infty}^{\\infty} f(t) e^{-i\\omega t} dt, \\quad f(t) = \\int_{-\\infty}^{\\infty} \\hat{f}(\\omega) e^{i\\omega t} d\\omega"
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The forward transform integrates the time-domain function multiplied by negative **exponential terms**.",
+       "children": []
+      },
+      {
+       "text": "The Gaussian function $e^{-t^2/2}$ is its own transform up to a constant, yielding $\\hat{f}(\\omega) = \\frac{1}{\\sqrt{2\\pi}} e^{-\\omega^2/2}$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 1–2"
+  },
+  {
+   "title": "Key Properties of the Fourier Transform",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Transforms exhibit **linearity**, allowing linear combinations of inputs to map directly to linear combinations of frequency outputs.",
+       "children": []
+      },
+      {
+       "text": "Time shift operations $f(t - t_0) \\rightarrow e^{-i\\omega t_0} \\hat{f}(\\omega)$ correspond to phase shifts multiplied by complex exponentials in frequency.",
+       "children": []
+      },
+      {
+       "text": "Differentiation in the time domain maps to multiplication by $i\\omega$ in the frequency domain: $f'(t) \\rightarrow i\\omega \\hat{f}(\\omega)$.",
+       "children": []
+      },
+      {
+       "text": "The **convolution theorem** states that time-domain convolution maps to simple multiplication in the frequency domain: $(f * g)(t) \\rightarrow \\hat{f}(\\omega)\\hat{g}(\\omega)$.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Special Transform Pair",
+     "text": "The Gaussian $e^{-t^2/2}$ is its own transform up to a constant, yielding $\\hat{f}(\\omega) = \\sqrt{2\\pi} e^{-\\omega^2/2}$."
+    }
+   ],
+   "image": null,
+   "source": "p. 2"
+  },
+  {
+   "title": "Discrete Fourier Transform and Matrix Form",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "For $N$ discrete samples, the **discrete Fourier transform** is computed via matrix multiplication by the Fourier matrix $\\mathbf{F}_N$.",
+       "children": []
+      },
+      {
+       "text": "Matrix elements are powers of $\\omega_N$, where $\\omega_N = e^{-2\\pi i / N}$ represents the fundamental root of unity.",
+       "children": []
+      },
+      {
+       "text": "The Fourier matrix satisfies the unitary-like property $\\mathbf{F}_N^* \\mathbf{F}_N = N\\mathbf{I}$, ensuring straightforward inversion.",
+       "children": []
+      },
+      {
+       "text": "The inverse discrete Fourier transform is obtained simply by scaling the conjugate transpose of the Fourier matrix by $1/N$.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "X_k = \\sum_{n=0}^{N-1} x_n \\omega_N^{kn}"
+    }
+   ],
+   "image": null,
+   "source": "pp. 1–2"
+  },
+  {
+   "title": "Fast Fourier Transform and LTI Systems",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "The **fast Fourier transform** factors the dense Fourier matrix $\\mathbf{F}_N$ into $\\log_2 N$ sparse stages.",
+       "children": []
+      },
+      {
+       "text": "This clever factorization drastically reduces computational cost from $\\mathcal{O}(N^2)$ down to $\\mathcal{O}(N \\log N)$ operations.",
+       "children": []
+      },
+      {
+       "text": "Linear time-invariant (**LTI**) systems are characterized by an impulse response $h(t)$, where output $y = h * x$.",
+       "children": []
+      },
+      {
+       "text": "In the frequency domain, convolution becomes algebraic multiplication: $Y(\\omega) = H(\\omega)X(\\omega)$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 1–2"
+  },
+  {
+   "title": "Worked Example: RC Filter and Heat Equation",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "RC Low-Pass Filter Analysis",
+     "text": "The differential equation $RC \\frac{dy}{dt} + y(t) = x(t)$ yields the transfer function $H(\\omega) = \\frac{1}{1 + i\\omega RC}$. The cutoff frequency where gain drops to $1/\\sqrt{2}$ is $\\omega_c = 1/(RC)$."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The **Nyquist-Shannon theorem** guarantees exact signal recovery for band-limited signals when sampling above the rate $f_s > 2f_{\\text{max}}$.",
+       "children": []
+      },
+      {
+       "text": "Solving the heat equation $u_t = k u_{xx}$ via separation of variables shows that high-frequency harmonics decay fastest, smoothing sharp temperature profiles.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 2"
+  }
+ ]
+}

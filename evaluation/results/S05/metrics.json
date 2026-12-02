@@ -1,0 +1,94 @@
+{
+ "id": "S05",
+ "group": "pasted-text",
+ "requested": 8,
+ "theme": "classic",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 7.2,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 3444,
+   "output_tokens": 1246,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 3794,
+   "output_tokens": 564,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 7403,
+   "output_tokens": 1247,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 14641,
+ "outputTokens": 3057,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 8,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  52,
+  53,
+  77,
+  78,
+  91,
+  78,
+  88
+ ],
+ "avgWords": 73.9,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 3,
+  "bullets": 4,
+  "equation": 1,
+  "box": 4
+ },
+ "math": {
+  "inline": 7,
+  "inlineFallback": 0,
+  "equations": 1,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Biological Mechanisms of Photosynthesis",
+ "sources": {
+  "basedOn": "pasted text"
+ },
+ "pptxBytes": 815703,
+ "analyseSeconds": 5.0,
+ "verdict": "fail"
+}

@@ -1,0 +1,106 @@
+{
+ "id": "M03",
+ "group": "math",
+ "requested": 12,
+ "theme": "minimal",
+ "pacingWaitS": 8.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 10.1,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 817,
+   "output_tokens": 2122,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1256,
+   "output_tokens": 237,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1934,
+   "output_tokens": 1440,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1831,
+   "output_tokens": 1539,
+   "reason": null
+  }
+ ],
+ "okCalls": 4,
+ "promptTokens": 5838,
+ "outputTokens": 5338,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 4
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 12,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  3,
+  5,
+  6,
+  12
+ ],
+ "wordsPerSlide": [
+  65,
+  109,
+  92,
+  109,
+  99,
+  89,
+  108,
+  80,
+  87,
+  75,
+  111
+ ],
+ "avgWords": 93.1,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 2,
+  "bullets": 9,
+  "box": 10
+ },
+ "math": {
+  "inline": 47,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 7,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "Mastering Eigenvalues and Eigenvectors: Theory, Diagonalization, and Real-World Applications",
+ "pptxBytes": 1171835,
+ "analyseSeconds": 6.1,
+ "verdict": "pass"
+}

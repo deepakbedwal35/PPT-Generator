@@ -1,0 +1,105 @@
+{
+ "title": "Mastering Binary Search: Algorithm, Mechanics, and Implementation",
+ "subtitle": "A rigorous examination of logarithmic time complexity and efficient array searching",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Core Mechanics and Prerequisites",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Requires a **sorted array** or dataset to operate correctly, relying on ordered values to eliminate halves.",
+       "children": [
+        "Sorting must be verified or enforced prior to initiating the search sequence."
+       ]
+      },
+      {
+       "text": "Maintains **boundary pointers**, typically named low and high, to track the active search space.",
+       "children": []
+      },
+      {
+       "text": "Calculates the **middle index** during each iteration to compare the target against the median element.",
+       "children": [
+        "Formula: $\\text{mid} = \\text{low} + (\\text{high} - \\text{low}) / 2$ prevents integer overflow."
+       ]
+      },
+      {
+       "text": "Eliminates **half the search space** instantly by determining if the target is smaller or larger than the midpoint.",
+       "children": []
+      },
+      {
+       "text": "Achieves a **logarithmic time complexity** of $O(\\log n)$, drastically outperforming linear search on large datasets.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Implementation Trade-offs and Applications",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Metric / Context",
+      "Linear Search",
+      "Binary Search"
+     ],
+     "rows": [
+      [
+       "Time Complexity",
+       "$O(n)$ worst-case",
+       "$O(\\log n)$ worst-case"
+      ],
+      [
+       "Data Requirement",
+       "Any order (unsorted)",
+       "Strictly sorted"
+      ],
+      [
+       "1,000,000 Elements",
+       "1,000,000 comparisons",
+       "~20 comparisons max"
+      ],
+      [
+       "Data Structure",
+       "Arrays, Linked Lists",
+       "Direct-access Arrays"
+      ]
+     ]
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Performs poorly on **linked lists** because random access to the middle element takes $O(n)$ time.",
+       "children": []
+      },
+      {
+       "text": "Applied in **systems programming** for virtual memory mapping, database indexing, and compiler lookups.",
+       "children": []
+      },
+      {
+       "text": "Extended variants solve complex problems like locating **lower bounds**, upper bounds, or insertion points.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

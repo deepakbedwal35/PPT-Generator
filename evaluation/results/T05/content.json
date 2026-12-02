@@ -1,0 +1,285 @@
+{
+ "title": "La Energía Solar Fotovoltaica en España",
+ "subtitle": "Funcionamiento, eficiencia, evolución de costes y rol estratégico en la transición energética",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Agenda de la Presentación",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Fundamentos físicos de la conversión fotoeléctrica en semiconductores",
+       "children": [
+        "Principio basado en la absorción de fotones y generación de pares electrón-hueco"
+       ]
+      },
+      {
+       "text": "Tipos de tecnología celular y límites teóricos de eficiencia",
+       "children": [
+        "Límite de Shockley-Queisser y alternativas de múltiples uniones"
+       ]
+      },
+      {
+       "text": "Evolución histórica y desglose actual de costes de inversión",
+       "children": [
+        "Reducción drástica del CAPEX y análisis de la curva de aprendizaje"
+       ]
+      },
+      {
+       "text": "Integración técnica y desafío de la intermitencia en el sistema",
+       "children": [
+        "Gestión de la red y necesidad de almacenamiento complementario"
+       ]
+      },
+      {
+       "text": "El marco geográfico y el potencial solar excepcional de España",
+       "children": [
+        "Irradiación superior a $1800\\,\\text{kWh/m}^2$ anuales en la península"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Estructura diseñada para cubrir desde la física de materiales hasta la política energética aplicada en el sistema eléctrico."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Efecto Fotovoltaico y Células Solares",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Principio Físico",
+     "text": "Basado en la absorción de fotones cuya energía supera la banda prohibida ($E_g$) del material semiconductor."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "La radiación solar incidente excita electrones en la **banda de valencia** de un material semiconductor.",
+       "children": [
+        "Los fotones transfieren su energía superando la barrera energética del material."
+       ]
+      },
+      {
+       "text": "La **unión PN** genera un campo eléctrico interno que separa eficazmente los pares electrón-hueco creados.",
+       "children": [
+        "Este campo actúa como fuerza impulsora impidiendo la recombinación inmediata."
+       ]
+      },
+      {
+       "text": "El flujo de carga separada produce **corriente continua** al cerrar el circuito eléctrico externo.",
+       "children": []
+      },
+      {
+       "text": "El silicio monocristalino y policristalino dominan el mercado comercial por su **estabilidad** y abundancia.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Eficiencia y Límites Tecnológicos",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Eficiencia de Conversión",
+     "text": "Relación porcentual entre la potencia eléctrica máxima generada y la potencia de la radiación solar incidente."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "El **límite de Shockley-Queisser** establece una eficiencia máxima teórica del 33\\% para una célula de unión simple.",
+       "children": []
+      },
+      {
+       "text": "Las pérdidas por transmisión ocurren cuando los fotones tienen energía menor que la **banda prohibida**.",
+       "children": []
+      },
+      {
+       "text": "Las pérdidas térmicas se producen por fotones con **exceso de energía** que se disipan en forma de calor.",
+       "children": []
+      },
+      {
+       "text": "Las células de **múltiples uniones** apilan diferentes semiconductores superando el 40\\% de eficiencia en laboratorio.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Evolución y Reducción de Costes",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Concepto Clave",
+      "Año 2010",
+      "Año Actual",
+      "Variación"
+     ],
+     "rows": [
+      [
+       "Coste Nivelado LCOE",
+       "0.15 - 0.30 $€/kWh$",
+       "0.03 - 0.05 $€/kWh$",
+       "Reducción > 80\\%"
+      ],
+      [
+       "Precio Módulo PV",
+       "> 1.00 $€/W_p$",
+       "< 0.25 $€/W_p$",
+       "Caída masiva"
+      ],
+      [
+       "Curva de aprendizaje",
+       "Base histórica",
+       "20\\% por duplicación",
+       "Economías de escala"
+      ],
+      [
+       "Peso del Balance (BoS)",
+       "Menor peso relativo",
+       "Mayor peso en CAPEX",
+       "Inversores y estructura"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "La financiación y los tipos de interés actuales condicionan fuertemente la rentabilidad de los nuevos proyectos de generación."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "El Potencial Solar Excepcional de España",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Recurso Primario",
+     "text": "La península ibérica cuenta con un mapa de irradiación solar horizontal global de los más elevados de Europa."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "La península ibérica recibe niveles de irradiación anual superiores a los $1800\\,\\text{kWh/m}^2$.",
+       "children": [
+        "Las regiones del sur y centro presentan condiciones óptimas para la generación."
+       ]
+      },
+      {
+       "text": "La alta disponibilidad de **terrenos llanos** facilita la instalación masiva de plantas fotovoltaicas de gran escala.",
+       "children": []
+      },
+      {
+       "text": "El **factor de capacidad** en España supera con frecuencia el 20\\% en instalaciones optimizadas con seguidores solares.",
+       "children": []
+      },
+      {
+       "text": "La complementariedad estacional con la **energía eólica** mitiga parcialmente las fluctuaciones de generación en la red.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Retos de Integración y Transición Energética",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "La **intermitencia solar** exige un respaldo continuo de centrales de ciclo combinado y sistemas avanzados de almacenamiento.",
+       "children": []
+      },
+      {
+       "text": "La **saturación de la red** en horas punta provoca vertidos forzosos de energía y precios nulos en el mercado mayorista.",
+       "children": []
+      },
+      {
+       "text": "El almacenamiento mediante **baterías de litio y bombeo** es indispensable para desplazar la energía sobrante hacia las horas nocturnas.",
+       "children": []
+      },
+      {
+       "text": "El **autoconsumo industrial y residencial** reduce de forma directa las pérdidas técnicas por transporte en las redes de distribución.",
+       "children": []
+      },
+      {
+       "text": "El **Plan Nacional Integrado de Energía y Clima** establece objetivos muy ambiciosos de potencia instalada de cara al horizonte de 2030.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Conclusiones y Perspectivas Futuras",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "La fotovoltaica se ha consolidado como la tecnología de **generación eléctrica más económica** y competitiva en todo el territorio español.",
+       "children": []
+      },
+      {
+       "text": "Superar los retos de **almacenamiento y flexibilidad** de red determinará el límite técnico y económico de penetración renovable.",
+       "children": []
+      },
+      {
+       "text": "El desarrollo industrial futuro debe enfocarse estrictamente en la **sostenibilidad de los materiales** y los principios de la economía circular.",
+       "children": []
+      },
+      {
+       "text": "España posee una **ventaja competitiva estructural** única gracias a su recurso natural excepcional y a su consolidado tejido industrial técnico.",
+       "children": []
+      },
+      {
+       "text": "La **electrificación masiva** de la economía, impulsada por la energía solar, constituye el pilar fundamental de la senda de descarbonización.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Visión Estratégica",
+     "text": "Planificadores, inversores y gestores de redes deben coordinar inversiones en flexibilidad para evitar la devaluación del recurso solar."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

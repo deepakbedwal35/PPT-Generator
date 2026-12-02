@@ -1,0 +1,101 @@
+{
+ "id": "T05",
+ "group": "topic",
+ "requested": 8,
+ "theme": "minimal",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 9.3,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 807,
+   "output_tokens": 1556,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1450,
+   "output_tokens": 667,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1918,
+   "output_tokens": 1694,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 4175,
+ "outputTokens": 3917,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 8,
+ "pagesMatch": true,
+ "overfull": [
+  {
+   "kind": "hbox",
+   "pt": 7.70369,
+   "slide": 5
+  }
+ ],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  3,
+  6,
+  8
+ ],
+ "wordsPerSlide": [
+  120,
+  102,
+  88,
+  81,
+  103,
+  102,
+  122
+ ],
+ "avgWords": 102.6,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 2,
+  "text": 2,
+  "box": 4,
+  "bullets": 4,
+  "table": 1
+ },
+ "math": {
+  "inline": 7,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 5,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "La Energía Solar Fotovoltaica en España",
+ "pptxBytes": 777518,
+ "analyseSeconds": 4.8,
+ "verdict": "pass"
+}

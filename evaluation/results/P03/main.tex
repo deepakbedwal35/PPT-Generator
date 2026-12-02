@@ -1,0 +1,117 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{default}
+\usecolortheme[RGB={40,44,52}]{structure}
+\setbeamercolor{block title}{fg=black!85,bg=black!8}
+\setbeamercolor{block body}{fg=black,bg=black!3}
+\setbeamercolor{block title example}{fg=black!85,bg=black!8}
+\setbeamercolor{block body example}{fg=black,bg=black!3}
+\setbeamercolor{block title alerted}{fg=white,bg=black!70}
+\setbeamercolor{block body alerted}{fg=black,bg=black!3}
+\setbeamertemplate{footline}[frame number]
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Ridge Regression]{Ridge Regression: Bias-Variance Trade-Off, Estimator Properties, and Penalty Selection}
+\subtitle{An analytical and methodological examination of ridge regularization in linear models}
+\author{}
+\institute[]{Based on: ridge\_notes.pdf}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Agenda and Core Topics Overview}
+\begin{enumerate}
+  \item Formulate exact analytical expressions for the \textbf{bias and variance} of the ridge regression estimator.
+  \item Examine the bias decomposition into \textbf{regularization bias} and high-dimensionality projection bias components.
+  \item Analyze the \textbf{variance-reduction mechanism} compared to the unpenalized maximum likelihood estimator.
+  \item Evaluate the bias-variance trade-off and its direct impact on the overall \textbf{mean squared error} ($\text{MSE}$).
+  \item Review \textbf{debiasing methodologies} designed to retain variance benefits while reducing parameter bias.
+  \item Explore generalized ridge structures including \textbf{target-based estimation} and covariate scaling effects.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Bias Decomposition of the Ridge Estimator}
+The expectation of the \textbf{ridge regression estimator} departs from the true parameter value through a structured linear decomposition that isolates the sources of model discrepancy.\par
+\begin{itemize}
+  \item The first summand represents the \textbf{projection bias} of the estimator onto the subspace $\mathcal{R}(\mathbf{X})$ defined by the design projection matrix $\mathbf{P}_\mathbf{X}$.
+  \item The second summand $(\mathbf{P}_\mathbf{X} - \mathbf{I}_{pp})\boldsymbol{\beta}$ is the \textbf{high-dimensionality bias} introduced by the study design when $p > n$.
+  \item This second term vanishes if either the design is low-dimensional ($\text{rank}(\mathbf{X}) = n$) or if the true parameter equals its projection $\boldsymbol{\beta} = \mathbf{P}_\mathbf{X}\boldsymbol{\beta}$.
+\end{itemize}
+\[ \mathbb{E}[\boldsymbol{\hat{\beta}}(\lambda)] - \boldsymbol{\beta} = \mathbf{P}_\mathbf{X} \mathbb{E}[\boldsymbol{\hat{\beta}}(\lambda) - \boldsymbol{\beta}] + (\mathbf{P}_\mathbf{X} - \mathbf{I}_{pp})\boldsymbol{\beta} \]
+  \par\vfill{\tiny\color{gray} Source: p. 16}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Variance Behavior and Comparison with ML}
+\begin{itemize}
+  \item The second moment yields the analytic variance: $\text{Var}[\boldsymbol{\hat{\beta}}(\lambda)] = \sigma^2 (\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I}_{pp})^{-1} \mathbf{X}^\top\mathbf{X} (\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I}_{pp})^{-1}$.
+  \item As the regularization parameter grows large, the estimator variance vanishes: $\lim_{\lambda \rightarrow \infty} \text{Var}[\boldsymbol{\hat{\beta}}(\lambda)] = \mathbf{0}$.
+  \item The maximum likelihood estimator variance exceeds that of ridge regression in the positive definite ordering sense: $\text{Var}(\boldsymbol{\hat{\beta}}) \succ \text{Var}[\boldsymbol{\hat{\beta}}(\lambda)]$.
+  \item For an \textbf{orthonormal design matrix}, the ridge variance simplifies to $\sigma^2 (1 + \lambda)^{-2} \mathbf{I}_{pp}$, explicitly decreasing as $\lambda$ increases.
+\end{itemize}
+\[ \text{Var}(\boldsymbol{\hat{\beta}}) - \text{Var}[\boldsymbol{\hat{\beta}}(\lambda)] = \sigma^2 \left[ (\mathbf{X}^\top\mathbf{X})^{-1} - \mathbf{W}_\lambda (\mathbf{X}^\top\mathbf{X})^{-1} \mathbf{W}_\lambda^\top \right] \succeq 0 \]
+  \par\vfill{\tiny\color{gray} Source: pp. 16--17, 22}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Bias-Variance Trade-Off and Mean Squared Error}
+\begin{itemize}
+  \item The \textbf{mean squared error} ($\text{MSE}$) combines squared bias and variance, reaching an optimal balance at intermediate values of the penalty parameter $\lambda$.
+  \item For small $\lambda$, \textbf{variance dominates} the $\text{MSE}$ because the model remains close to the unbiased maximum likelihood estimator.
+  \item For large $\lambda$, variance vanishes while \textbf{squared bias dominates}, leading to severe model underfitting.
+  \item When $\lambda$ is small enough, the reduction in variance exceeds the increase in bias, allowing ridge to \textbf{outperform maximum likelihood} in total $\text{MSE}$.
+  \item \textbf{Collinearity} among covariates inflates variance, making ridge regularization an effective mechanism to stabilize coefficient estimates.
+\end{itemize}
+\[ \text{MSE}[\boldsymbol{\hat{\beta}}(\lambda)] = \left\|\text{Bias}[\boldsymbol{\hat{\beta}}(\lambda)]\right\|_2^2 + \text{tr}\left\{\text{Var}[\boldsymbol{\hat{\beta}}(\lambda)]\right\} \]
+  \par\vfill{\tiny\color{gray} Source: pp. 20--21}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Debiasing Approaches for Ridge Regression}
+Despite superior $\text{MSE}$ performance, ridge estimators remain biased, which complicates standard statistical inference, hypothesis testing, and confidence interval construction.\par
+\begin{itemize}
+  \item \textbf{Zhang and Politis (2022)} propose a direct debiased estimator that corrects for the parameter bias using the non-debiased ridge estimator.
+  \begin{itemize}
+    \item $\boldsymbol{\hat{\beta}}_d(\lambda) = \boldsymbol{\hat{\beta}}(\lambda) + \lambda(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I}_{pp})^{-1}\boldsymbol{\hat{\beta}}(\lambda)$
+  \end{itemize}
+  \item Under this formulation, the bias drops to $-\lambda^2 (\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I}_{pp})^{-2}\boldsymbol{\beta}$ while asymptotic variance differences remain negligible.
+  \item \textbf{Bühlmann (2013)} proposes an alternative approach by substituting an accurate pilot estimator (such as the lasso) to eliminate high-dimensional projection bias.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: p. 21}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Covariate Rescaling and Generalized Ridge Penalty}
+\begin{itemize}
+  \item Ridge regularization paths show that \textbf{covariates with larger variances} dominate those with lower variances in their shrinkage behavior.
+  \begin{itemize}
+    \item Coefficient estimates follow the relation $[\hat{\beta}(\lambda)]_j = j(j + 50\lambda)^{-1} [\beta]_j$
+    \item Larger covariate variances directly result in larger coefficient estimates
+  \end{itemize}
+  \item The ridge estimator can be expressed via covariate covariance as $\hat{\beta}(\lambda) = (\text{Var}(X) + \lambda I)^{-1} \text{Cov}(X, Y)$.
+  \item To prevent unequal shrinkage driven by arbitrary scaling, covariates are frequently \textbf{rescaled to have a common unit variance}.
+  \item Generalized ridge penalties incorporate a target parameter $\beta_0$ and penalty matrix $\Delta$, modifying the constraint to $(\beta - \beta_0)^T \Delta (\beta - \beta_0) \leq c$.
+  \item Structured penalties like the \textbf{fused ridge penalty} penalize differences between adjacent coefficients via penalties of the form $\sum (\beta_j - \beta_{j-1})^2$.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 34, 51, 70, 77}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Key Takeaways on Ridge Estimation and Penalty Selection}
+\begin{itemize}
+  \item \textbf{Mean squared error superiority}: Ridge regression achieves a superior MSE over maximum likelihood by trading off controlled bias for a substantial variance reduction.
+  \item \textbf{Bias decomposition}: Estimator bias decomposes into a regularization component and a high-dimensionality projection component dependent on design matrix rank.
+  \item \textbf{Penalty selection}: Optimal $\lambda$ selection balances model complexity and mitigates multicollinearity, utilizing data-driven methods in practice since true parameters are unknown.
+  \item \textbf{Covariate preprocessing}: Covariate variance directly influences shrinkage magnitude, necessitating careful feature standardization to ensure equitable penalization.
+  \item \textbf{Advanced extensions}: Debiased estimators and generalized penalty matrices allow practitioners to perform valid statistical inference while maintaining predictive stability.
+\end{itemize}
+\end{frame}
+
+\end{document}

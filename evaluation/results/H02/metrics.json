@@ -1,0 +1,105 @@
+{
+ "id": "H02",
+ "group": "hard-pdf",
+ "requested": 8,
+ "theme": "academic",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 9.3,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2541,
+   "output_tokens": 1647,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 3427,
+   "output_tokens": 590,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 7200,
+   "output_tokens": 1245,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 13168,
+ "outputTokens": 3482,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 8,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  70,
+  83,
+  78,
+  78,
+  79,
+  98,
+  97
+ ],
+ "avgWords": 83.3,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 2,
+  "bullets": 5,
+  "text": 2
+ },
+ "math": {
+  "inline": 0,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Urban Heat Islands: Causes, Measurement and Mitigation",
+ "sources": {
+  "withFooter": 5,
+  "withoutFooter": [
+   2,
+   8
+  ],
+  "outOfRange": [],
+  "labels": [
+   "p. 1",
+   "p. 1",
+   "p. 1",
+   "p. 1",
+   "p. 2"
+  ]
+ },
+ "pptxBytes": 942410,
+ "analyseSeconds": 4.9,
+ "verdict": "pass"
+}

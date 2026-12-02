@@ -1,0 +1,96 @@
+{
+ "id": "M01",
+ "group": "math",
+ "requested": 10,
+ "theme": "academic",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 8.6,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 815,
+   "output_tokens": 1812,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1821,
+   "output_tokens": 1370,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1711,
+   "output_tokens": 1281,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 4347,
+ "outputTokens": 4463,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 10,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  7,
+  8,
+  10
+ ],
+ "wordsPerSlide": [
+  63,
+  58,
+  47,
+  64,
+  56,
+  128,
+  119,
+  85,
+  122
+ ],
+ "avgWords": 82.4,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 2,
+  "bullets": 7,
+  "equation": 5,
+  "box": 3
+ },
+ "math": {
+  "inline": 28,
+  "inlineFallback": 0,
+  "equations": 5,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "Fourier Series: Theory, Analysis, and Applications",
+ "pptxBytes": 1173781,
+ "analyseSeconds": 6.4,
+ "verdict": "pass"
+}

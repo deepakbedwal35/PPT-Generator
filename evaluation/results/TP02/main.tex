@@ -1,0 +1,113 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{CambridgeUS}
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Smart Irrigation System Architecture and]{Smart Irrigation System Architecture and IoT Integration}
+\subtitle{Optimizing agricultural water consumption through real-time sensor feedback loops}
+\author[Rahul Verma (21BCE1001) et al.]{Rahul Verma (21BCE1001) \\ Priya Nair (21BCE1045) \\ Mohammed Arif (21BCE1102) \\ Sneha Kulkarni (21BCE1150) \\ Vikram Singh (21BCE1203)}
+\institute[]{Minor Project \\ Guide: Dr. S. Iyer \\ School of Computer Science, VIT University}
+\date{December 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Agenda and System Overview}
+The end-to-end data pipeline transforms physical soil measurements into automated water delivery through synchronized IoT networks and cloud decision engines.\par
+\begin{enumerate}
+  \item Understand \textbf{soil moisture dynamics} and crop water requirements as the fundamental system design baseline.
+  \item Select robust \textbf{IoT sensor hardware} and low-power microcontrollers suited for harsh agricultural environments.
+  \item Design scalable \textbf{wireless communication topologies} to ensure reliable data transmission across expansive farm acreage.
+  \item Implement \textbf{cloud analytics and automated decision logic} for closed-loop, precision valve actuation.
+  \item Address critical \textbf{power management and sensor calibration} protocols for long-term operational reliability.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Soil-Plant-Water Dynamics and Irrigation Theory}
+\begin{itemize}
+  \item \textbf{Field capacity} defines the maximum amount of water soil can retain against gravity after excess drainage ceases.
+  \item \textbf{Permanent wilting point} represents the moisture threshold where plants can no longer extract water, causing irreversible stress.
+  \item \textbf{Available water capacity} is the usable hydrological range residing strictly between field capacity and wilting point.
+  \item \textbf{Evapotranspiration rate} combines plant transpiration and soil evaporation to dictate real-time crop water demand.
+\end{itemize}
+\begin{block}{Optimal Soil Moisture Target Window}
+Target Window = $(\text{Wilting Point} + 0.4 \times \text{Available Water Capacity})$ to $(\text{Field Capacity})$, ensuring maximum root zone uptake without waterlogging.
+\end{block}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{IoT Sensor Node Hardware Architecture}
+\begin{itemize}
+  \item \textbf{Capacitive soil moisture sensors} offer superior corrosion resistance compared to traditional resistive probes in saline soils.
+  \item \textbf{Microclimate sensors} capture ambient temperature and humidity data to accurately refine local evapotranspiration models.
+  \item \textbf{Solar irradiance sensors} quantify daily solar energy input to calculate dynamic atmospheric water demand.
+  \item \textbf{IP67 waterproof enclosures} protect sensitive electronics, batteries, and connectors from dust, heavy rain, and chemical fertilizers.
+\end{itemize}
+\begin{exampleblock}{Node Power Budget Profile}
+Active mode draws $50\,\text{mA}$ for $5\,\text{seconds}$ per hour during transmission, while deep sleep mode maintains a minimal draw of $15\,\mu\text{A}$ continuously.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Wireless Communication Topologies}
+\begin{tabular}{p{0.225\textwidth}p{0.225\textwidth}p{0.225\textwidth}p{0.225\textwidth}}
+\toprule
+\textbf{Protocol} & \textbf{Max Range} & \textbf{Topology} & \textbf{Key Trade-off} \\
+\midrule
+\textbf{LoRaWAN} & $15\,\text{km}$ & Star-of-Stars & Low bandwidth, high range \\
+\textbf{Zigbee} & $100\,\text{m}$ & Mesh & Requires dense node routing \\
+\textbf{NB-IoT} & Cellular & Cell Tower & Higher subscription cost \\
+\textbf{Wi-Fi} & $50\,\text{m}$ & Point-to-Point & Prohibitive power consumption \\
+\bottomrule
+\end{tabular}
+Gateway placement must carefully account for seasonal crop canopy growth and local terrain topography to prevent signal attenuation.\par
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Cloud Processing and Actuation Control Logic}
+\begin{enumerate}
+  \item \textbf{Telemetry ingestion}: Cloud platforms aggregate multi-node sensor streams into centralized time-series databases for analysis.
+  \item \textbf{Threshold evaluation}: Algorithms trigger immediate irrigation events when root-zone soil moisture drops below preset limits.
+  \item \textbf{Predictive integration}: Systems ingest upcoming weather forecasts to automatically suspend irrigation prior to forecasted rainfall.
+  \item \textbf{Valve actuation}: Latching solenoid valves receive wireless commands to open or close specific irrigation zones precisely.
+  \item \textbf{Flow verification}: Inline flow meters monitor delivered water volume to confirm execution and detect pipe leakage.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Power Management and Calibration Challenges}
+\begin{itemize}
+  \item Energy harvesting via \textbf{small solar panels} coupled with lithium iron phosphate batteries ensures multi-year autonomous field operation.
+  \begin{itemize}
+    \item Microcontrollers utilize ultra-low-power sleep states between measurement cycles to conserve stored energy.
+  \end{itemize}
+  \item Soil type variations require \textbf{site-specific calibration} curves to accurately translate raw voltage readings into moisture content.
+  \begin{itemize}
+    \item Bio-fouling and mineral crusting on probes necessitate routine cleaning protocols and protective coatings.
+  \end{itemize}
+  \item Lightning strikes and electrical surges in open agricultural fields demand robust \textbf{transient voltage suppression} on all exposed I/O lines.
+  \item Firmware \textbf{over-the-air update} capabilities are essential for patching security vulnerabilities and adjusting control algorithms remotely.
+\end{itemize}
+\[ \text{VWC} = a \cdot \text{Raw\_ADC\_Value} + b \]
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Key Implementation Takeaways}
+\begin{itemize}
+  \item Prioritize \textbf{capacitive} over resistive soil moisture sensors to prevent rapid galvanic corrosion in continuously wet agricultural soils.
+  \item Match the \textbf{wireless protocol} to the farm scale, preferring LoRaWAN for expansive fields and Zigbee for dense localized crop grids.
+  \item Implement \textbf{weather forecast integration} in the irrigation control logic to avoid redundant watering cycles immediately before heavy rainfall.
+  \item Establish rigorous \textbf{pre-deployment calibration} routines tailored specifically to the mineral and organic composition of each zone.
+\end{itemize}
+\begin{alertblock}{Core Engineering Principle}
+Reliable long-term automation requires balancing energy autonomy, robust wireless connectivity, and accurate soil-specific sensor calibration.
+\end{alertblock}
+\end{frame}
+
+\end{document}

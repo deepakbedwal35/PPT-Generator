@@ -1,0 +1,80 @@
+T01   skip (finished)
+T02   running: 10 slides, source=none, images=False
+T02   pass pages 10/10 calls 3 tok 4180+4237 13.0s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+T03   running: 12 slides, source=none, images=False
+T03   pass pages 12/12 calls 4 tok 5353+4578 9.4s models {'gemini-3.5-flash-lite': 4} shrunk 1 overfull 0 mathFallback 0+0
+T04   running: 8 slides, source=none, images=False
+T04   pass pages 8/8 calls 3 tok 4184+3270 8.8s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+T05   running: 8 slides, source=none, images=False
+T05   pass pages 8/8 calls 3 tok 4175+3917 9.3s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 1 mathFallback 0+0
+T06   running: 6 slides, source=none, images=False
+T06   pass pages 6/6 calls 2 tok 2697+2577 14.4s models {'gemini-3.5-flash-lite': 2} shrunk 0 overfull 0 mathFallback 0+0
+T07   running: 6 slides, source=none, images=False
+T07   pass pages 6/6 calls 2 tok 2589+2240 12.9s models {'gemini-3.5-flash-lite': 2} shrunk 0 overfull 0 mathFallback 0+0
+M01   running: 10 slides, source=none, images=False
+M01   pass pages 10/10 calls 3 tok 4347+4463 8.6s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+M02   running: 10 slides, source=none, images=False
+M02   pass pages 10/10 calls 3 tok 4134+4449 8.5s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+M03   running: 12 slides, source=none, images=False
+M03   pass pages 12/12 calls 4 tok 5838+5338 10.1s models {'gemini-3.5-flash-lite': 4} shrunk 0 overfull 0 mathFallback 0+0
+M04   running: 10 slides, source=none, images=False
+M04   pass pages 10/10 calls 4 tok 5954+4941 22.1s models {'gemini-3.5-flash-lite': 4} shrunk 0 overfull 0 mathFallback 0+0
+I01   running: 10 slides, source=none, images=True
+I01   pass pages 10/10 calls 3 tok 4195+4033 17.1s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 1 mathFallback 0+0
+I02   running: 10 slides, source=none, images=True
+I02   pass pages 10/10 calls 3 tok 4371+3753 17.1s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+I03   running: 8 slides, source=pdf, images=True
+I03   pass pages 8/8 calls 3 tok 11681+3228 7.6s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+I04   running: 10 slides, source=pdf, images=True
+I04   pass pages 10/10 calls 3 tok 29060+4738 12.1s models {'gemini-3.5-flash-lite': 3} shrunk 1 overfull 0 mathFallback 0+0
+P01   running: 12 slides, source=pdf, images=False
+P01   pass pages 12/12 calls 4 tok 40509+5328 17.0s models {'gemini-3.5-flash-lite': 4} shrunk 0 overfull 0 mathFallback 0+0
+P02   running: 10 slides, source=pdf, images=False
+P02   pass pages 10/10 calls 3 tok 26764+4715 9.7s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+P03   running: 8 slides, source=pdf, images=False
+P03   pass pages 8/8 calls 3 tok 26466+4544 16.1s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+P04   running: 5 slides, source=pdf, images=False
+P04   pass pages 5/5 calls 2 tok 10367+2317 6.5s models {'gemini-3.5-flash-lite': 2} shrunk 0 overfull 0 mathFallback 0+0
+P05   running: 12 slides, source=pdf, images=False
+P05   fail error 502: Gemini returned an invalid deck plan. Try again.
+P06   running: 10 slides, source=pdf, images=False
+P06   pass pages 10/10 calls 3 tok 26676+4281 9.3s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+X01   running: 8 slides, source=pdf, images=False
+X01   pass error 422: The uploaded PDF does not seem to cover this topic. Check the topic or upload a different document.
+X02   running: 8 slides, source=pdf, images=False
+X02   pass error 422: The uploaded PDF does not seem to cover this topic. Check the topic or upload a different document.
+H01   running: 8 slides, source=pdf, images=False
+H01   pass error 422: The PDF has almost no selectable text (it may be scanned images). Use a text-based PDF.
+H02   running: 8 slides, source=pdf, images=False
+H02   pass pages 8/8 calls 3 tok 13168+3482 9.3s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+H03   skip (finished)
+H04   running: 10 slides, source=pdf, images=False
+H04   pass pages 10/10 calls 3 tok 17906+4159 9.1s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+H05   running: 10 slides, source=pdf, images=False
+H05   pass pages 10/10 calls 3 tok 31246+3935 9.2s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+S01   running: 3 slides, source=text, images=False
+S01   pass pages 3/3 calls 2 tok 2675+897 3.9s models {'gemini-3.5-flash-lite': 2} shrunk 0 overfull 0 mathFallback 0+0
+S02   running: 8 slides, source=text, images=False
+S02   pass pages 8/8 calls 3 tok 14613+3637 8.2s models {'gemini-3.5-flash-lite': 3} shrunk 1 overfull 1 mathFallback 0+0
+S03   running: 10 slides, source=text, images=False
+S03   pass pages 10/10 calls 3 tok 36677+5096 10.9s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+S04   running: 8 slides, source=text, images=False
+S04   pass pages 8/8 calls 3 tok 9793+4212 19.9s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+S05   running: 8 slides, source=text, images=False
+S05   fail pages 8/8 calls 3 tok 14641+3057 7.2s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+TP01  running: 8 slides, source=none, images=False
+TP01  pass pages 8/8 calls 3 tok 3994+3598 8.9s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 1 mathFallback 0+0
+TP02  running: 8 slides, source=none, images=False
+TP02  pass pages 8/8 calls 3 tok 3920+3375 8.4s models {'gemini-3.5-flash-lite': 3} shrunk 1 overfull 2 mathFallback 0+0
+TP03  running: 6 slides, source=none, images=False
+TP03  fail pages None/6 calls 2 tok 2468+2371 7.5s models {'gemini-3.5-flash-lite': 2} shrunk 0 overfull 0 mathFallback 0+0
+N01   running: 3 slides, source=none, images=False
+N01   pass pages 3/3 calls 2 tok 2153+1220 4.6s models {'gemini-3.5-flash-lite': 2} shrunk 0 overfull 0 mathFallback 0+0
+N02   running: 30 slides, source=none, images=False
+N02   pass pages 30/30 calls 7 tok 12514+11718 153.6s models {'gemini-3.5-flash-lite': 3, 'openai/gpt-oss-120b': 3, 'gemini-3.1-flash-lite': 1} shrunk 3 overfull 0 mathFallback 0+0
+N03   running: 40 slides, source=none, images=False
+N03   pass pages 40/40 calls 10 tok 20106+24534 74.5s models {'gemini-3.5-flash-lite': 10} shrunk 0 overfull 1 mathFallback 0+0
+N04   running: 30 slides, source=pdf, images=False
+N04   pass pages 30/30 calls 8 tok 71353+13527 27.2s models {'gemini-3.5-flash-lite': 8} shrunk 1 overfull 2 mathFallback 0+0
+N05   running: 12 slides, source=pdf, images=True
+N05   pass pages 12/12 calls 4 tok 36712+6070 20.4s models {'gemini-3.5-flash-lite': 4} shrunk 0 overfull 0 mathFallback 0+0

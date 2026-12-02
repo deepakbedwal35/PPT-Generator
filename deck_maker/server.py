@@ -145,9 +145,10 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         try:
-            # Reject cross-origin browser calls to this local compiler
+            # Reject cross-origin browser calls to this compiler
             origin = self.headers.get("Origin")
-            if origin and origin != "http://" + self.headers.get("Host", ""):
+            host = self.headers.get("Host", "")
+            if origin and origin not in (f"http://{host}", f"https://{host}"):
                 raise AppError(403, "Cross-origin requests are not allowed.")
 
             endpoint = self.path.split("?", 1)[0]

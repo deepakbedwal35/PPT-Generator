@@ -1,0 +1,95 @@
+{
+ "id": "S04",
+ "group": "pasted-text",
+ "requested": 8,
+ "theme": "dark",
+ "pacingWaitS": 10.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 19.9,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1673,
+   "output_tokens": 1881,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2840,
+   "output_tokens": 731,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 5280,
+   "output_tokens": 1600,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 9793,
+ "outputTokens": 4212,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 8,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  7
+ ],
+ "wordsPerSlide": [
+  53,
+  122,
+  105,
+  116,
+  110,
+  119,
+  115
+ ],
+ "avgWords": 105.7,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 1,
+  "bullets": 6,
+  "box": 2
+ },
+ "math": {
+  "inline": 42,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Classical Mechanics Formula Review",
+ "sources": {
+  "basedOn": "pasted text"
+ },
+ "pptxBytes": 853375,
+ "analyseSeconds": 4.6,
+ "verdict": "pass"
+}

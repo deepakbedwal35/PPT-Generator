@@ -1,0 +1,107 @@
+{
+ "id": "I01",
+ "group": "images",
+ "requested": 10,
+ "theme": "dark",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 7,
+  "pdfFigures": 0,
+  "web": 7,
+  "found": 7
+ },
+ "status": "ok",
+ "generateSeconds": 17.1,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 797,
+   "output_tokens": 1636,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1644,
+   "output_tokens": 1110,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1754,
+   "output_tokens": 1287,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 4195,
+ "outputTokens": 4033,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 10,
+ "pagesMatch": true,
+ "overfull": [
+  {
+   "kind": "hbox",
+   "pt": 11.81827,
+   "slide": 9
+  }
+ ],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "wordsPerSlide": [
+  61,
+  82,
+  87,
+  74,
+  80,
+  88,
+  90,
+  72,
+  80
+ ],
+ "avgWords": 79.3,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 1,
+  "bullets": 7,
+  "box": 2,
+  "table": 1,
+  "text": 1
+ },
+ "math": {
+  "inline": 23,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "Worlds of the Solar System: A Comprehensive Tour",
+ "pptxBytes": 2660392,
+ "analyseSeconds": 7.2,
+ "verdict": "pass"
+}

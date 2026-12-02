@@ -1,0 +1,204 @@
+{
+ "title": "Bridging Distance: Effective Cross-Cultural Communication in Global Teams",
+ "subtitle": "Navigating cultural frameworks, communication styles, and collaboration barriers in distributed organizations",
+ "titlePage": {
+  "presenters": "José Muñoz\nZoë Ångström\nŁukasz Wiśniewski\n王小明\nΕλένη Παπαδοπούλου\nराहुल शर्मा",
+  "course": "Organisational Behaviour",
+  "guide": "Prof. Søren Kierkegaard-Østergaard",
+  "department": "",
+  "institution": "Université de Genève",
+  "date": "Décembre 2026",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "The Hidden Challenges of Global Collaboration",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Geographic dispersion** introduces asynchronous workflows that amplify reliance on written communication channels.",
+       "children": [
+        "Loss of facial expressions and tone can drain nuance from day-to-day messages."
+       ]
+      },
+      {
+       "text": "Cultural assumptions often lead teams to **misinterpret silence** or directness as personal hostility or disinterest.",
+       "children": [
+        "Reflective pauses are frequently mistaken for agreement or technical dropouts."
+       ]
+      },
+      {
+       "text": "Implicit norms around **hierarchy and decision-making** prevent junior members from speaking up in meetings.",
+       "children": [
+        "Deference to senior stakeholders frequently masks critical operational insights."
+       ]
+      },
+      {
+       "text": "**Language barriers** extend beyond vocabulary to idioms, humor, and cultural references that do not translate globally.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Root Cause Analysis",
+     "text": "Miscommunication rarely stems from poor language skills; it originates from unexamined cultural paradigms that dictate how information is processed and valued."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "High-Context Versus Low-Context Communication",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Dimension",
+      "Low-Context Approach",
+      "High-Context Approach"
+     ],
+     "rows": [
+      [
+       "Message Design",
+       "Explicitly spells out messages with detailed, literal information",
+       "Embeds meaning within the surrounding situation and non-verbal cues"
+      ],
+      [
+       "Primary Value",
+       "Clarity, transparency, and task efficiency",
+       "Harmony, relationship building, and face-saving"
+      ],
+      [
+       "Typical Regions",
+       "US, Germany, Scandinavia",
+       "Japan, Saudi Arabia, China"
+      ],
+      [
+       "Friction Point",
+       "Perceived as overly blunt or aggressive",
+       "Perceived as evasive or lacking transparency"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Misalignments occur when low-context managers appear abrasive to high-context team members, while high-context hints are often missed entirely by low-context colleagues who require explicit data."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Navigating Power Distance and Authority",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**High power distance** cultures accept hierarchical structures where status is respected and questioning leaders is rare.",
+       "children": [
+        "Subordinates expect clear directives and rarely challenge executive decisions."
+       ]
+      },
+      {
+       "text": "**Low power distance** environments expect consultative leadership, flattened structures, and open debate regardless of rank.",
+       "children": [
+        "Employees feel comfortable pushing back on strategies and offering alternative solutions."
+       ]
+      },
+      {
+       "text": "Global managers must **actively solicit dissenting opinions** when working with high power distance employees.",
+       "children": [
+        "Anonymous feedback channels and structured brainstorming can help unearth hidden objections."
+       ]
+      },
+      {
+       "text": "Failing to adapt leadership styles can result in **compliance without genuine commitment** or critical feedback.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Leadership Imperative",
+     "text": "Leaders must deliberately create psychological safety to counteract deeply ingrained deference to authority in distributed teams."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Constructive Feedback and Negative Evaluation",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Recognize that feedback cultures vary drastically along a spectrum from **direct negative evaluation** to indirect diplomacy.",
+       "children": []
+      },
+      {
+       "text": "Apply **direct communication strategies** by using upgrading words like absolutely or totally, balanced with clear context.",
+       "children": []
+      },
+      {
+       "text": "Master **indirect feedback delivery** by utilizing downgrading words and positive frames, requiring listeners to read between the lines.",
+       "children": []
+      },
+      {
+       "text": "Conduct **global project calibration sessions** to ensure feedback is neither dismissed as irrelevant nor experienced as overly devastating.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Practical Rule of Thumb",
+     "text": "Pair direct criticism with positive context in relationship-oriented cultures, or use private, 1-on-1 channels when delivering critical evaluations to sensitive audiences."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways for Global Leaders",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Establish **explicit team norms** that override individual cultural defaults regarding response times and meeting protocols.",
+       "children": []
+      },
+      {
+       "text": "Default to **written clarity** and simplified language to accommodate non-native speakers across distributed collaboration channels.",
+       "children": []
+      },
+      {
+       "text": "Adopt **flexible leadership approaches** that account for varying expectations around hierarchy and feedback delivery.",
+       "children": []
+      },
+      {
+       "text": "Regularly **audit team communication friction points** and create open forums for cultural self-reflection and adjustment.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Principle",
+     "text": "Sustainable global team performance relies on cultural curiosity and explicit norm-setting rather than forced assimilation."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

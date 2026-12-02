@@ -1,0 +1,94 @@
+{
+ "id": "I02",
+ "group": "images",
+ "requested": 10,
+ "theme": "crimson",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 7,
+  "pdfFigures": 0,
+  "web": 3,
+  "found": 3
+ },
+ "status": "ok",
+ "generateSeconds": 17.1,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 809,
+   "output_tokens": 1701,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1705,
+   "output_tokens": 1071,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1857,
+   "output_tokens": 981,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 4371,
+ "outputTokens": 3753,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 10,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  3,
+  4
+ ],
+ "wordsPerSlide": [
+  61,
+  76,
+  74,
+  65,
+  66,
+  75,
+  82,
+  85,
+  85
+ ],
+ "avgWords": 74.3,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 1,
+  "bullets": 8,
+  "box": 4
+ },
+ "math": {
+  "inline": 1,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "A History of Western Architectural Styles",
+ "pptxBytes": 2608911,
+ "analyseSeconds": 6.8,
+ "verdict": "pass"
+}

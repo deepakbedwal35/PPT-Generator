@@ -1,0 +1,310 @@
+{
+ "title": "Architectural Analysis of the Transformer from Attention Is All You Need",
+ "subtitle": "Dispensing with recurrence and convolutions through pure attention mechanisms",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "attention.pdf"
+ },
+ "slides": [
+  {
+   "title": "Overview of the Transformer Architecture",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Core shift: Replacing sequential processing with pure attention and feed-forward networks."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Dominant sequence transduction models rely on complex **recurrent or convolutional** neural networks with encoders and decoders.",
+       "children": []
+      },
+      {
+       "text": "The Transformer is proposed as a new simple network architecture based solely on **attention mechanisms**.",
+       "children": []
+      },
+      {
+       "text": "Recurrence and convolutions are dispensed with entirely to enable significantly more **parallelization**.",
+       "children": []
+      },
+      {
+       "text": "The model achieves superior translation quality while requiring a fraction of the **training time and cost** of prior models.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Encoder and Decoder Stacks",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Both the encoder and decoder are composed of a stack of $N = 6$ identical layers producing outputs of dimension $d_{\\text{model}} = 512$.",
+       "children": []
+      },
+      {
+       "text": "Each encoder layer contains two sub-layers: a **multi-head self-attention mechanism** and a position-wise fully connected feed-forward network.",
+       "children": []
+      },
+      {
+       "text": "The decoder contains a third sub-layer that performs multi-head attention over the **output of the encoder stack**.",
+       "children": []
+      },
+      {
+       "text": "Residual connections are employed around each sub-layer, followed by layer normalization expressed as $\\text{LayerNorm}(x + \\text{Sublayer}(x))$.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Auto-Regressive Property in Decoder",
+     "text": "Decoder self-attention is modified with masking to prevent attending to subsequent positions, preserving the auto-regressive property."
+    }
+   ],
+   "image": null,
+   "source": "p. 3"
+  },
+  {
+   "title": "Scaled Dot-Product Attention Mechanics",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The input consists of queries and keys of dimension $d_k$, and values of dimension $d_v$ packed into matrices $Q$, $K$, and $V$.",
+       "children": []
+      },
+      {
+       "text": "Compatibility is computed via **dot products** of the query with all keys, divided by the scaling factor $\\sqrt{d_k}$.",
+       "children": []
+      },
+      {
+       "text": "A **softmax function** is applied to the scaled dot products to obtain the weights assigned to the values.",
+       "children": []
+      },
+      {
+       "text": "The output matrix is computed as $\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Why Scaling Matters",
+     "text": "The scaling factor $\\frac{1}{\\sqrt{d_k}}$ prevents the softmax function from entering regions with extremely small gradients for large $d_k$."
+    }
+   ],
+   "image": null,
+   "source": "p. 4"
+  },
+  {
+   "title": "Multi-Head Attention Design",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Multi-head attention linearly projects queries, keys, and values $h$ times with different **learned linear projections**.",
+       "children": []
+      },
+      {
+       "text": "Parallel attention layers run on these projected versions, yielding $d_v$-dimensional output values that are **concatenated and projected**.",
+       "children": []
+      },
+      {
+       "text": "The model employs $h = 8$ parallel attention layers or heads, using reduced dimensions $d_k = d_v = d_{\\text{model}} / h = 64$.",
+       "children": []
+      },
+      {
+       "text": "This allows the model to jointly attend to information from **different representation subspaces** at different positions.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\text{MultiHead}(Q, K, V) = \\text{Concat}(\\text{head}_1, \\dots, \\text{head}_h)W^O"
+    }
+   ],
+   "image": null,
+   "source": "pp. 4–5"
+  },
+  {
+   "title": "Applications of Attention in the Transformer",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Three distinct use cases of attention power the entire sequence transduction pipeline."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "In **encoder-decoder attention** layers, queries come from the previous decoder layer and memory keys and values come from the encoder output.",
+       "children": []
+      },
+      {
+       "text": "In encoder **self-attention** layers, all keys, values, and queries come from the output of the previous layer in the encoder.",
+       "children": []
+      },
+      {
+       "text": "In decoder self-attention layers, each position can attend to all positions in the decoder **up to and including** that position.",
+       "children": []
+      },
+      {
+       "text": "Leftward information flow in the decoder is prevented by **masking out** illegal connections by setting them to $-\\infty$ before softmax.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 3, 5"
+  },
+  {
+   "title": "Position-wise Feed-Forward Networks and Embeddings",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Each layer in the encoder and decoder contains a **fully connected feed-forward network** applied to each position separately and identically.",
+       "children": [
+        "Consists of two linear transformations with a ReLU activation in between.",
+        "Input and output dimensionality is $d_{\\text{model}} = 512$, with inner-layer dimension $d_{ff} = 2048$."
+       ]
+      },
+      {
+       "text": "Because the model contains **no recurrence and no convolution**, positional encodings are added to input embeddings at the bottom of the stacks.",
+       "children": [
+        "Allows the model to inject information about the relative or absolute position of tokens."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "PE_{(pos, 2i)} = \\sin\\left(\\frac{pos}{10000^{2i/d_{\\text{model}}}}\\right), \\quad PE_{(pos, 2i+1)} = \\cos\\left(\\frac{pos}{10000^{2i/d_{\\text{model}}}}\\right)"
+    },
+    {
+     "type": "text",
+     "text": "The sinusoidal positional encodings form wavelengths from $2\\pi$ to $10000 \\cdot 2\\pi$, enabling the model to extrapolate to longer sequence lengths than encountered during training."
+    }
+   ],
+   "image": null,
+   "source": "pp. 5–6"
+  },
+  {
+   "title": "Computational Complexity and Layer Type Comparison",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Self-attention layers connect all positions with **$O(1)$ sequential operations**, compared to $O(n)$ sequential operations for recurrent layers.",
+       "children": [
+        "Maximum path length between any two positions is $O(1)$ for self-attention, making long-range dependencies much easier to learn."
+       ]
+      },
+      {
+       "text": "Per-layer complexity of self-attention is **$O(n^2 \\cdot d)$**, which is faster than recurrent layers when sequence length $n$ is smaller than representation dimension $d$.",
+       "children": []
+      },
+      {
+       "text": "Restricting self-attention to a local neighborhood of size $r$ reduces the complexity to $O(r \\cdot n \\cdot d)$ for very long sequences.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Table 1 Metric Summary",
+     "text": "Self-attention achieves $O(1)$ sequential operations and $O(1)$ maximum path length, outperforming recurrent ($O(n)$ path) and convolutional ($O(\\log_k(n))$ path) layers."
+    }
+   ],
+   "image": null,
+   "source": "pp. 6–7"
+  },
+  {
+   "title": "Empirical Performance on Machine Translation",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The big Transformer model establishes a **new state-of-the-art BLEU score of 28.4** on WMT 2014 English-to-German, outperforming prior ensembles by over 2 BLEU.",
+       "children": [
+        "Training the big English-to-German model took 3.5 days on 8 P100 GPUs."
+       ]
+      },
+      {
+       "text": "On WMT 2014 English-to-French, the big model achieves a **BLEU score of 41.0** at less than a quarter of the training cost of previous state-of-the-art models.",
+       "children": []
+      },
+      {
+       "text": "Base models surpass all previously published models and ensembles at a fraction of training cost.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Regularization Hyperparameters",
+     "text": "Training regimes utilized residual dropout $P_{\\text{drop}} = 0.1$ and label smoothing of value $\\epsilon_{\\text{ls}} = 0.1$, which improves accuracy and BLEU score despite hurting perplexity."
+    }
+   ],
+   "image": null,
+   "source": "pp. 1, 8"
+  },
+  {
+   "title": "Key Takeaways on Attention-Based Transduction",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The Transformer proves that sequence transduction can be performed **entirely via attention**, eliminating recurrence and convolutions entirely.",
+       "children": []
+      },
+      {
+       "text": "Parallelization is radically improved, reducing training times significantly on standard machine translation benchmarks.",
+       "children": []
+      },
+      {
+       "text": "The architecture generalizes effectively beyond translation, achieving strong results on **English constituency parsing** without task-specific tuning.",
+       "children": []
+      },
+      {
+       "text": "Future directions include extending the Transformer to modalities other than text, such as **images, audio, and video**.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Takeaway",
+     "text": "Pure attention delivers superior quality, parallelizability, and generalization across sequence transduction tasks."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

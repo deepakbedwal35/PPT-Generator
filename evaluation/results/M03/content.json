@@ -1,0 +1,387 @@
+{
+ "title": "Mastering Eigenvalues and Eigenvectors: Theory, Diagonalization, and Real-World Applications",
+ "subtitle": "A rigorous exploration of linear transformations, spectral decomposition, and modern computational algorithms",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Agenda: Theory, Computation, and Applications",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Defining eigenvalues and eigenvectors through **geometric scaling** and linear transformations",
+       "children": []
+      },
+      {
+       "text": "Deriving the **characteristic polynomial** to find system eigenvalues algebraically",
+       "children": []
+      },
+      {
+       "text": "Executing **matrix diagonalization** for efficient power computations and system decoupling",
+       "children": []
+      },
+      {
+       "text": "Walking through a complete step-by-step **3x3 matrix** eigenvalue and eigenvector calculation",
+       "children": []
+      },
+      {
+       "text": "Exploring **symmetric matrices**, orthogonal eigenvectors, and the Spectral Theorem",
+       "children": []
+      },
+      {
+       "text": "Applying spectral theory to **PageRank** link analysis and Principal Component Analysis",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Geometric and Algebraic Foundations",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "An **eigenvector** is a non-zero vector whose direction remains unchanged when a linear transformation is applied",
+       "children": [
+        "Only its magnitude and orientation sense may be altered by the mapping"
+       ]
+      },
+      {
+       "text": "The **eigenvalue** represents the scalar factor by which the corresponding eigenvector is stretched or compressed",
+       "children": [
+        "Negative eigenvalues indicate a complete reversal of the vector direction"
+       ]
+      },
+      {
+       "text": "Eigenvectors span **invariant subspaces** that reveal the intrinsic geometry of the transformation",
+       "children": []
+      },
+      {
+       "text": "Transformations without real eigenvectors involve pure **rotations or shears** in the underlying vector space",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Fundamental Equation",
+     "text": "A\\mathbf{v} = \\lambda \\mathbf{v}, where A is an n-by-n matrix, \\mathbf{v} is the non-zero eigenvector, and \\lambda is the scalar eigenvalue."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "The Characteristic Polynomial and Equation",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Rewriting the fundamental equation yields the homogeneous system $(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$",
+       "children": []
+      },
+      {
+       "text": "Non-trivial solutions for $\\mathbf{v}$ exist only when the shifted matrix $A - \\lambda I$ is **singular**",
+       "children": [
+        "A singular matrix possesses a zero determinant and lacks a formal inverse"
+       ]
+      },
+      {
+       "text": "Expanding this determinant produces the **characteristic polynomial** of degree $n$ in variable $\\lambda$",
+       "children": []
+      },
+      {
+       "text": "The **roots** of the characteristic polynomial correspond exactly to the eigenvalues of the matrix",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Characteristic Equation",
+     "text": "\\det(A - \\lambda I) = 0, producing a polynomial equation whose roots are the system eigenvalues."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Finding Eigenvectors via Null Space",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Substitute each discovered eigenvalue back into the shifted matrix expression $A - \\lambda_i I$",
+       "children": []
+      },
+      {
+       "text": "Find the **null space**, or kernel, of this resulting matrix by performing Gaussian elimination",
+       "children": [
+        "Row reduction reveals the free variables governing the solution space"
+       ]
+      },
+      {
+       "text": "The dimension of the null space for a given eigenvalue corresponds to its **geometric multiplicity**",
+       "children": []
+      },
+      {
+       "text": "Form a **basis** for the null space to identify all linearly independent eigenvectors for that eigenvalue",
+       "children": []
+      },
+      {
+       "text": "Ensure that eigenvectors belonging to distinct eigenvalues are confirmed to be **linearly independent**",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Null Space Computation",
+     "text": "Solve $(A - \\lambda_i I)\\mathbf{v} = \\mathbf{0}$ using row reduction to find the basis vectors of the null space."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Matrix Diagonalization Principles",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "A matrix $A$ is **diagonalizable** if it can be factored into the product $P D P^{-1}$",
+       "children": []
+      },
+      {
+       "text": "The matrix $P$ is constructed by placing the linearly independent **eigenvectors** of $A$ as its columns",
+       "children": []
+      },
+      {
+       "text": "The matrix $D$ is a **diagonal matrix** containing the corresponding eigenvalues along its main diagonal",
+       "children": []
+      },
+      {
+       "text": "Diagonalization requires a full set of $n$ linearly independent eigenvectors for an $n$-by-$n$ matrix",
+       "children": []
+      },
+      {
+       "text": "Computing high powers of $A$ simplifies drastically to calculating diagonal powers $D^k$",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Factorization Formula",
+     "text": "A = P D P^{-1}, where D is diagonal with eigenvalues and P contains the corresponding eigenvectors."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Step 1: Characteristic Polynomial of 3x3 Matrix",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Worked Example Setup",
+     "text": "Matrix $\\mathbf{A} = \\begin{pmatrix} 2 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2 \\end{pmatrix}$. We compute the characteristic equation $\\det(\\mathbf{A} - \\lambda \\mathbf{I}) = 0$ to find the eigenvalues."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Set up the **determinant** of $\\mathbf{A} - \\lambda \\mathbf{I}$ by subtracting $\\lambda$ along the main diagonal.",
+       "children": [
+        "Resulting polynomial factors into $-(\\lambda - 1)^2 (lambda - 4) = 0$."
+       ]
+      },
+      {
+       "text": "Identify three distinct eigenvalue roots: $\\lambda_1 = 4$ (with algebraic multiplicity $1$) and $\\lambda_{2,3} = 1$ (with algebraic multiplicity $2$).",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Step 2: Eigenvectors and Diagonalization of 3x3 Matrix",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Eigenvector Basis & Diagonalization",
+     "text": "For $\\lambda = 4$, $\\mathbf{v}_1 = \\begin{pmatrix} 1 & 1 & 1 \\end{pmatrix}^T$. For $\\lambda = 1$, $\\mathbf{v}_2 = \\begin{pmatrix} -1 & 1 & 0 \\end{pmatrix}^T$ and $\\mathbf{v}_3 = \\begin{pmatrix} -1 & 0 & 1 \\end{pmatrix}^T$."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Assemble the eigenvectors into the columns of the transition matrix $\\mathbf{P} = \\begin{bmatrix} \\mathbf{v}_1 & \\mathbf{v}_2 & \\mathbf{v}_3 \\end{bmatrix}$.",
+       "children": [
+        "Compute $\\mathbf{P}^{-1}\\mathbf{A}\\mathbf{P}$ to verify successful matrix diagonalization."
+       ]
+      },
+      {
+       "text": "Confirm the resulting diagonal matrix $\\mathbf{D}$ contains the eigenvalues $\\text{diag}(4, 1, 1)$ in matching column order.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Symmetric Matrices and the Spectral Theorem",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "The Spectral Theorem",
+     "text": "Every real symmetric matrix ($\\mathbf{A} = \\mathbf{A}^T$) can be factored as $\\mathbf{A} = \\mathbf{Q} \\mathbf{\\Lambda} \\mathbf{Q}^T$, where $\\mathbf{Q}$ is orthogonal and $\\mathbf{\\Lambda}$ is real diagonal."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Real symmetric matrices guarantee entirely **real eigenvalues**, eliminating complex root complications.",
+       "children": []
+      },
+      {
+       "text": "Eigenvectors corresponding to **distinct eigenvalues** are automatically orthogonal to one another.",
+       "children": []
+      },
+      {
+       "text": "The matrix can be decomposed into a sum of **rank-one projection matrices** weighted by its eigenvalues.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Application: Google PageRank and the Stationary Distribution",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "The PageRank Equation",
+     "text": "$\\mathbf{M} \\mathbf{r} = 1 \\cdot \\mathbf{r}$, where $\\mathbf{r}$ is the principal eigenvector corresponding to the dominant eigenvalue $\\lambda = 1$ of the hyperlink transition matrix $\\mathbf{M}$."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The World Wide Web is modeled as a massive **directed graph** with web pages as nodes and hyperlinks as edges.",
+       "children": []
+      },
+      {
+       "text": "The **Perron-Frobenius theorem** guarantees a unique steady-state probability vector for primitive, column-stochastic matrices.",
+       "children": []
+      },
+      {
+       "text": "A **damping factor** is applied to ensure the transition matrix remains irreducible and numerically stable.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Application: Principal Component Analysis (PCA)",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Covariance Eigen-Decomposition",
+     "text": "Compute covariance matrix $\\mathbf{C} = \\frac{1}{n} \\mathbf{X}^T \\mathbf{X}$, then solve $\\mathbf{C} \\mathbf{v} = \\lambda \\mathbf{v}$ to identify optimal orthogonal principal axes of variance."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "PCA reduces high-dimensional datasets while **preserving maximum variance** and structural interpretability.",
+       "children": []
+      },
+      {
+       "text": "The **largest eigenvalue** corresponds to the first principal component capturing the highest data spread.",
+       "children": []
+      },
+      {
+       "text": "Projecting original observations onto the **top $k$ eigenvectors** achieves optimal linear dimensionality reduction.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Takeaways for Applied Linear Algebra",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Eigenvalues and eigenvectors** decompose complex linear transformations into independent scaling axes, revealing fundamental system behavior.",
+       "children": []
+      },
+      {
+       "text": "The **characteristic polynomial** $det(A - \\lambda I) = 0$ provides the algebraic mechanism for locating all system eigenvalues.",
+       "children": []
+      },
+      {
+       "text": "**Diagonalization** simplifies matrix powers and differential equations by decoupling interrelated linear systems into scalar equations.",
+       "children": []
+      },
+      {
+       "text": "**Symmetric matrices** possess real eigenvalues and orthogonal eigenvectors guaranteed by the powerful Spectral Theorem.",
+       "children": []
+      },
+      {
+       "text": "Eigen analysis underpins modern algorithms ranging from **Google PageRank** web search ranking to high-dimensional PCA data compression.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Philosophy",
+     "text": "Linear transformations are best understood not by how they act on standard basis vectors, but by how they stretch and preserve their intrinsic characteristic directions."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

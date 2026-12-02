@@ -1,0 +1,267 @@
+{
+ "title": "Smart Irrigation System Architecture and IoT Integration",
+ "subtitle": "Optimizing agricultural water consumption through real-time sensor feedback loops",
+ "titlePage": {
+  "presenters": "Rahul Verma (21BCE1001)\nPriya Nair (21BCE1045)\nMohammed Arif (21BCE1102)\nSneha Kulkarni (21BCE1150)\nVikram Singh (21BCE1203)",
+  "course": "Minor Project",
+  "guide": "Dr. S. Iyer",
+  "department": "School of Computer Science",
+  "institution": "VIT University",
+  "date": "December 2026",
+  "basedOn": ""
+ },
+ "slides": [
+  {
+   "title": "Agenda and System Overview",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The end-to-end data pipeline transforms physical soil measurements into automated water delivery through synchronized IoT networks and cloud decision engines."
+    },
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Understand **soil moisture dynamics** and crop water requirements as the fundamental system design baseline.",
+       "children": []
+      },
+      {
+       "text": "Select robust **IoT sensor hardware** and low-power microcontrollers suited for harsh agricultural environments.",
+       "children": []
+      },
+      {
+       "text": "Design scalable **wireless communication topologies** to ensure reliable data transmission across expansive farm acreage.",
+       "children": []
+      },
+      {
+       "text": "Implement **cloud analytics and automated decision logic** for closed-loop, precision valve actuation.",
+       "children": []
+      },
+      {
+       "text": "Address critical **power management and sensor calibration** protocols for long-term operational reliability.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Soil-Plant-Water Dynamics and Irrigation Theory",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Field capacity** defines the maximum amount of water soil can retain against gravity after excess drainage ceases.",
+       "children": []
+      },
+      {
+       "text": "**Permanent wilting point** represents the moisture threshold where plants can no longer extract water, causing irreversible stress.",
+       "children": []
+      },
+      {
+       "text": "**Available water capacity** is the usable hydrological range residing strictly between field capacity and wilting point.",
+       "children": []
+      },
+      {
+       "text": "**Evapotranspiration rate** combines plant transpiration and soil evaporation to dictate real-time crop water demand.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Optimal Soil Moisture Target Window",
+     "text": "Target Window = $(\\text{Wilting Point} + 0.4 \\times \\text{Available Water Capacity})$ to $(\\text{Field Capacity})$, ensuring maximum root zone uptake without waterlogging."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "IoT Sensor Node Hardware Architecture",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Capacitive soil moisture sensors** offer superior corrosion resistance compared to traditional resistive probes in saline soils.",
+       "children": []
+      },
+      {
+       "text": "**Microclimate sensors** capture ambient temperature and humidity data to accurately refine local evapotranspiration models.",
+       "children": []
+      },
+      {
+       "text": "**Solar irradiance sensors** quantify daily solar energy input to calculate dynamic atmospheric water demand.",
+       "children": []
+      },
+      {
+       "text": "**IP67 waterproof enclosures** protect sensitive electronics, batteries, and connectors from dust, heavy rain, and chemical fertilizers.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Node Power Budget Profile",
+     "text": "Active mode draws $50\\,\\text{mA}$ for $5\\,\\text{seconds}$ per hour during transmission, while deep sleep mode maintains a minimal draw of $15\\,\\mu\\text{A}$ continuously."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Wireless Communication Topologies",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Protocol",
+      "Max Range",
+      "Topology",
+      "Key Trade-off"
+     ],
+     "rows": [
+      [
+       "**LoRaWAN**",
+       "$15\\,\\text{km}$",
+       "Star-of-Stars",
+       "Low bandwidth, high range"
+      ],
+      [
+       "**Zigbee**",
+       "$100\\,\\text{m}$",
+       "Mesh",
+       "Requires dense node routing"
+      ],
+      [
+       "**NB-IoT**",
+       "Cellular",
+       "Cell Tower",
+       "Higher subscription cost"
+      ],
+      [
+       "**Wi-Fi**",
+       "$50\\,\\text{m}$",
+       "Point-to-Point",
+       "Prohibitive power consumption"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Gateway placement must carefully account for seasonal crop canopy growth and local terrain topography to prevent signal attenuation."
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Cloud Processing and Actuation Control Logic",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "**Telemetry ingestion**: Cloud platforms aggregate multi-node sensor streams into centralized time-series databases for analysis.",
+       "children": []
+      },
+      {
+       "text": "**Threshold evaluation**: Algorithms trigger immediate irrigation events when root-zone soil moisture drops below preset limits.",
+       "children": []
+      },
+      {
+       "text": "**Predictive integration**: Systems ingest upcoming weather forecasts to automatically suspend irrigation prior to forecasted rainfall.",
+       "children": []
+      },
+      {
+       "text": "**Valve actuation**: Latching solenoid valves receive wireless commands to open or close specific irrigation zones precisely.",
+       "children": []
+      },
+      {
+       "text": "**Flow verification**: Inline flow meters monitor delivered water volume to confirm execution and detect pipe leakage.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Power Management and Calibration Challenges",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Energy harvesting via **small solar panels** coupled with lithium iron phosphate batteries ensures multi-year autonomous field operation.",
+       "children": [
+        "Microcontrollers utilize ultra-low-power sleep states between measurement cycles to conserve stored energy."
+       ]
+      },
+      {
+       "text": "Soil type variations require **site-specific calibration** curves to accurately translate raw voltage readings into moisture content.",
+       "children": [
+        "Bio-fouling and mineral crusting on probes necessitate routine cleaning protocols and protective coatings."
+       ]
+      },
+      {
+       "text": "Lightning strikes and electrical surges in open agricultural fields demand robust **transient voltage suppression** on all exposed I/O lines.",
+       "children": []
+      },
+      {
+       "text": "Firmware **over-the-air update** capabilities are essential for patching security vulnerabilities and adjusting control algorithms remotely.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\text{VWC} = a \\cdot \\text{Raw\\_ADC\\_Value} + b"
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Key Implementation Takeaways",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Prioritize **capacitive** over resistive soil moisture sensors to prevent rapid galvanic corrosion in continuously wet agricultural soils.",
+       "children": []
+      },
+      {
+       "text": "Match the **wireless protocol** to the farm scale, preferring LoRaWAN for expansive fields and Zigbee for dense localized crop grids.",
+       "children": []
+      },
+      {
+       "text": "Implement **weather forecast integration** in the irrigation control logic to avoid redundant watering cycles immediately before heavy rainfall.",
+       "children": []
+      },
+      {
+       "text": "Establish rigorous **pre-deployment calibration** routines tailored specifically to the mineral and organic composition of each zone.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Engineering Principle",
+     "text": "Reliable long-term automation requires balancing energy autonomy, robust wireless connectivity, and accurate soil-specific sensor calibration."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

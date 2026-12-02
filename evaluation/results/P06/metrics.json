@@ -1,0 +1,112 @@
+{
+ "id": "P06",
+ "group": "pdf-match",
+ "requested": 10,
+ "theme": "crimson",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 9.3,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 12243,
+   "output_tokens": 1908,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 6584,
+   "output_tokens": 1039,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 7849,
+   "output_tokens": 1334,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 26676,
+ "outputTokens": 4281,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 10,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  9
+ ],
+ "wordsPerSlide": [
+  68,
+  102,
+  92,
+  93,
+  92,
+  98,
+  81,
+  105,
+  95
+ ],
+ "avgWords": 91.8,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 2,
+  "text": 4,
+  "bullets": 7,
+  "box": 3
+ },
+ "math": {
+  "inline": 8,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Black Holes: Foundations, Thermodynamics, and Observation",
+ "sources": {
+  "withFooter": 7,
+  "withoutFooter": [
+   2,
+   10
+  ],
+  "outOfRange": [],
+  "labels": [
+   "p. 9",
+   "pp. 15–16",
+   "pp. 13, 16",
+   "pp. 12–13",
+   "pp. 1, 5, 18–19",
+   "pp. 5, 21",
+   "pp. 20–21"
+  ]
+ },
+ "pptxBytes": 1032980,
+ "analyseSeconds": 6.0,
+ "verdict": "pass"
+}

@@ -1,0 +1,4 @@
+Meeting note - switching the team to code review before merge.
+All changes go through a pull request reviewed by one other engineer. Reviews should happen within one working day.
+Small pull requests (under 400 lines) get faster, better reviews. Automated tests and the linter must pass before review.
+Reviewers check correctness first, then readability; style nits are marked optional. Authors respond to every comment.

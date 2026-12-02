@@ -1,0 +1,939 @@
+{
+ "title": "An In-Depth Analysis of the Transformer Model Architecture",
+ "subtitle": "Attention Is All You Need: Breaking Down Every Component",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "attention.pdf"
+ },
+ "slides": [
+  {
+   "title": "Presentation Agenda and Architectural Overview",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Motivation**: moving beyond recurrent and convolutional sequence transduction limitations entirely",
+       "children": [
+        "Overview of the 29-part structural breakdown covering every sub-layer and training parameter."
+       ]
+      },
+      {
+       "text": "**Foundational architecture**: stacked encoder-decoder structure with self-attention",
+       "children": []
+      },
+      {
+       "text": "**Core mechanisms**: scaled dot-product attention and multi-head attention projections",
+       "children": []
+      },
+      {
+       "text": "**Component deep-dive**: position-wise feed-forward networks, embeddings, and positional encoding",
+       "children": []
+      },
+      {
+       "text": "**Training regime**, regularization strategies, and empirical machine translation results",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Limitations of Recurrent Neural Networks",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Recurrent models factor computation along symbol positions, generating hidden states sequentially as $h_t = f(h_{t-1}, x_t)$",
+       "children": [
+        "Sequential computation prevents parallelization, restricting training efficiency on modern hardware."
+       ]
+      },
+      {
+       "text": "The inherently sequential nature precludes parallelization within training examples, becoming critical at longer sequence lengths",
+       "children": []
+      },
+      {
+       "text": "Memory constraints limit batching across examples when sequence lengths grow large",
+       "children": []
+      },
+      {
+       "text": "Fundamental constraints of sequential computation remain despite factorization tricks and conditional computation",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 2"
+  },
+  {
+   "title": "Evolution of Sequence Transduction Models",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Attention mechanisms allow modeling of dependencies without regard to their distance in input or output sequences",
+       "children": [
+        "Comparison of sequence modeling approaches leading to attention-only architectures."
+       ]
+      },
+      {
+       "text": "Prior models like Extended Neural GPU, ByteNet, and ConvS2S use convolutional neural networks as basic building blocks",
+       "children": []
+      },
+      {
+       "text": "Convolutional operations required to relate signals from two arbitrary positions grow linearly or logarithmically with distance",
+       "children": []
+      },
+      {
+       "text": "The Transformer eschews recurrence and convolutions entirely, relying solely on attention mechanisms",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 2"
+  },
+  {
+   "title": "Core Desiderata for Sequence Modeling",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Total computational complexity per layer is a primary desideratum for evaluating model efficiency",
+       "children": [
+        "Three core desiderata: complexity per layer, sequential operations, and maximum path length."
+       ]
+      },
+      {
+       "text": "Amount of parallelizable computation is measured by the minimum number of sequential operations required",
+       "children": []
+      },
+      {
+       "text": "Path length between long-range dependencies in the network directly affects the ability to learn distant connections",
+       "children": []
+      },
+      {
+       "text": "Shorter paths between input and output positions make learning long-range dependencies significantly easier",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 6"
+  },
+  {
+   "title": "Layer Type Complexity and Path Length Comparison",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Layer Type",
+      "Complexity per Layer",
+      "Sequential Operations",
+      "Maximum Path Length"
+     ],
+     "rows": [
+      [
+       "Self-Attention",
+       "$O(n^2 \\cdot d)$",
+       "$O(1)$",
+       "$O(1)$"
+      ],
+      [
+       "Recurrent",
+       "$O(n \\cdot d^2)$",
+       "$O(n)$",
+       "$O(n)$"
+      ],
+      [
+       "Convolutional",
+       "$O(k \\cdot n \\cdot d^2)$",
+       "$O(1)$",
+       "$O(\\log_k(n))$"
+      ],
+      [
+       "Self-Attention (restricted)",
+       "$O(r \\cdot n \\cdot d)$",
+       "$O(1)$",
+       "$O(n/r)$"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Comparison of layer types based on Table 1 from Vaswani et al., highlighting computational trade-offs for sequence length $n$, representation dimension $d$, kernel size $k$, and neighborhood size $r$."
+    }
+   ],
+   "image": null,
+   "source": "p. 6"
+  },
+  {
+   "title": "Overall Encoder-Decoder Architecture",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Most competitive neural **sequence transduction** models follow a standard **encoder-decoder** structure.",
+       "children": [
+        "Widely adopted design across modern sequence-to-sequence neural architectures."
+       ]
+      },
+      {
+       "text": "The encoder maps an input sequence $(x_1, \\dots, x_n)$ to a sequence of **continuous representations** $z = (z_1, \\dots, z_n)$.",
+       "children": [
+        "Transforms discrete symbol representations into rich vector spaces."
+       ]
+      },
+      {
+       "text": "Given $z$, the decoder generates an **output sequence** $(y_1, \\dots, y_m)$ of symbols **one element at a time**.",
+       "children": []
+      },
+      {
+       "text": "At each step the model is **auto-regressive**, consuming previously generated symbols as additional input.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 2, 6"
+  },
+  {
+   "title": "The Encoder Stack Structure",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The encoder is composed of a stack of $N = 6$ **identical layers**.",
+       "children": []
+      },
+      {
+       "text": "Each layer contains two sub-layers: a **multi-head self-attention** mechanism and a position-wise fully connected **feed-forward network**.",
+       "children": []
+      },
+      {
+       "text": "A **residual connection** is employed around each of the two sub-layers, followed by **layer normalization**.",
+       "children": [
+        "Output of each sub-layer is $\\text{LayerNorm}(x + \\text{Sublayer}(x))$."
+       ]
+      },
+      {
+       "text": "All sub-layers and embedding layers produce outputs of dimension **$d_{\\text{model}} = 512$** to facilitate residual connections.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 3"
+  },
+  {
+   "title": "The Decoder Stack Structure",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The decoder is composed of a stack of $N = 6$ identical layers, matching the **encoder depth**.",
+       "children": []
+      },
+      {
+       "text": "In addition to the two encoder sub-layers, the decoder inserts a **third sub-layer** performing multi-head attention over encoder outputs.",
+       "children": [
+        "Facilitates encoder-decoder attention across all positions in the input sequence."
+       ]
+      },
+      {
+       "text": "Residual connections and **layer normalization** surround each of the three decoder sub-layers.",
+       "children": []
+      },
+      {
+       "text": "Self-attention sub-layers are modified to **prevent positions from attending to subsequent positions**, preserving auto-regressive properties.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 3"
+  },
+  {
+   "title": "Auto-Regressive Masking in the Decoder",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Masking combined with **offset output embeddings** ensures position $i$ depends only on known outputs at positions less than $i$.",
+       "children": []
+      },
+      {
+       "text": "Prevents **leftward information flow** in the decoder stack to rigorously preserve the **auto-regressive property**.",
+       "children": []
+      },
+      {
+       "text": "Implemented inside scaled dot-product attention by **masking out illegal connections** to negative infinity ($-\\infty$).",
+       "children": [
+        "Applied to values in the input of the softmax function corresponding to future tokens."
+       ]
+      },
+      {
+       "text": "Ensures model predictions rely strictly on **preceding generated tokens** during both training and inference.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 3, 5"
+  },
+  {
+   "title": "Foundations of the Attention Function",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "An attention function maps a **query** and a set of **key-value pairs** to an output vector.",
+       "children": []
+      },
+      {
+       "text": "The query, keys, values, and output are all represented as **vectors** within the formulation.",
+       "children": []
+      },
+      {
+       "text": "The final output is computed as a **weighted sum** of the values.",
+       "children": []
+      },
+      {
+       "text": "Weights assigned to each value are computed by a **compatibility function** of the query with the corresponding key.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 3–4"
+  },
+  {
+   "title": "Scaled Dot-Product Attention Mechanics",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The input consists of **queries** ($Q$) and **keys** ($K$) of dimension $d_k$, and **values** ($V$) of dimension $d_v$.",
+       "children": [
+        "Queries, keys, and values are packed simultaneously into matrices for efficient batch computation."
+       ]
+      },
+      {
+       "text": "We compute the dot products of the query with all keys, divide each by $\\sqrt{d_k}$, and apply a **softmax function** to obtain weights.",
+       "children": [
+        "Equation 1: $\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V$"
+       ]
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 4"
+  },
+  {
+   "title": "The Rationale Behind Scaling Dot Products",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Dot-product attention is significantly **faster and more space-efficient** in practice due to highly optimized matrix multiplication code.",
+       "children": []
+      },
+      {
+       "text": "For small values of $d_k$, additive and dot-product attention perform similarly, but unscaled dot products **outperform without scaling** fail for large $d_k$.",
+       "children": []
+      },
+      {
+       "text": "Assuming components of $q$ and $k$ are independent random variables with mean 0 and variance 1, their dot product has **variance $d_k$**.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Counteracting Vanishing Gradients",
+     "text": "Large magnitude dot products push the softmax function into regions with extremely small gradients. Scaling by $\\frac{1}{\\sqrt{d_k}}$ counteracts this effect."
+    }
+   ],
+   "image": null,
+   "source": "p. 4"
+  },
+  {
+   "title": "Multi-Head Attention Architecture",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Instead of a single attention function, models **linearly project** queries, keys, and values $h$ times with learned projections.",
+       "children": [
+        "Projections map inputs to $d_k$, $d_k$, and $d_v$ dimensions respectively."
+       ]
+      },
+      {
+       "text": "Attention is performed in **parallel** on each projected version, yielding $d_v$-dimensional output values across all heads.",
+       "children": []
+      },
+      {
+       "text": "Outputs are concatenated and projected once again to produce final values, allowing the model to jointly attend to **different representation subspaces**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 4–5"
+  },
+  {
+   "title": "Multi-Head Attention Mathematical Formulation",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Output formulation combines parallel attention heads: $\\text{MultiHead}(Q, K, V) = \\text{Concat}(\\text{head}_1, \\dots, \\text{head}_h)W^O$",
+       "children": []
+      },
+      {
+       "text": "Individual head computation: $\\text{head}_i = \\text{Attention}(QW_i^Q, KW_i^K, VW_i^V)$",
+       "children": []
+      },
+      {
+       "text": "Parameter projection matrices are defined as $W_i^Q \\in \\mathbb{R}^{d_{model} \\times d_k}$, $W_i^K \\in \\mathbb{R}^{d_{model} \\times d_k}$, and $W_i^V \\in \\mathbb{R}^{d_{model} \\times d_v}$.",
+       "children": []
+      },
+      {
+       "text": "The final output projection matrix is defined as $W^O \\in \\mathbb{R}^{h d_v \\times d_{model}}$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 4–5"
+  },
+  {
+   "title": "Multi-Head Hyperparameters and Computational Cost",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Hyperparameter",
+      "Value",
+      "Design Rationale"
+     ],
+     "rows": [
+      [
+       "Attention heads ($h$)",
+       "8",
+       "Parallel layers enabling subspace representation"
+      ],
+      [
+       "Key/Value dimensions",
+       "$d_k = d_v = 64$",
+       "Derived from $d_{model} / h$"
+      ],
+      [
+       "Model dimension ($d_{model}$)",
+       "512",
+       "Standard hidden size across layers"
+      ],
+      [
+       "Computational Cost",
+       "Equivalent",
+       "Reduced head dimension keeps total cost similar to single-head"
+      ]
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 4–5"
+  },
+  {
+   "title": "Encoder-Decoder Attention Application",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Cross-Attention Mechanism",
+     "text": "Bridging encoder representations to decoder generation via cross-attention, allowing every position in the decoder to attend over all positions in the input sequence."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Utilized specifically within the **encoder-decoder attention layers** of the decoder stack.",
+       "children": []
+      },
+      {
+       "text": "Queries originate from the **previous decoder layer**, driving the generation process.",
+       "children": []
+      },
+      {
+       "text": "Memory keys and values are derived directly from the **output of the encoder stack**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 3, 5"
+  },
+  {
+   "title": "Encoder and Decoder Self-Attention Applications",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Self-Attention Distribution",
+     "text": "Self-attention distribution across encoder and decoder layers, balancing global input context with strict auto-regressive generation constraints."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "In encoder **self-attention layers**, all keys, values, and queries come from the output of the previous encoder layer.",
+       "children": []
+      },
+      {
+       "text": "Each position in the encoder can attend to **all positions** in the previous layer of the encoder simultaneously.",
+       "children": []
+      },
+      {
+       "text": "Decoder self-attention allows each position to attend to all positions up to and **including that position**.",
+       "children": []
+      },
+      {
+       "text": "Preserves the **auto-regressive property** by preventing leftward information flow via softmax masking.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 3, 5"
+  },
+  {
+   "title": "Position-wise Feed-Forward Networks",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Equation 2 Formulation",
+     "text": "Position-wise FFN with $d_{\\text{model}} = 512$ and inner-layer dimensionality $d_{ff} = 2048$."
+    },
+    {
+     "type": "equation",
+     "latex": "\\text{FFN}(x) = \\max(0, xW_1 + b_1)W_2 + b_2"
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Applied to each position **separately and identically** across both encoder and decoder layers.",
+       "children": []
+      },
+      {
+       "text": "Consists of two linear transformations with a **ReLU activation** function in between.",
+       "children": []
+      },
+      {
+       "text": "Equivalent to two convolutions with a **kernel size of 1** using different parameters per layer.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 3, 5"
+  },
+  {
+   "title": "Embeddings and Softmax Layers",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Weight Sharing Strategy",
+     "text": "Weight sharing between embedding layers and pre-softmax linear transformation to reduce parameter count."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Learned embeddings convert input and output tokens to vectors of dimension $d_{\\text{model}} = 512$.",
+       "children": []
+      },
+      {
+       "text": "Learned linear transformation and **softmax function** convert decoder output to predicted next-token probabilities.",
+       "children": []
+      },
+      {
+       "text": "Shares the **same weight matrix** between the two embedding layers and the pre-softmax linear transformation.",
+       "children": []
+      },
+      {
+       "text": "Multiplies embedding layer weights by the square root of $d_{\\text{model}}$ during scaling.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 5"
+  },
+  {
+   "title": "The Necessity of Positional Encoding",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Injecting Sequence Order",
+     "text": "Injecting sequence order into permutation-invariant attention layers since the model contains no recurrence or convolution."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Positional encodings are added to input embeddings at the **bottoms of encoder and decoder stacks**.",
+       "children": []
+      },
+      {
+       "text": "Share the exact same dimension $d_{\\text{model}}$ as the embeddings so that the two can be **directly summed**.",
+       "children": []
+      },
+      {
+       "text": "Enables the model to make use of the **relative or absolute position** of tokens in the sequence.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 6"
+  },
+  {
+   "title": "Sinusoidal Positional Encoding Formulation",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Utilizes **sine and cosine functions** of different frequencies for positional encodings across embedding dimensions.",
+       "children": [
+        "Formula: $PE_{\\text{pos}, 2i} = \\sin(\\text{pos} / 10000^{2i / d_{\\text{model}}})$ and $PE_{\\text{pos}, 2i+1} = \\cos(\\text{pos} / 10000^{2i / d_{\\text{model}}})$"
+       ]
+      },
+      {
+       "text": "Wavelengths form a geometric progression from $2\\pi$ to $10000 \\cdot 2\\pi$, assigning each dimension to a distinct sinusoid.",
+       "children": []
+      },
+      {
+       "text": "Chosen because fixed offsets allow $PE_{\\text{pos}+k}$ to be represented as a linear function of $PE_{\\text{pos}}$, aiding relative position attention.",
+       "children": []
+      },
+      {
+       "text": "Sinusoidal functions enabling potential **extrapolation** to sequence lengths longer than training data, producing results nearly identical to learned embeddings.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 6"
+  },
+  {
+   "title": "Training Data, Batching, and Datasets",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Trained on the standard **WMT 2014 English-German dataset** consisting of approximately 4.5 million sentence pairs.",
+       "children": [
+        "Encoded using byte-pair encoding with a shared source-target vocabulary of about 37,000 tokens."
+       ]
+      },
+      {
+       "text": "Trained on the significantly larger **WMT 2014 English-French dataset** consisting of 36 million sentences.",
+       "children": [
+        "Split tokens into a 32,000 word-piece vocabulary."
+       ]
+      },
+      {
+       "text": "Sentence pairs were batched together by **approximate sequence length** to optimize GPU memory utilization.",
+       "children": []
+      },
+      {
+       "text": "Each training batch contained a set of sentence pairs containing approximately **25,000 source tokens and 25,000 target tokens**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 7"
+  },
+  {
+   "title": "Hardware, Training Schedule, and Optimizer",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Models were trained on one machine equipped with **8 NVIDIA P100 GPUs** for high-throughput parallel processing.",
+       "children": []
+      },
+      {
+       "text": "Base models were trained for a total of 100,000 steps (12 hours); big models were trained for 300,000 steps (3.5 days).",
+       "children": []
+      },
+      {
+       "text": "Optimized using the **Adam optimizer** with hyper-parameters $\\beta_1 = 0.9$, $\\beta_2 = 0.98$, and $\\epsilon = 10^{-9}$.",
+       "children": []
+      },
+      {
+       "text": "Learning rate varied over training: increases linearly for warmup steps, then decreases proportionally to inverse square root of step number.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "equation",
+     "latex": "\\text{lrate} = d_{\\text{model}}^{-0.5} \\cdot \\min(\\text{step\\_num}^{-0.5}, \\text{step\\_num} \\cdot \\text{warmup\\_steps}^{-1.5})"
+    }
+   ],
+   "image": null,
+   "source": "pp. 7–8"
+  },
+  {
+   "title": "Regularization: Residual Dropout and Label Smoothing",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Applied **residual dropout** to the output of each sub-layer before it is added to the sub-layer input and normalized, using $P_{\\text{drop}} = 0.1$.",
+       "children": []
+      },
+      {
+       "text": "Dropout is additionally applied to the sums of the embeddings and positional encodings in both the encoder and decoder stacks.",
+       "children": []
+      },
+      {
+       "text": "Employed **label smoothing** of value $\\epsilon_{\\text{ls}} = 0.1$ during training to prevent over-confidence and improve generalization.",
+       "children": []
+      },
+      {
+       "text": "Label smoothing hurts perplexity, as the model learns to be more unsure, but ultimately improves overall accuracy and **BLEU score**.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "p. 8"
+  },
+  {
+   "title": "Machine Translation Results and State-of-the-Art BLEU",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Model Architecture",
+      "BLEU (EN-DE)",
+      "BLEU (EN-FR)",
+      "Training Cost (FLOPs)"
+     ],
+     "rows": [
+      [
+       "ByteNet [18]",
+       "23.75",
+       "39.2",
+       "1.0 \\cdot 10^{20}"
+      ],
+      [
+       "ConvS2S [9]",
+       "26.03",
+       "40.56",
+       "1.2 \\cdot 10^{20}"
+      ],
+      [
+       "Transformer (base model)",
+       "27.3",
+       "38.1",
+       "3.3 \\cdot 10^{18}"
+      ],
+      [
+       "Transformer (big)",
+       "28.4",
+       "41.8",
+       "2.3 \\cdot 10^{19}"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "The Transformer (big) model establishes a new state-of-the-art BLEU score of 28.4 on WMT 2014 English-to-German, outperforming previous ensembles by over 2.0 BLEU at a fraction of the training cost."
+    }
+   ],
+   "image": null,
+   "source": "pp. 1, 8"
+  },
+  {
+   "title": "Model Architecture Variations and Ablation Studies",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Variation Type",
+      "Modification",
+      "Effect on Performance"
+     ],
+     "rows": [
+      [
+       "Attention Heads",
+       "Single-head attention",
+       "0.9 BLEU worse than best setting; too many heads also hurt quality"
+      ],
+      [
+       "Key Size ($d_k$)",
+       "Reducing attention key size $d_k$",
+       "Hurts model quality, indicating compatibility determination requires sophistication"
+      ],
+      [
+       "Model Scale",
+       "Bigger models",
+       "Perform better, while dropout is very helpful in avoiding over-fitting"
+      ],
+      [
+       "Positional Encoding",
+       "Learned positional embeddings",
+       "Produces nearly identical results to the sinusoidal base model"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Evaluated on the English-to-German development set (newstest2013) by varying layer counts, dimensions, attention heads, dropout rates, and positional encodings."
+    }
+   ],
+   "image": null,
+   "source": "p. 9"
+  },
+  {
+   "title": "Generalization to English Constituency Parsing",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Evaluated on the **Wall Street Journal (WSJ)** portion of the Penn Treebank (approx. 40K sentences) to test task generalization.",
+       "children": [
+        "Outputs are subject to strong structural constraints and are significantly longer than inputs."
+       ]
+      },
+      {
+       "text": "Trained a **4-layer Transformer** with $d_{\\text{model}} = 1024$ in both WSJ-only and semi-supervised settings (17M sentences).",
+       "children": [
+        "Achieved an F1 score of **91.3** (WSJ only) and **92.7** (semi-supervised) with minimal task-specific tuning."
+       ]
+      },
+      {
+       "text": "Outperformed the **BerkeleyParser** and all previously reported discriminative models despite training only on the WSJ set.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 9–10"
+  },
+  {
+   "title": "Interpretability of Attention Mechanisms",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Inspection of attention distributions reveals individual **attention heads** clearly learn to perform distinct tasks.",
+       "children": [
+        "Many heads exhibit behavior directly related to the syntactic and semantic structure of sentences."
+       ]
+      },
+      {
+       "text": "Qualitative visualizations demonstrate heads tracking **long-distance verbal dependencies**, such as completing phrases across distant tokens.",
+       "children": []
+      },
+      {
+       "text": "Certain attention heads perform **anaphora resolution**, displaying very sharp focus on pronoun antecedents like the word \\textquotedblleft its\\textquotedblright.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 7, 15"
+  },
+  {
+   "title": "Key Takeaways: The Transformer Impact and Future Outlook",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The Transformer replaces **recurrent and convolutional layers** entirely with multi-headed self-attention, establishing new translation state-of-the-art results.",
+       "children": []
+      },
+      {
+       "text": "Significantly reduced **sequential operations** enable massive parallelization and drastically lower training times and floating-point computation costs.",
+       "children": []
+      },
+      {
+       "text": "Robust **task generalization** is demonstrated across distinct domains, including superior performance on machine translation and English constituency parsing.",
+       "children": []
+      },
+      {
+       "text": "Future research directions include extending attention to **modalities beyond text** (images, audio, video) and investigating local restricted attention mechanisms.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Core Conclusion",
+     "text": "Attention is all you need for powerful, highly parallelizable sequence transduction."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

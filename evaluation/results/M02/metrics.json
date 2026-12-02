@@ -1,0 +1,95 @@
+{
+ "id": "M02",
+ "group": "math",
+ "requested": 10,
+ "theme": "dark",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 8.5,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 805,
+   "output_tokens": 1589,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1625,
+   "output_tokens": 1228,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1704,
+   "output_tokens": 1632,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 4134,
+ "outputTokens": 4449,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 10,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  3
+ ],
+ "wordsPerSlide": [
+  65,
+  125,
+  94,
+  117,
+  76,
+  117,
+  118,
+  74,
+  90
+ ],
+ "avgWords": 97.3,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 1,
+  "text": 1,
+  "bullets": 7,
+  "box": 3,
+  "table": 1
+ },
+ "math": {
+  "inline": 27,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "Electrodynamics Foundations: From Maxwell to Waves",
+ "pptxBytes": 1144456,
+ "analyseSeconds": 5.6,
+ "verdict": "pass"
+}

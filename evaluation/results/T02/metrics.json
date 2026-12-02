@@ -1,0 +1,91 @@
+{
+ "id": "T02",
+ "group": "topic",
+ "requested": 10,
+ "theme": "teal",
+ "pacingWaitS": 0.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 13.0,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 848,
+   "output_tokens": 1749,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1702,
+   "output_tokens": 1393,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1630,
+   "output_tokens": 1095,
+   "reason": null
+  }
+ ],
+ "okCalls": 3,
+ "promptTokens": 4180,
+ "outputTokens": 4237,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 10,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  41,
+  84,
+  94,
+  77,
+  82,
+  91,
+  90,
+  80,
+  73
+ ],
+ "avgWords": 79.1,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 2,
+  "bullets": 7,
+  "box": 8
+ },
+ "math": {
+  "inline": 5,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 27,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "Kubernetes for Backend Engineers: Moving Beyond Docker",
+ "pptxBytes": 1091711,
+ "analyseSeconds": 6.4,
+ "verdict": "pass"
+}

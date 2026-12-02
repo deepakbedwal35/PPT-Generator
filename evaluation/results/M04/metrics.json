@@ -1,0 +1,100 @@
+{
+ "id": "M04",
+ "group": "math",
+ "requested": 10,
+ "theme": "teal",
+ "pacingWaitS": 4.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 22.1,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 829,
+   "output_tokens": 1620,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1646,
+   "output_tokens": 994,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1728,
+   "output_tokens": 1355,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1751,
+   "output_tokens": 972,
+   "reason": null
+  }
+ ],
+ "okCalls": 4,
+ "promptTokens": 5954,
+ "outputTokens": 4941,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 4
+ },
+ "rateLimitedEvents": 0,
+ "compiles": true,
+ "pages": 10,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [],
+ "wordsPerSlide": [
+  52,
+  83,
+  88,
+  49,
+  90,
+  87,
+  90,
+  87,
+  65
+ ],
+ "avgWords": 76.8,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 2,
+  "bullets": 6,
+  "box": 4,
+  "table": 1
+ },
+ "math": {
+  "inline": 35,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "Demystifying Hypothesis Testing: A Guide for Undergraduates",
+ "pptxBytes": 925643,
+ "analyseSeconds": 5.9,
+ "verdict": "pass"
+}

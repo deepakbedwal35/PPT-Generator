@@ -1,0 +1,127 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{Madrid}
+\usecolortheme[RGB={0,102,94}]{structure}
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Deep Residual Learning for Image]{Deep Residual Learning for Image Recognition (ResNet)}
+\subtitle{Overview of residual blocks, shortcut connections, and ImageNet results}
+\author{}
+\institute[]{Based on: resnet.pdf}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Presentation Agenda and Overview}
+\begin{enumerate}
+  \item Investigating the \textbf{degradation problem} in extremely deep neural networks
+  \item Introducing \textbf{residual learning formulation} and core building blocks ($F(x) + x$)
+  \item Analyzing \textbf{identity and projection shortcut connections} for dimension matching
+  \item Reviewing network architectures for ImageNet up to \textbf{152 layers} depth
+  \item Examining \textbf{empirical results} on ImageNet, CIFAR-10, and object detection tasks
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Degradation Problem in Deep Networks}
+  \small
+\begin{itemize}
+  \item Deeper neural networks theoretically should produce training error no higher than \textbf{shallower counterparts} due to constructed solutions via identity mappings.
+  \item Experiments on \textbf{plain networks} reveal a severe degradation problem where training error unexpectedly increases with depth.
+  \item Optimization difficulties prevent standard solvers from finding optimal solutions that match or outperform \textbf{shallower models}.
+  \item The issue is distinct from overfitting, as deeper plain models exhibit higher \textbf{training error} right from the start.
+\end{itemize}
+\begin{block}{Degradation Phenomenon}
+As network depth increases, accuracy gets saturated and then degrades rapidly due to optimization challenges, despite normalized initialization and intermediate normalization layers.
+\end{block}
+  \par\vfill{\tiny\color{gray} Source: p. 1}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Formulation of Residual Learning}
+\begin{itemize}
+  \item Denoting the desired underlying mapping as $H(x)$, stacked nonlinear layers fit a residual mapping $F(x) := H(x) - x$.
+  \item The original mapping is recast into \textbf{$F(x) + x$}, making the underlying function significantly easier to optimize via standard solvers.
+  \item If an \textbf{identity mapping} were optimal, solvers can easily push residual weights toward zero rather than fitting identity via stacked layers.
+  \item Residual learning helps \textbf{precondition the problem}, allowing the solver to find perturbations with reference to an identity mapping.
+\end{itemize}
+\[ F(x) := H(x) - x \quad \rightarrow \quad H(x) = F(x) + x \]
+  \par\vfill{\tiny\color{gray} Source: pp. 2--3}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Building Blocks and Shortcut Connections}
+\begin{itemize}
+  \item Building blocks define the residual function as \textbf{$y = F(x, \{W_i\}) + x$} via channel-by-channel element-wise addition.
+  \item \textbf{Shortcut connections} skip one or more layers and perform parameter-free identity mapping without extra parameters or computational complexity.
+  \item Second nonlinearities such as \textbf{ReLU} are applied after the addition operation as $\sigma(y)$ in the network design.
+\end{itemize}
+\begin{block}{Two-Layer Residual Block}
+For a two-layer block, $F = W_2 \sigma(W_1 x)$, leading to the complete formulation $y = F(x, \{W_i\}) + x$.
+\end{block}
+  \par\vfill{\tiny\color{gray} Source: pp. 2--3}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Dimension Matching with Projections}
+\begin{itemize}
+  \item \textbf{Identity shortcuts} are directly utilized when the input and output feature dimensions are identical across layers.
+  \item \textbf{Option A} handles dimension increases via extra zero-padding entries, introducing no extra parameters for training.
+  \item \textbf{Option B} uses linear projection via \textbf{$1 \times 1$ convolutions} ($W_s$) to match channel dimensions when output depth increases.
+  \item Shortcuts that go across feature maps of two different sizes are always performed with a \textbf{stride of 2}.
+\end{itemize}
+\[ y = F(x, \{W_i\}) + W_s x \]
+  \par\vfill{\tiny\color{gray} Source: pp. 4, 6}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Deeper Bottleneck Architectures}
+\begin{itemize}
+  \item Bottleneck building blocks stack \textbf{3 layers} instead of 2 to reduce time complexity and model sizes.
+  \begin{itemize}
+    \item The 3-layer convolutions consist of $1\times 1$, $3\times 3$, and $1\times 1$ layers.
+    \item $1\times 1$ layers reduce and increase dimensions, leaving the $3\times 3$ layer as a bottleneck.
+  \end{itemize}
+  \item Parameter-free \textbf{identity shortcuts} are crucial to prevent doubling time complexity in bottleneck designs.
+  \item Deeper architectures span \textbf{50, 101, and 152 layers} while maintaining lower complexity than VGG nets.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: p. 6}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Implementation Details for ImageNet}
+\begin{enumerate}
+  \item Images are resized with shorter sides randomly sampled in $[256, 480]$ for scale augmentation.
+  \item Random $224 \times 224$ crops and horizontal flips are extracted with per-pixel mean subtraction.
+  \item Batch normalization is applied right after each convolution and before activation.
+  \item Models are trained using SGD with mini-batch size 256, momentum 0.9, and weight decay $0.0001$, starting with a learning rate of $0.1$ that is divided by 10 when validation error plateaus.
+\end{enumerate}
+  \par\vfill{\tiny\color{gray} Source: pp. 4, 12}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{ImageNet Classification Results}
+\begin{itemize}
+  \item The 34-layer ResNet successfully addresses degradation, outperforming the 18-layer version by $2.8\%$.
+  \item The \textbf{152-layer ResNet} achieves a single-model top-5 validation error of $4.49\%$.
+  \item An \textbf{ensemble of residual nets} achieves $3.57\%$ top-5 error on the ImageNet test set, outperforming all prior models.
+  \item ResNet-152 won 1st place in the ILSVRC 2015 classification competition with lower complexity than VGG nets.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 1, 7}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Generalization to CIFAR-10 and Object Detection}
+\begin{itemize}
+  \item ResNets successfully scale up to \textbf{110 and 1202 layers} on CIFAR-10, demonstrating generic optimization benefits.
+  \item Replacing VGG-16 with \textbf{ResNet-101} in Faster R-CNN improves COCO mAP@[.5, .95] by $6.0\%$ ($28\%$ relative improvement).
+  \item The \textbf{generic residual learning principle} successfully transfers to object detection and localization tasks, securing 1st place finishes in ILSVRC \& COCO 2015.
+  \item Layer response analysis confirms residual functions have smaller magnitudes, meaning individual layers modify signals less.
+\end{itemize}
+\end{frame}
+
+\end{document}

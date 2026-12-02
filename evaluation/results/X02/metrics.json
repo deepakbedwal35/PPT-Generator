@@ -1,0 +1,29 @@
+{
+ "id": "X02",
+ "group": "pdf-mismatch",
+ "requested": 8,
+ "theme": "classic",
+ "pacingWaitS": 0.0,
+ "status": "error",
+ "code": 422,
+ "message": "The uploaded PDF does not seem to cover this topic. Check the topic or upload a different document.",
+ "generateSeconds": 8.2,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2643,
+   "output_tokens": 1668,
+   "reason": null
+  }
+ ],
+ "okCalls": 1,
+ "promptTokens": 2643,
+ "outputTokens": 1668,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 1
+ },
+ "rateLimitedEvents": 0,
+ "verdict": "pass"
+}

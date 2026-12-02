@@ -1,0 +1,209 @@
+{
+ "id": "N02",
+ "group": "slide-count",
+ "requested": 30,
+ "theme": "classic",
+ "pacingWaitS": 24.0,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "web": 0,
+  "found": 0
+ },
+ "status": "ok",
+ "generateSeconds": 153.6,
+ "calls": [
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 793,
+   "output_tokens": 4743,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "rate_limited",
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "reason": "Could not reach Gemini"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "rate_limited",
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "reason": "Could not reach Gemini"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "rate_limited",
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "reason": "Could not reach Gemini"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "rate_limited",
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "reason": "Could not reach Gemini"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "status": "rate_limited",
+   "prompt_tokens": null,
+   "output_tokens": null,
+   "reason": "Groq openai/gpt-oss-120b: HTTP 429"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "status": "ok",
+   "prompt_tokens": 1989,
+   "output_tokens": 995,
+   "reason": null
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "status": "ok",
+   "prompt_tokens": 2022,
+   "output_tokens": 1024,
+   "reason": null
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "status": "ok",
+   "prompt_tokens": 2020,
+   "output_tokens": 918,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1912,
+   "output_tokens": 1221,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1966,
+   "output_tokens": 1465,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 1812,
+   "output_tokens": 1352,
+   "reason": null
+  }
+ ],
+ "okCalls": 7,
+ "promptTokens": 12514,
+ "outputTokens": 11718,
+ "modelsUsed": {
+  "gemini-3.5-flash-lite": 3,
+  "openai/gpt-oss-120b": 3,
+  "gemini-3.1-flash-lite": 1
+ },
+ "rateLimitedEvents": 5,
+ "compiles": true,
+ "pages": 30,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {
+  "22": {
+   "overflowPt": 4.4,
+   "approxScale": 0.98
+  },
+  "28": {
+   "overflowPt": 17.2,
+   "approxScale": 0.93
+  },
+  "30": {
+   "overflowPt": 3.2,
+   "approxScale": 0.99
+  }
+ },
+ "smallFontSlides": [
+  22,
+  23,
+  25,
+  27,
+  28,
+  29,
+  30
+ ],
+ "wordsPerSlide": [
+  72,
+  82,
+  47,
+  59,
+  70,
+  73,
+  68,
+  57,
+  70,
+  96,
+  88,
+  74,
+  73,
+  72,
+  85,
+  69,
+  77,
+  81,
+  83,
+  78,
+  123,
+  111,
+  82,
+  114,
+  80,
+  109,
+  113,
+  113,
+  117
+ ],
+ "avgWords": 84.0,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 3,
+  "text": 2,
+  "bullets": 25,
+  "box": 24,
+  "table": 1,
+  "equation": 1
+ },
+ "math": {
+  "inline": 49,
+  "inlineFallback": 0,
+  "equations": 1,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown"
+ },
+ "deckTitle": "Foundations of Machine Learning",
+ "pptxBytes": 3231776,
+ "analyseSeconds": 14.6,
+ "verdict": "pass"
+}
