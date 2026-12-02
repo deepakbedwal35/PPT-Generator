@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import Layout from './components/Layout.jsx';
 import CreatePage from './pages/CreatePage.jsx';
+import EditPage from './pages/EditPage.jsx';
 import ImportPage from './pages/ImportPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
@@ -12,6 +13,7 @@ import { site } from './site.js';
 
 const titles = {
   '/': 'New deck',
+  '/edit': 'Edit slides',
   '/source': 'Beamer source',
   '/slides': 'Slides',
   '/import': 'Convert a PDF to PowerPoint',
@@ -35,6 +37,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<CreatePage />} />
+          <Route path="edit" element={<EditPage />} />
           <Route path="source" element={<SourcePage />} />
           <Route path="slides" element={<SlidesPage />} />
           <Route path="import" element={<ImportPage />} />

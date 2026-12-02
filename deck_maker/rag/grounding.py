@@ -9,7 +9,7 @@ from deck_maker.rag.chunker import Chunk
 
 def format_context(chunks: Iterable[Chunk]) -> str:
     """One labelled block per chunk, e.g. `[chunk: p12_c3] (page 12)\\n"..."`."""
-    blocks = [f'[chunk: {c.chunk_id}] (page {c.page})\n"{c.text}"' for c in chunks]
+    blocks = [f'[chunk: {c.chunk_id}] ({f"page {c.page}" if c.page else "pasted text"})\n"{c.text}"' for c in chunks]
     return "\n\n".join(blocks) if blocks else "(No matching passages were found in the document.)"
 
 
@@ -30,7 +30,7 @@ def verify_citations(cited: object, allowed: Iterable[str]) -> list[str]:
 
 def page_label(pages: Iterable[int]) -> str:
     """Compact page list: [3, 4, 5, 9] -> 'pp. 3–5, 9'; [7] -> 'p. 7'."""
-    numbers = sorted(set(pages))
+    numbers = sorted({p for p in pages if p})  # page 0 is pasted text, which has no pages
     if not numbers:
         return ""
     ranges: list[str] = []

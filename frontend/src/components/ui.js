@@ -22,3 +22,11 @@ export const hint = 'mt-1 text-sm text-muted';
 export const input =
   'mt-2 block w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 ' +
   'focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:bg-canvas disabled:text-muted';
+
+export const smallButton =
+  'inline-flex items-center justify-center rounded-md border border-line bg-white px-2.5 py-1 text-xs font-medium text-ink ' +
+  'transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:text-muted/60 disabled:hover:bg-white';
+
+export const smallDangerButton =
+  'inline-flex items-center justify-center rounded-md border border-line bg-white px-2.5 py-1 text-xs font-medium text-danger ' +
+  'transition-colors hover:bg-danger-soft disabled:cursor-not-allowed disabled:text-muted/60 disabled:hover:bg-white';

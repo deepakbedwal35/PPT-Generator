@@ -9,7 +9,7 @@ export default function StatusBar() {
   return (
     <div role="status" aria-live="polite" className={status.message ? `border-b ${tone}` : ''}>
       {status.message && (
-        <p className="mx-auto max-w-6xl px-4 py-2.5 text-sm sm:px-6">
+        <p className="mx-auto max-w-7xl px-4 py-2.5 text-sm sm:px-6">
           {busy && <span className="mr-2 font-medium">Working:</span>}
           {status.error && <span className="mr-2 font-medium">Error:</span>}
           {status.message}

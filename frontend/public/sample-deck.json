@@ -1,0 +1,74 @@
+{
+  "title": "Photosynthesis: From Light to Sugar",
+  "subtitle": "How plants store the energy of sunlight",
+  "titlePage": {
+    "presenters": "A. Student (Roll No. 21BIO045)",
+    "course": "Introductory Biology",
+    "guide": "Dr. R. Mehta",
+    "department": "Department of Life Sciences",
+    "institution": "",
+    "date": "",
+    "basedOn": ""
+  },
+  "slides": [
+    {
+      "title": "Overview",
+      "blocks": [
+        {"type": "numbered", "items": [
+          {"text": "Where photosynthesis happens", "children": []},
+          {"text": "The light-dependent reactions", "children": []},
+          {"text": "The Calvin cycle", "children": []},
+          {"text": "Key takeaways", "children": []}
+        ]}
+      ],
+      "image": null,
+      "source": ""
+    },
+    {
+      "title": "Where Photosynthesis Happens",
+      "blocks": [
+        {"type": "bullets", "items": [
+          {"text": "**Chloroplasts** in leaf cells hold the pigments and enzymes that capture light.", "children": []},
+          {"text": "**Thylakoid membranes** are stacked into grana, where light is absorbed.", "children": ["Chlorophyll absorbs mostly red and blue light."]},
+          {"text": "**The stroma** is the fluid around the thylakoids, where sugar is built.", "children": []}
+        ]},
+        {"type": "box", "style": "definition", "title": "Photosynthesis", "text": "The process that converts light energy into chemical energy stored in glucose."}
+      ],
+      "image": null,
+      "source": ""
+    },
+    {
+      "title": "The Overall Reaction",
+      "blocks": [
+        {"type": "equation", "latex": "6\\,\\mathrm{CO_2} + 6\\,\\mathrm{H_2O} \\xrightarrow{\\text{light}} \\mathrm{C_6H_{12}O_6} + 6\\,\\mathrm{O_2}"},
+        {"type": "text", "text": "Carbon dioxide and water become glucose and oxygen, powered by light absorbed by chlorophyll."}
+      ],
+      "image": null,
+      "source": ""
+    },
+    {
+      "title": "Comparing the Two Stages",
+      "blocks": [
+        {"type": "table", "header": ["Stage", "Location", "Output"], "rows": [
+          ["Light reactions", "Thylakoid membrane", "ATP, NADPH, O₂"],
+          ["Calvin cycle", "Stroma", "G3P, then glucose"]
+        ]},
+        {"type": "box", "style": "example", "title": "Example", "text": "A sunlit leaf fixes three CO₂ molecules for each G3P molecule it exports."}
+      ],
+      "image": null,
+      "source": ""
+    },
+    {
+      "title": "Key Takeaways",
+      "blocks": [
+        {"type": "bullets", "items": [
+          {"text": "Light reactions turn light into **ATP and NADPH** and release oxygen.", "children": []},
+          {"text": "The **Calvin cycle** uses that energy to fix carbon dioxide into sugar.", "children": []}
+        ]},
+        {"type": "box", "style": "alert", "title": "Remember", "text": "Almost all food energy on Earth starts as light captured by photosynthesis."}
+      ],
+      "image": null,
+      "source": ""
+    }
+  ]
+}

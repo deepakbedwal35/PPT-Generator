@@ -12,7 +12,7 @@ from deck_maker.rag.chunker import Chunk, chunk_pages, split_text
 from deck_maker.rag.extract import clean_page_text, extract_pages, split_pages
 from deck_maker.rag.retriever import DocumentIndex
 from deck_maker.server import decode_source_pdf
-from tests.test_generator import frames_for
+from tests.test_generator import frames_for, is_planner
 
 PAGES = [
     (1, "Photosynthesis converts light energy into chemical energy stored in glucose inside chloroplasts."),
@@ -179,7 +179,7 @@ class GroundedGenerationTests(unittest.TestCase):
 
         def fake(system, user, **kwargs):
             calls.append((system, user, kwargs))
-            return plan if kwargs.get("json_output") else frames_for(user)
+            return plan if is_planner(system) else frames_for(user)
 
         with patch.object(generator, "call_gemini", side_effect=lambda s, u, **k: fake(s, u, **k)):
             latex = generator.generate_latex("Photosynthesis", count, index=make_index(), source_name="bio_notes.pdf")
@@ -352,20 +352,21 @@ class FigureDeckTests(unittest.TestCase):
 
         def fake(system, user, **kwargs):
             calls.append((system, user))
-            return figure_plan(4) if kwargs.get("json_output") else frames_for(user)
+            return figure_plan(4) if is_planner(system) else frames_for(user)
 
         with patch.object(generator, "call_gemini", side_effect=lambda s, u, **k: fake(s, u, **k)):
             deck = generator.generate_deck("Photosynthesis", 5, include_images=True, index=index)
         self.assertIn("FIGURES FROM THE DOCUMENT", calls[0][0])
         self.assertIn("[figure: fig1] (page 4, 400x300) Figure 1: Chloroplast", calls[0][1])
-        self.assertIn("image: Figure 1: Chloroplast  (use img2)", calls[1][1])
+        self.assertIn("image: yes (Figure 1: Chloroplast)", calls[1][1])
+        self.assertEqual(deck.content["slides"][0]["image"], {"name": "img2", "query": "Figure 1: Chloroplast"})
         self.assertEqual(deck.images, {"img2.png": b"\x89PNG-fake"})
         self.assertIn("Source: pp. 3--4", deck.latex)  # text page 3 plus figure page 4
 
     def test_figures_need_images_enabled(self):
         index = make_index()
         index._figures = [rag.Figure("fig1", 4, 400, 300, "", b"x")]
-        fake = lambda s, u, **k: figure_plan(3) if k.get("json_output") else frames_for(u)
+        fake = lambda s, u, **k: figure_plan(3) if is_planner(s) else frames_for(u)
         with patch.object(generator, "call_gemini", side_effect=fake):
             deck = generator.generate_deck("Photosynthesis", 4, index=index)
         self.assertEqual(deck.images, {})

@@ -16,6 +16,7 @@ MAX_SLIDES = 100
 MAX_SOURCE = 1024 * 1024  # 1 MB of Beamer source
 MAX_SOURCE_PDF = 30 * 1024 * 1024  # 30 MB reference PDF for grounded decks
 MAX_SOURCE_PAGES = 600
+MAX_SOURCE_TEXT = 1_000_000  # characters of pasted source text
 PPTX_TYPE = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_PORT = 3000
@@ -127,6 +128,7 @@ def settings() -> dict:
         "images": True,
         "sourcePdf": bool(executable_path("PDFTOTEXT_PATH", "pdftotext")),
         "maxSourcePdf": MAX_SOURCE_PDF,
+        "maxSourceText": MAX_SOURCE_TEXT,
         "minSlides": MIN_SLIDES,
         "maxSlides": MAX_SLIDES,
     }

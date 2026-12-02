@@ -6,7 +6,8 @@ import StatusBar from './StatusBar.jsx';
 
 const navItems = [
   { to: '/', label: 'Create', end: true },
-  { to: '/source', label: 'Source' },
+  { to: '/edit', label: 'Edit' },
+  { to: '/source', label: 'Beamer source' },
   { to: '/slides', label: 'Slides' },
   { to: '/import', label: 'Import PDF' },
 ];
@@ -26,7 +27,7 @@ export default function Layout() {
         Skip to content
       </a>
       <header className="border-b border-line bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 px-4 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2 py-3 font-semibold text-ink">
             <Logo />
             {site.name}
@@ -44,11 +45,11 @@ export default function Layout() {
         </div>
       </header>
       <StatusBar />
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+      <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         <Outlet />
       </main>
       <footer className="border-t border-line bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             &copy; {new Date().getFullYear()} {site.operator || site.name}
           </p>

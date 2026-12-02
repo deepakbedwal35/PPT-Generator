@@ -103,13 +103,38 @@ flowchart TD
    - Dynamically calculates slide dimensions in EMUs (English Metric Units) to prevent image distortion, perfectly centering slides across widescreen (16:9) and standard aspect ratios.
 
 5. **Web interface (`frontend/`, served by `deck_maker.server`)**: a React app with separate pages.
-   - **Create** (`/`): topic or brief, optional reference PDF, slide count, images, and a theme picker with sample slides for each theme.
-   - **Source** (`/source`): edit the Beamer LaTeX, load the example, switch theme, build slides, save `.tex` or open in Overleaf.
+   - **Create** (`/`): topic or brief, optional source material (a PDF or pasted text), slide count, pictures, optional title slide details (names, roll numbers, course, guide, department, institution, date) and a theme picker with sample slides for each theme.
+   - **Edit** (`/edit`): the main editing screen. A slide list, a content editor for the selected slide and a preview of that slide side by side. You edit only words: titles, bullet and numbered lists with sub-points, paragraphs, definition/example/key-point boxes, tables, equations, pictures and the title slide. No LaTeX, packages or `\item` are shown. Use `**bold**` for emphasis and `$x^2$` for math. "Update slides" rebuilds the deck.
+   - **LaTeX source (advanced)** (`/source`, linked from the Edit page): the generated Beamer LaTeX, for saving `.tex` or opening in Overleaf. Hand edits here replace the content until you discard them on the Edit page.
    - **Slides** (`/slides`): slide viewer (arrow keys work), PowerPoint and PDF downloads, and rebuilding after a theme change.
    - **Import PDF** (`/import`): convert any unencrypted PDF (up to 60 MB / 100 pages) to PowerPoint.
    - **Privacy policy** (`/privacy`) and **Terms and conditions** (`/terms`).
 
 ---
+
+### How slides are stored: content, not LaTeX
+
+The model writes each slide as structured content (JSON), never as raw LaTeX:
+
+```json
+{"title": "...", "subtitle": "...",
+ "titlePage": {"presenters": "Name (Roll No.)\nName", "course": "", "guide": "", "department": "", "institution": "", "date": "", "basedOn": ""},
+ "slides": [{"title": "...", "blocks": [
+   {"type": "bullets", "items": [{"text": "**Key** term with $x^2$", "children": ["sub-point"]}]},
+   {"type": "numbered", "items": [...]}, {"type": "text", "text": "..."},
+   {"type": "box", "style": "definition|example|alert", "title": "", "text": "..."},
+   {"type": "table", "header": ["A", "B"], "rows": [["1", "2"]]},
+   {"type": "equation", "latex": "E = mc^2"}],
+   "image": {"name": "img3", "query": "..."}, "source": "pp. 3-5"}]}
+```
+
+`deck_maker/content.py` is the only place LaTeX is produced. It cleans this content, escapes all text, blocks unsafe TeX commands inside math, and renders the Beamer document. So the Edit page, the API and the model all work with the same simple shape, and a typo can no longer break the LaTeX. `POST /api/render` with `{"content": ...}` returns `{"latex", "content"}`; `POST /api/latex` now returns `content` too and accepts `sourceText` and `titlePage`.
+
+Title slide details are placed on the title slide as typed and are never sent to the model.
+
+### Long topics and pasted text
+
+Choose **Paste text** as source material to build a deck from notes, an article or a chapter (up to 1,000,000 characters). Short text is given to the model whole. Text too long for the model's context window goes through the same RAG pipeline as PDFs (chunking, BM25, optional embeddings), so only the passages that match each slide are sent.
 
 ### Decks from your own PDF (RAG)
 
@@ -169,16 +194,18 @@ deck/
 │   ├── index.html              # HTML shell, favicon links
 │   ├── vite.config.js          # Dev server proxy to the Python API, build settings
 │   ├── public/
-│   │   ├── sample.tex          # 3-slide example deck ("Load example")
+│   │   ├── sample-deck.json    # Example deck in the content format ("Open the example deck")
+│   │   ├── sample.tex          # Small Beamer fixture used by tests
 │   │   ├── favicon.svg, favicon-32.png, apple-touch-icon.png
 │   │   └── theme-previews/     # Rendered sample slides for each theme
 │   ├── src/
 │   │   ├── main.jsx, App.jsx   # Entry point and routes
 │   │   ├── site.js             # Site name, domain, operator, contact email
 │   │   ├── state/DeckContext.jsx  # Shared state and API calls
-│   │   ├── lib/                # API helpers, themes.json, applyTheme.js (+ tests)
+│   │   ├── lib/                # API helpers, themes, applyTheme.js, deckContent.js (+ tests)
 │   │   ├── components/         # Layout, theme picker, status bar, legal page parts
-│   │   └── pages/              # Create, Source, Slides, Import, Privacy, Terms, 404
+│   │   │   └── editor/         # Slide, block, title slide editors and the slide preview
+│   │   └── pages/              # Create, Edit, Source, Slides, Import, Privacy, Terms, 404
 │   ├── scripts/
 │   │   ├── check-copy.mjs      # Fails the build on banned copy/styles (runs before build)
 │   │   └── launch-check.mjs    # Pre-launch checklist
@@ -195,6 +222,7 @@ deck/
     ├── test_pptx.py            # OpenXML PPTX structure and dimension tests
     ├── test_converter.py       # PDF validation tests
     ├── test_rag.py             # Extraction, chunking, retrieval and grounded generation tests
+    ├── test_content.py         # Content model, escaping, unsafe math, /api/render, pasted text
     └── test_server.py          # HTTP routing and security tests
 ```
 
@@ -260,7 +288,7 @@ Nothing else is needed: no database, no Docker and no separate RAG or vector ser
    ```dotenv
    GEMINI_API_KEY=your_gemini_api_key_here
    ```
-   Without a key the app still runs: you can paste Beamer source, build it and convert PDFs. Only generating decks needs the key.
+   Without a key the app still runs: you can open the example deck, edit it, build it and convert PDFs. Only generating decks needs the key.
 
 3. **Check that the tools are found**:
    ```bash
@@ -322,7 +350,7 @@ When you finish, run `npm run build` so that Option A serves your changes.
 | Old UI after editing React code | Option A serves `frontend/dist`. Run `npm run build` again. |
 | API errors or `ECONNREFUSED` in Option B | The Python server in Terminal 1 is not running, or not on port 3000. |
 | Generate button is disabled | `GEMINI_API_KEY` is missing from `.env`. Add it and restart `python app.py`. |
-| No "Build slides" button on the Source page | No LaTeX compiler was found. Install one, or use "Open in Overleaf". |
+| No slide preview on the Edit page, or no "Build slides" button on the LaTeX source page | No LaTeX compiler was found. Install one, or use "Open in Overleaf". |
 | `Copy check failed` during `npm run build` | The file and line shown contain a banned pattern (em dash, emoji, gradient, pill button and so on). Change that line. |
 
 ---

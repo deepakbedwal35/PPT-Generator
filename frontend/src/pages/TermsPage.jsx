@@ -13,7 +13,7 @@ export default function TermsPage() {
 
       <Section title="What the service does">
         <p>
-          {site.name} turns a topic, or a PDF you provide, into a LaTeX Beamer presentation using a large language
+          {site.name} turns a topic, or a PDF or text you provide, into a LaTeX Beamer presentation using a large language
           model, compiles it to PDF and converts it to PowerPoint. It can also convert an existing PDF to
           PowerPoint. Features, limits and availability may change at any time, and the service may be paused or
           stopped without notice.

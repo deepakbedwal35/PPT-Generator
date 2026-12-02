@@ -13,9 +13,12 @@ export default function PrivacyPage() {
 
       <Section title="What you send">
         <List>
-          <li>The topic or brief you type, the number of slides and your image setting.</li>
-          <li>A reference PDF, if you attach one.</li>
-          <li>Beamer source that you write, paste or edit, when you build slides.</li>
+          <li>The topic or brief you type, the number of slides and your picture setting.</li>
+          <li>A reference PDF or pasted source text, if you provide one.</li>
+          <li>
+            Title slide details, such as names, roll numbers, course, guide and institution, if you enter them.
+          </li>
+          <li>Slide content and LaTeX that you edit, when you update or build slides.</li>
           <li>PDF files that you convert on the Import PDF page.</li>
         </List>
       </Section>
@@ -24,8 +27,9 @@ export default function PrivacyPage() {
         <List>
           <li>
             <strong>Google (Gemini API).</strong> Your brief is sent to Google to plan and write the slides. If you
-            attach a reference PDF, the text extracted from it is also sent, both to find the passages that match
-            your topic and to write the slides. Google handles this content under its{' '}
+            provide a reference PDF or pasted text, that text is also sent, both to find the passages that match
+            your topic and to write the slides. Title slide details are never sent to Google: they are only placed
+            on the title slide. Google handles this content under its{' '}
             <a href="https://ai.google.dev/gemini-api/terms" className={textLink} rel="noreferrer">Gemini API terms</a>.
             Depending on how the API account behind this site is set up, those terms may allow Google to keep the
             content and use it to improve its products. Do not include information you are not allowed to share
@@ -55,8 +59,8 @@ export default function PrivacyPage() {
             deleted as soon as each request finishes.
           </li>
           <li>
-            To avoid processing the same reference PDF twice, the server keeps the last four reference PDFs, with
-            their extracted text and search index, in memory. They are removed when newer PDFs replace them or when
+            To avoid processing the same material twice, the server keeps the last four reference PDFs or pasted
+            texts, with their extracted text and search index, in memory. They are removed when newer PDFs replace them or when
             the server restarts. They are never written to disk.
           </li>
           <li>
@@ -73,8 +77,8 @@ export default function PrivacyPage() {
 
       <Section title="Your choices">
         <p>
-          You can use {site.name} without a reference PDF and without images, in which case only your brief is sent
-          to Google. You can also paste your own Beamer source and build it without using the Gemini API at all.
+          You can use {site.name} without source material and without pictures, in which case only your brief is
+          sent to Google. Editing slides, changing themes and converting PDFs do not use the Gemini API at all.
         </p>
       </Section>
 

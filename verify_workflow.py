@@ -57,7 +57,7 @@ def main():
 
     try:
         with urllib.request.urlopen(base + '/') as response:
-            assert b'Beamer Deck Maker' in response.read()
+            assert b'<title>Deck Maker' in response.read()
         if args.gemini:
             result = json.loads(post('/api/latex', {'brief': 'Explain the water cycle to school students. Three concise slides: overview, processes, and recap. Use standard Beamer, no external images.', 'slideCount': 3}))
             source = result['latex']

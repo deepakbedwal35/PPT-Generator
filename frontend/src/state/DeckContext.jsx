@@ -5,15 +5,22 @@ import { defaultThemeId, getTheme } from '../lib/themes.js';
 
 const DeckContext = createContext(null);
 
-const EMPTY_DECK = { slides: [], pptxUrl: '', pdfUrl: '', builtFrom: null };
+// builtFrom: the LaTeX the slides were built from. builtContent: the content behind that LaTeX, or null
+// when the LaTeX was written by hand. The Edit page uses it to match previews to slides.
+const EMPTY_DECK = { slides: [], pptxUrl: '', pdfUrl: '', builtFrom: null, builtContent: null };
 
+// The deck lives as editable content (see deck_maker/content.py). LaTeX is rendered from it by the
+// server. `latexMode` is 'custom' only after someone edits the LaTeX by hand on the advanced page.
 export function DeckProvider({ children }) {
   const [config, setConfig] = useState(null);
   const [configError, setConfigError] = useState('');
-  const [latex, setLatexState] = useState('');
+  const [content, setContent] = useState(null);
+  const [appliedKey, setAppliedKey] = useState('');
+  const [latex, setLatex] = useState('');
+  const [latexMode, setLatexMode] = useState('content');
   const [images, setImages] = useState({});
   const [themeId, setThemeId] = useState(defaultThemeId);
-  const [deck, setDeckState] = useState(EMPTY_DECK);
+  const [deck, setDeck] = useState(EMPTY_DECK);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState({ message: '', error: false });
   const busyRef = useRef(false);
@@ -52,7 +59,7 @@ export function DeckProvider({ children }) {
     }
   }, [report]);
 
-  const buildPowerPoint = useCallback(async (pdf, builtFrom) => {
+  const buildPowerPoint = useCallback(async (pdf, builtFrom, builtContent = null) => {
     if (pdf.size > MAX_PDF) throw new Error(`PDF files must be ${MAX_PDF / MB} MB or smaller.`);
     report('Rendering slides and building the PowerPoint file...');
     const response = await request('/api/pptx', {
@@ -62,56 +69,88 @@ export function DeckProvider({ children }) {
     });
     const result = await response.json();
     const pptxUrl = URL.createObjectURL(base64ToBlob(result.pptx, PPTX_TYPE));
-    setDeckState({ slides: result.slides, pptxUrl, pdfUrl: URL.createObjectURL(pdf), builtFrom });
+    setDeck({ slides: result.slides, pptxUrl, pdfUrl: URL.createObjectURL(pdf), builtFrom, builtContent });
     const count = result.slides.length;
-    report(`${count} ${count === 1 ? 'slide is' : 'slides are'} ready to download.`);
+    report(`${count} ${count === 1 ? 'slide is' : 'slides are'} ready.`);
   }, [report]);
 
-  const compileSource = useCallback(async (source, sourceImages) => {
-    report('Compiling the Beamer source...');
+  const compileSource = useCallback(async (source, sourceImages, builtContent = null) => {
+    report('Building the slides...');
     const body = { latex: source };
     if (Object.keys(sourceImages).length) body.images = sourceImages;
     const response = await postJson('/api/compile', body);
-    await buildPowerPoint(await response.blob(), source);
+    await buildPowerPoint(await response.blob(), source, builtContent);
   }, [buildPowerPoint, report]);
 
-  // Text typed by the user. Downloaded slide images are tied to the generated source, so they
-  // are dropped on manual edits, as in the original app.
-  const editLatex = useCallback(value => {
-    setLatexState(value);
-    setImages({});
-    setStatus({ message: '', error: false });
-  }, []);
+  // Render content to LaTeX on the server, apply the theme and, when a compiler exists, build.
+  const renderAndBuild = useCallback(async (nextContent, nextImages) => {
+    const result = await (await postJson('/api/render', { content: nextContent })).json();
+    const themed = applyTheme(result.latex, getTheme(themeRef.current));
+    setContent(result.content);
+    setAppliedKey(JSON.stringify(result.content));
+    setLatex(themed);
+    setLatexMode('content');
+    if (config?.compile) await compileSource(themed, nextImages, result.content);
+    else report('Content updated. Install a LaTeX compiler on the server to see the slides here.');
+  }, [compileSource, config, report]);
 
-  const chooseTheme = useCallback(id => {
-    setThemeId(id);
-    setLatexState(current => (current.trim() ? applyTheme(current, getTheme(id)) : current));
-  }, []);
-
-  const generate = useCallback(({ brief, slideCount, includeImages, sourceFile }) => {
-    const plan = sourceFile
-      ? `Reading ${sourceFile.name}, finding the topic and planning ${slideCount} slides`
-      : `Planning ${slideCount} slides`;
+  const generate = useCallback(({ brief, slideCount, includeImages, sourceFile, sourceText, titlePage }) => {
+    const from = sourceFile ? `Reading ${sourceFile.name}, finding the topic and planning`
+      : sourceText ? 'Reading your text, finding the topic and planning'
+        : 'Planning';
     const extra = slideCount > 20 ? ' Large decks can take a few minutes.' : '';
-    return work(`${plan}, then writing the content${includeImages ? ' and finding images' : ''}...${extra}`, async () => {
-      const body = { brief, slideCount, includeImages };
+    return work(`${from} ${slideCount} slides, then writing the content${includeImages ? ' and finding images' : ''}...${extra}`, async () => {
+      const body = { brief, slideCount, includeImages, titlePage };
       if (sourceFile) {
         body.sourcePdf = await fileToBase64(sourceFile);
         body.sourceName = sourceFile.name;
       }
+      if (sourceText) body.sourceText = sourceText;
       const result = await (await postJson('/api/latex', body)).json();
       const themed = applyTheme(result.latex, getTheme(themeRef.current));
       const generatedImages = result.images || {};
-      setLatexState(themed);
+      setContent(result.content);
+      setAppliedKey(JSON.stringify(result.content));
+      setLatex(themed);
+      setLatexMode('content');
       setImages(generatedImages);
-      setDeckState(EMPTY_DECK);
-      if (config?.compile) await compileSource(themed, generatedImages);
-      else report('The source is ready. Install a TeX compiler to build it here, or open it in Overleaf.');
+      setDeck(EMPTY_DECK);
+      if (config?.compile) await compileSource(themed, generatedImages, result.content);
+      else report('The deck is ready to edit. Install a LaTeX compiler on the server to see the slides here.');
     });
   }, [compileSource, config, report, work]);
 
+  const applyContent = useCallback(
+    () => work('Updating the slides...', () => renderAndBuild(content, images)),
+    [content, images, renderAndBuild, work],
+  );
+
+  const loadExample = useCallback(() => work('Loading the example deck...', async () => {
+    const example = await (await request('/sample-deck.json')).json();
+    setImages({});
+    setDeck(EMPTY_DECK);
+    await renderAndBuild(example, {});
+  }), [renderAndBuild, work]);
+
+  const chooseTheme = useCallback(id => {
+    setThemeId(id);
+    setLatex(current => (current.trim() ? applyTheme(current, getTheme(id)) : current));
+  }, []);
+
+  // Advanced page: hand-edited LaTeX replaces the content until the user goes back to content.
+  const editLatex = useCallback(value => {
+    setLatex(value);
+    setLatexMode(content ? 'custom' : 'content');
+    setStatus({ message: '', error: false });
+  }, [content]);
+
+  const discardLatexEdits = useCallback(
+    () => work('Restoring the slides from your content...', () => renderAndBuild(content, images)),
+    [content, images, renderAndBuild, work],
+  );
+
   const compile = useCallback(
-    () => work('Preparing the source...', () => compileSource(latex, images)),
+    () => work('Preparing the slides...', () => compileSource(latex, images)),
     [compileSource, images, latex, work],
   );
 
@@ -120,21 +159,16 @@ export function DeckProvider({ children }) {
     [buildPowerPoint, work],
   );
 
-  const loadSample = useCallback(() => work('Loading the example...', async () => {
-    const text = await (await request('/sample.tex')).text();
-    setLatexState(applyTheme(text, getTheme(themeRef.current)));
-    setImages({});
-    report('Example loaded. Build it here or open it in Overleaf.');
-  }), [report, work]);
-
-  // A deck built from source is out of date once that source changes (for example a new theme).
+  const dirty = content !== null && JSON.stringify(content) !== appliedKey;
+  // A deck built from LaTeX is out of date once that LaTeX changes (for example a new theme).
   const outdated = deck.builtFrom !== null && deck.slides.length > 0 && deck.builtFrom !== latex;
 
   const value = useMemo(() => ({
-    config, configError, latex, images, themeId, deck, busy, status, outdated,
-    editLatex, chooseTheme, generate, compile, importPdf, loadSample, report,
-  }), [config, configError, latex, images, themeId, deck, busy, status, outdated,
-    editLatex, chooseTheme, generate, compile, importPdf, loadSample, report]);
+    config, configError, content, setContent, dirty, latex, latexMode, images, themeId, deck, busy, status,
+    outdated, generate, applyContent, loadExample, chooseTheme, editLatex, discardLatexEdits, compile,
+    importPdf, report,
+  }), [config, configError, content, dirty, latex, latexMode, images, themeId, deck, busy, status, outdated,
+    generate, applyContent, loadExample, chooseTheme, editLatex, discardLatexEdits, compile, importPdf, report]);
 
   return <DeckContext.Provider value={value}>{children}</DeckContext.Provider>;
 }

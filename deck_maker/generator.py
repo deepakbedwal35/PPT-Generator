@@ -26,13 +26,21 @@ from urllib.parse import quote
 
 from deck_maker import rag
 from deck_maker.compiler import beamer_source
+from deck_maker.content import (  # noqa: F401  (fit_frame, latex_escape and short_title are re-exported)
+    TITLE_FIELDS,
+    add_source_footer,
+    fit_frame,
+    latex_escape,
+    normalize_content,
+    normalize_slide,
+    render_deck,
+    short_title,
+)
 from deck_maker.config import DEFAULT_MODEL, MAX_SLIDES, MIN_SLIDES
 from deck_maker.exceptions import AppError
 
 BATCH_SIZE = 5
 MAX_PARALLEL_CALLS = 4
-
-_FRAME_RE = re.compile(r"\\begin\s*\{frame\}.*?\\end\s*\{frame\}", re.S)
 
 
 def count_frames(latex: str) -> int:
@@ -318,57 +326,44 @@ def _attach_figures(plan: dict, figures: list[rag.Figure]) -> None:
 
 # --------------------------------------------------------------------------- Stage 2: write
 
-WRITER_INSTRUCTIONS = r"""You are an expert LaTeX Beamer author and subject-matter teacher. You write the
-body frames of a professional 16:9 Beamer deck from a slide plan. The preamble, title slide and
-\begin{document} already exist: output ONLY the requested frame environments, in order, and nothing else
-(no preamble, no \documentclass, no \begin{document}, no Markdown fences, no commentary).
+WRITER_INSTRUCTIONS = r"""You are an expert presentation author and subject-matter teacher. You write the content of
+slides for a professional 16:9 deck from a slide plan. Layout and styling are applied automatically: you write
+CONTENT only, as JSON.
 
-FRAME FORMAT
-- Each slide is exactly one \begin{frame}[t]{Slide Title} ... \end{frame}.
-- Never use \titlepage, allowframebreaks, overlays (\pause, \only, <1->), \section, loops or custom macros.
+OUTPUT: one JSON object, exactly this shape, with one entry per requested FRAME, in the same order:
+{"slides": [{"frame": <frame number>, "title": "<slide title>", "blocks": [<block>, ...]}]}
+
+BLOCK TYPES (use 1-3 blocks per slide):
+- {"type": "bullets", "items": [{"text": "...", "children": ["...", "..."]}]}   (children optional, at most 2)
+- {"type": "numbered", "items": [{"text": "...", "children": []}]}            (ordered steps)
+- {"type": "text", "text": "..."}                                              (one short paragraph)
+- {"type": "box", "style": "definition" | "example" | "alert", "title": "...", "text": "..."}
+- {"type": "table", "header": ["...", "..."], "rows": [["...", "..."]]}         (at most 4 columns, 5 rows)
+- {"type": "equation", "latex": "a^2 + b^2 = c^2"}                             (LaTeX math only, no $ or \[ \])
+
+TEXT RULES
+- Plain text. Put the key term of each bullet in **double asterisks**. Write inline math as $...$ with LaTeX
+  inside, e.g. $\\frac{1}{2}mv^2$. Use $...$ for Greek letters, arrows and math symbols ($\\alpha$,
+  $\\rightarrow$, $\\leq$) instead of Unicode symbols. No other LaTeX, no Markdown headings, no HTML.
+- This is JSON: escape every backslash as \\ and every double quote inside text as \".
 
 CONTENT - RICH, SPECIFIC, EXPERT
 - Expand every planned key point into clear, informative content. Explain mechanisms, causes, steps and
   consequences, not just labels. Each bullet is a complete, specific statement (about 10-22 words).
-- Use \textbf{...} for the key term in each bullet. Use nested itemize (max 2 sub-bullets) for a short
-  example, number, or clarification where it adds value.
-- Pick the layout that best suits the slide:
-  * concept: 4-6 bullets, optionally a \begin{block}{Definition} ... \end{block}.
-  * process / timeline: \begin{enumerate} with 4-6 ordered steps, each with what happens and why.
-  * comparison: a booktabs table (\toprule, \midrule, \bottomrule) with 3-5 rows, or two \column blocks.
-  * example / case_study: a \begin{exampleblock}{...} with a concrete worked example or real case.
-  * data: a table or equation (\[ ... \]) with a one-line interpretation.
-  * agenda: an enumerate of the deck's main sections (use the outline provided).
-  * summary: 5-6 concrete takeaways, plus optionally an \begin{alertblock}{...} with the single key message.
+- Pick blocks that suit the planned layout:
+  * concept: 4-6 bullets, optionally a "definition" box.
+  * process / timeline: a numbered list of 4-6 steps, each with what happens and why.
+  * comparison: a table with 3-5 rows, or bullets contrasting the options.
+  * example / case_study: an "example" box with a concrete worked example or real case, plus 2-3 bullets.
+  * data: a table or an equation with a one-line text interpretation.
+  * agenda: a numbered list of the deck's main sections (use the outline provided).
+  * summary: 5-6 concrete takeaways as bullets, optionally an "alert" box with the single key message.
 - Use well-established facts, standard formulas and named real-world examples. Do not invent statistics,
   quotes or citations.
 
-FIT ON THE SLIDE (very important)
-- A 16:9 slide holds about 90-120 words of body text. Stay within that budget.
-- If a frame has more than 5 bullets, a table plus bullets, or a block plus bullets, start its body with
-  \small. If it is very dense, use \footnotesize instead. Never let content overflow.
-- Tables: at most 5 rows and 4 columns; use p{...} column widths summing to at most 0.9\textwidth for text.
-
-LATEX CORRECTNESS
-- Must compile with pdflatex using only: amsmath, amssymb, booktabs, graphicx (already loaded).
-- Escape special characters in text: \& \% \$ \# \_ \{ \} and use \textasciitilde{} / \textasciicircum{}.
-- Use $...$ for inline math and \[...\] for display math. Balance every environment and brace.
-"""
-
-IMAGE_INSTRUCTIONS = r"""
-IMAGES
-- A slide whose plan includes an "image" phrase gets a two-column layout, using exactly this pattern
-  (N is the frame number given for that slide):
-  \begin{columns}[T]
-  \column{0.6\textwidth}
-  ...the slide's content...
-  \column{0.36\textwidth}
-  \centering
-  % image: <the image phrase from the plan>
-  \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{imgN}
-  \end{columns}
-- With an image the text column is narrow: use 3-4 bullets and at most one sub-bullet so it fits.
-- Slides without an "image" phrase must NOT use \includegraphics.
+FIT ON THE SLIDE
+- A slide holds about 90-120 words. Stay within that budget.
+- A frame marked "image: yes" shares the slide with a picture: use 3-4 bullets, at most one child, no table.
 """
 
 GROUNDED_WRITER_INSTRUCTIONS = r"""
@@ -380,8 +375,6 @@ SOURCE DOCUMENT MODE
   references are added to each slide automatically.
 """
 
-NO_IMAGE_INSTRUCTIONS = "\nDo not use \\includegraphics, external files, external fonts or network resources.\n"
-
 
 def _slide_spec(number: int, slide: dict, include_images: bool, excerpts: list[rag.Chunk] | None = None) -> str:
     lines = [f"FRAME {number}: {slide['title']}", f"  layout: {slide['layout']}"]
@@ -389,11 +382,15 @@ def _slide_spec(number: int, slide: dict, include_images: bool, excerpts: list[r
     if slide["detail"]:
         lines.append(f"  detail to include: {slide['detail']}")
     if include_images and slide["image"]:
-        lines.append(f"  image: {slide['image']}  (use img{number})")
+        lines.append(f"  image: yes ({slide['image']})")
     if excerpts:
         lines.append("  SOURCE EXCERPTS for this frame:")
-        lines += [f'    (page {c.page}) "{c.text}"' for c in excerpts]
+        lines += [f'    ({_where(c)}) "{c.text}"' for c in excerpts]
     return "\n".join(lines)
+
+
+def _where(chunk: rag.Chunk) -> str:
+    return f"page {chunk.page}" if chunk.page else "pasted text"
 
 
 def _deck_context(plan: dict) -> str:
@@ -408,68 +405,17 @@ def _deck_context(plan: dict) -> str:
     )
 
 
-def extract_frames(text: str) -> list[str]:
-    """Return every complete frame environment in model output."""
-    text = re.sub(r"^```(?:latex|tex)?\s*|\s*```$", "", text.strip())
-    return [fit_frame(match.group(0).strip()) for match in _FRAME_RE.finditer(text)]
-
-
-_FRAME_HEAD_RE = re.compile(r"\\begin\s*\{frame\}\s*(?:\[[^\]]*\])?\s*(?:\{(?:[^{}]|\{[^{}]*\})*\})?")
-_SIZE_RE = re.compile(r"\\(?:small|footnotesize|scriptsize|tiny)\b")
-_COLUMN_START_RE = re.compile(r"\\column\s*\{[^}]*\}|\\begin\{column\}(?:\[[^\]]*\])?\{[^}]*\}")
-
-
-def _visible_words(frame: str) -> int:
-    """Rough count of words a frame displays, ignoring comments and LaTeX commands."""
-    text = re.sub(r"(?<!\\)%[^\n]*", " ", frame)
-    text = re.sub(r"\\(?:begin|end)\s*\{[^}]*\}(?:\{[^}]*\})?", " ", text)
-    text = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?", " ", text)
-    return len(re.findall(r"[A-Za-z0-9][\w'\-]*", text))
-
-
-def _with_shrink(frame: str) -> str:
-    """Add Beamer's shrink option: it measures the frame and scales it down only if it overflows."""
-    match = re.match(r"\\begin\s*\{frame\}\s*(\[([^\]]*)\])?", frame)
-    options = [o.strip() for o in (match.group(2) or "").split(",") if o.strip()]
-    if any(o.startswith(("shrink", "allowframebreaks")) for o in options):
-        return frame
-    options.append("shrink=1")
-    return f"\\begin{{frame}}[{','.join(options)}]" + frame[match.end():]
-
-
-def fit_frame(frame: str) -> str:
-    """Make a frame's content fit on the slide.
-
-    Dense frames get a smaller font first (two-column image frames have about 60% of the width,
-    so they shrink sooner); Beamer's shrink option then guarantees nothing runs off the slide.
-    """
-    return _with_shrink(_resize_frame(frame))
-
-
-def _resize_frame(frame: str) -> str:
-    head = _FRAME_HEAD_RE.match(frame)
-    if not head:
-        return frame
-    body = frame[head.end():]
-    words = _visible_words(body)
-    has_columns = "\\begin{columns}" in body
-    has_table = "\\begin{tabular" in body
-    blocks = len(re.findall(r"\\begin\{(?:block|exampleblock|alertblock)\}", body))
-    load = words * (1.6 if has_columns else 1.0) + 25 * blocks + (20 if has_table else 0)
-    if load <= 115:
-        return frame
-    size = "\\footnotesize" if load > 150 else "\\small"
-    if has_columns:
-        # Beamer resets the font size inside each column, so the size must go inside them.
-        body = _SIZE_RE.sub("", body)
-        body = _COLUMN_START_RE.sub(lambda m: f"{m.group(0)}\n  {size}", body)
-        return frame[: head.end()] + body
-    existing = _SIZE_RE.search(body[:200])
-    if existing:
-        if existing.group(0) != "\\small" or size == "\\small":
-            return frame  # the model already chose an equal or smaller size
-        body = body[: existing.start()] + body[existing.end():]
-    return f"{frame[:head.end()]}\n  {size}{body}"
+def parse_written_slides(text: str, expected: int) -> list[dict]:
+    """Slides from the writer's JSON, each normalized; fewer than expected means the answer was incomplete."""
+    try:
+        data = json.loads(_clean_json(text))
+    except json.JSONDecodeError:
+        return []
+    slides = data.get("slides") if isinstance(data, dict) else data
+    if not isinstance(slides, list):
+        return []
+    written = [normalize_slide(s) for s in slides if isinstance(s, dict)]
+    return [s for s in written if s["blocks"]][:expected]
 
 
 def write_batch(
@@ -478,93 +424,33 @@ def write_batch(
     include_images: bool,
     call: Callable[..., str],
     excerpts: dict[int, list[rag.Chunk]] | None = None,
-) -> list[str]:
-    """Stage 2: write the frames for one batch of planned slides.
+) -> list[dict]:
+    """Stage 2: write the content of one batch of planned slides.
 
     `excerpts` maps frame numbers to the document passages that frame must be written from."""
-    system = WRITER_INSTRUCTIONS + (IMAGE_INSTRUCTIONS if include_images else NO_IMAGE_INSTRUCTIONS)
-    if excerpts is not None:
-        system += GROUNDED_WRITER_INSTRUCTIONS
+    system = WRITER_INSTRUCTIONS + (GROUNDED_WRITER_INSTRUCTIONS if excerpts is not None else "")
     specs = "\n\n".join(
         _slide_spec(n, slide, include_images, (excerpts or {}).get(n)) for n, slide in batch
     )
     user = (
         f"{_deck_context(plan)}\n\n"
-        f"Write exactly {len(batch)} frames, one for each slide below, in this order:\n\n{specs}"
+        f"Write exactly {len(batch)} slides, one for each FRAME below, in this order:\n\n{specs}"
     )
     tokens = min(32000, 1500 + len(batch) * 1400)
-    frames: list[str] = []
+    written: list[dict] = []
     for attempt in range(2):
         prompt = user if not attempt else user + (
-            f"\n\nYour previous answer contained {len(frames)} complete frames. "
-            f"Return exactly {len(batch)} complete \\begin{{frame}}...\\end{{frame}} environments."
+            f"\n\nYour previous answer contained {len(written)} usable slides. "
+            f"Return exactly {len(batch)} slides, each with at least one block."
         )
-        frames = extract_frames(call(system, prompt, max_tokens=tokens))
-        if len(frames) >= len(batch):
-            return frames[: len(batch)]
+        written = parse_written_slides(call(system, prompt, json_output=True, max_tokens=tokens), len(batch))
+        if len(written) == len(batch):
+            return written
     raise AppError(
         HTTPStatus.BAD_GATEWAY,
-        f"Gemini wrote {len(frames)} frames instead of {len(batch)} for slides "
+        f"Gemini wrote {len(written)} slides instead of {len(batch)} for slides "
         f"{batch[0][0]}-{batch[-1][0]}. Try generating again.",
     )
-
-
-# --------------------------------------------------------------------------- Assembly
-
-_LATEX_SPECIALS = {
-    "\\": r"\textbackslash{}",
-    "&": r"\&",
-    "%": r"\%",
-    "$": r"\$",
-    "#": r"\#",
-    "_": r"\_",
-    "{": r"\{",
-    "}": r"\}",
-    "~": r"\textasciitilde{}",
-    "^": r"\textasciicircum{}",
-}
-
-
-def latex_escape(text: str) -> str:
-    """Escape plain text for use inside LaTeX."""
-    return "".join(_LATEX_SPECIALS.get(ch, ch) for ch in text)
-
-
-def _short_title(title: str) -> str:
-    """Footer title: the part before a colon, limited to a few words so it fits the footline."""
-    short = re.split(r"\s*[:–—|]\s*|\s+-\s+", title, maxsplit=1)[0].strip() or title
-    words = short.split()
-    return " ".join(words[:5]) if len(words) > 5 else short
-
-
-def assemble_document(plan: dict, frames: list[str], source_name: str = "") -> str:
-    """Stitch the generated frames under a fixed preamble and title slide."""
-    title = latex_escape(plan["title"])
-    preamble = [
-        r"\documentclass[aspectratio=169,11pt]{beamer}",
-        r"\usetheme{Madrid}",
-        r"\usepackage[utf8]{inputenc}",
-        r"\usepackage[T1]{fontenc}",
-        r"\usepackage{lmodern}",
-        r"\usepackage{amsmath,amssymb}",
-        r"\usepackage{booktabs}",
-        r"\usepackage{graphicx}",
-        r"\setbeamertemplate{navigation symbols}{}",
-        r"\setbeamertemplate{itemize items}[circle]",
-        r"\setbeamerfont{frametitle}{size=\large}",
-        rf"\title[{latex_escape(_short_title(plan['title']))}]{{{title}}}",
-    ]
-    if plan.get("subtitle"):
-        preamble.append(rf"\subtitle{{{latex_escape(plan['subtitle'])}}}")
-    preamble.append(r"\author{}")
-    if source_name:
-        preamble.append(rf"\institute[]{{Based on: {latex_escape(source_name)}}}")
-    preamble += [r"\date{\today}", ""]
-    body = [r"\begin{document}", "", "\\begin{frame}\n  \\titlepage\n\\end{frame}", ""]
-    for frame in frames:
-        body += [frame, ""]
-    body.append(r"\end{document}")
-    return "\n".join(preamble + body) + "\n"
 
 
 # --------------------------------------------------------------------------- Grounding
@@ -598,15 +484,6 @@ def slide_excerpts(index: rag.DocumentIndex, slides: list[tuple[int, dict]]) -> 
     return result
 
 
-def add_source_footer(frame: str, label: str) -> str:
-    """Append a small 'Source: pp. 3-5' line at the bottom of a frame."""
-    if not label:
-        return frame
-    note = f"\n  \\par\\vfill{{\\tiny\\color{{gray}} Source: {latex_escape(label).replace('–', '--')}}}\n"
-    end = frame.rfind("\\end{frame}")
-    return frame[:end].rstrip() + note + frame[end:]
-
-
 def _source_label(
     index: rag.DocumentIndex, slide: dict, excerpts: list[rag.Chunk], figure: rag.Figure | None = None
 ) -> str:
@@ -620,12 +497,23 @@ def _source_label(
 @dataclass
 class Deck:
     latex: str
+    content: dict  # editable slide content; see deck_maker.content
     images: dict[str, bytes] = field(default_factory=dict)  # e.g. {"img4.png": <figure from the PDF>}
 
 
 def generate_latex(*args, **kwargs) -> str:
     """Generate a complete Beamer document (see generate_deck); returns only the LaTeX."""
     return generate_deck(*args, **kwargs).latex
+
+
+def _title_content(plan: dict, title_page: dict | None, based_on: str) -> dict:
+    """Deck title fields: the user's own title page details win over the planned title."""
+    page = title_page if isinstance(title_page, dict) else {}
+    return {
+        "title": str(page.get("title") or "").strip() or plan["title"],
+        "subtitle": str(page.get("subtitle") or "").strip() or plan["subtitle"],
+        "titlePage": {field: page.get(field, "") for field in TITLE_FIELDS if field != "basedOn"} | {"basedOn": based_on},
+    }
 
 
 def generate_deck(
@@ -637,13 +525,17 @@ def generate_deck(
     source_pdf: bytes | None = None,
     source_name: str = "",
     index: rag.DocumentIndex | None = None,
+    source_text: str | None = None,
+    title_page: dict | None = None,
 ) -> Deck:
-    """Generate a complete, content-rich Beamer document with exactly `slide_count` frames.
+    """Generate an editable deck with exactly `slide_count` slides (title slide included).
 
-    With `source_pdf` (or a prebuilt `index`) the deck is grounded in that document: the topic
-    is retrieved from it, slides are written only from retrieved passages, and each slide shows
-    the pages it came from. With images on, the document's own figures are placed on matching
-    slides and returned in `Deck.images`; other image slides are left for web search."""
+    With `source_pdf`, `source_text` or a prebuilt `index` the deck is grounded in that material:
+    the topic is retrieved from it, slides are written only from retrieved passages, and slides
+    from a PDF show the pages they came from. Pasted text longer than the planner's budget is
+    searched the same way, so it never has to fit in one prompt. With images on, a PDF's own
+    figures are placed on matching slides and returned in `Deck.images`; other image slides keep
+    an image query for web search. `title_page` fills the title slide (presenters, course, ...)."""
     brief = validate_request(brief, slide_count)
 
     def call(system: str, user: str, **kwargs) -> str:
@@ -651,12 +543,14 @@ def generate_deck(
 
     if index is None and source_pdf:
         index = rag.build_index(source_pdf)
+    elif index is None and source_text:
+        index = rag.build_text_index(source_text)
 
     context = planning_context(index, brief, slide_count - 1) if index else None
     if context is not None and not context:
         raise AppError(
             HTTPStatus.UNPROCESSABLE_ENTITY,
-            "Nothing in the uploaded PDF matches this topic. Check the topic or upload a different document.",
+            "Nothing in the source material matches this topic. Check the topic or use different material.",
         )
     figures = index.figures() if index and include_images else []
     plan = plan_deck(brief, slide_count - 1, call, context, figures)
@@ -667,18 +561,32 @@ def generate_deck(
     batches = [numbered[i : i + BATCH_SIZE] for i in range(0, len(numbered), BATCH_SIZE)]
     with ThreadPoolExecutor(max_workers=min(MAX_PARALLEL_CALLS, len(batches))) as pool:
         results = list(pool.map(lambda batch: write_batch(plan, batch, include_images, call, excerpts), batches))
-    frames = [frame for batch_frames in results for frame in batch_frames]
-    if index:
-        frames = [
-            add_source_footer(frame, _source_label(index, slide, excerpts[number], slide_figures.get(number)))
-            for frame, (number, slide) in zip(frames, numbered)
-        ]
+    written = [slide for batch_slides in results for slide in batch_slides]
 
-    latex = beamer_source(assemble_document(plan, frames, source_name if index else ""))
+    slides = []
+    for (number, planned), slide in zip(numbered, written):
+        image = None
+        if include_images and planned["image"]:
+            image = {"name": f"img{number}", "query": planned["image"]}
+        slide.update(
+            title=slide["title"] or planned["title"],
+            image=image,
+            source=_source_label(index, planned, excerpts[number], slide_figures.get(number)) if index else "",
+        )
+        slides.append(slide)
+
+    if source_text and not source_pdf:
+        based_on = "pasted text"
+    elif index:
+        based_on = source_name or "uploaded document"
+    else:
+        based_on = ""
+    content = normalize_content({**_title_content(plan, title_page, based_on), "slides": slides})
+    latex = beamer_source(render_deck(content))
     if count_frames(latex) != slide_count:
         raise AppError(
             HTTPStatus.BAD_GATEWAY,
-            f"Gemini returned {count_frames(latex)} frames instead of {slide_count}. Try generating again.",
+            f"The deck has {count_frames(latex)} slides instead of {slide_count}. Try generating again.",
         )
     images = {f"img{number}.png": figure.data for number, figure in slide_figures.items()}
-    return Deck(latex, images)
+    return Deck(latex, content, images)

@@ -1,15 +1,15 @@
 import { useId, useRef } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import PageHeader from '../components/PageHeader.jsx';
 import { ThemePreview, ThemeSelect } from '../components/ThemePicker.jsx';
-import { hint, input, label, panel, primaryButton, secondaryButton } from '../components/ui.js';
+import { input, label, panel, primaryButton, secondaryButton, textLink } from '../components/ui.js';
 import { downloadText } from '../lib/api.js';
 import { useDeck } from '../state/DeckContext.jsx';
 
 const FENCE_RE = /^```(?:latex|tex)?\s*\n([\s\S]*?)\n```$/i;
 
 export default function SourcePage() {
-  const { config, latex, busy, themeId, editLatex, chooseTheme, compile, loadSample, report } = useDeck();
+  const { config, content, latex, latexMode, busy, themeId, editLatex, chooseTheme, compile, report } = useDeck();
   const navigate = useNavigate();
   const overleafField = useRef(null);
   const editorId = useId();
@@ -25,24 +25,28 @@ export default function SourcePage() {
       return;
     }
     overleafField.current.value = encodeURIComponent(latex.trim().replace(FENCE_RE, '$1'));
-    report('Compile the project in Overleaf, download its PDF, then convert it on the Import PDF page.');
+    report('Compile the project in Overleaf, download its PDF, then convert it on the Import PDF page. Pictures are not sent to Overleaf.');
   }
 
   return (
     <>
       <PageHeader title="Beamer source">
-        Edit the generated LaTeX, paste your own Beamer document, or start from the example. Choosing a theme
-        rewrites only the theme lines at the top of the source.
+        The Beamer LaTeX behind your slides, for exporting or opening in Overleaf. You can also paste a Beamer
+        document of your own. To change slide content, use the <Link to="/edit" className={textLink}>Edit</Link> page
+        instead.
       </PageHeader>
+
+      {content && (
+        <p className="mb-6 rounded-md border border-line bg-accent-soft px-4 py-3 text-sm">
+          {latexMode === 'custom'
+            ? 'You have edited this LaTeX by hand. The slides use these edits until you discard them on the Edit page.'
+            : 'This LaTeX is generated from your slide content. Hand edits here replace that content until you discard them on the Edit page.'}
+        </p>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section className={panel} aria-label="Editor">
-          <div className="flex items-center justify-between gap-4">
-            <label htmlFor={editorId} className={label}>main.tex</label>
-            <button type="button" onClick={loadSample} disabled={busy} className={secondaryButton}>
-              Load example
-            </button>
-          </div>
+          <label htmlFor={editorId} className={label}>main.tex</label>
           <textarea
             id={editorId}
             value={latex}
@@ -53,7 +57,6 @@ export default function SourcePage() {
             placeholder="Paste a complete Beamer document here, starting with \documentclass{beamer}."
             className={`${input} min-h-96 font-mono text-[13px] leading-relaxed`}
           />
-          <p className={hint}>Editing the source removes images that were downloaded for the generated deck.</p>
 
           <div className="mt-5 flex flex-wrap gap-3 border-t border-line pt-5">
             {config?.compile && (

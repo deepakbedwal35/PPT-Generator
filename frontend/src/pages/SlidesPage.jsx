@@ -19,8 +19,8 @@ export default function SlidesPage() {
         <div className={`${panel} max-w-2xl`}>
           <h2 className="font-medium text-ink">No slides yet</h2>
           <p className="mt-1 text-sm text-muted">
-            <Link to="/" className={textLink}>Generate a deck</Link>, build your{' '}
-            <Link to="/source" className={textLink}>Beamer source</Link>, or{' '}
+            <Link to="/" className={textLink}>Generate a deck</Link>, open the{' '}
+            <Link to="/edit" className={textLink}>editor</Link>, or{' '}
             <Link to="/import" className={textLink}>import a PDF</Link>. The slides appear here.
           </p>
         </div>
@@ -94,8 +94,8 @@ export default function SlidesPage() {
               <a href={deck.pdfUrl} download="deck.pdf" className={secondaryButton}>PDF</a>
             </div>
             <p className={hint}>
-              Each PowerPoint slide is an image of the PDF page, so the text cannot be edited in PowerPoint. Edit
-              the <Link to="/source" className={textLink}>source</Link> instead.
+              Each PowerPoint slide is an image of the PDF page, so the text cannot be edited in PowerPoint. Change
+              the text on the <Link to="/edit" className={textLink}>Edit</Link> page instead.
             </p>
           </section>
 

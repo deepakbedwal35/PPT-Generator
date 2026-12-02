@@ -13,7 +13,9 @@ from urllib.parse import unquote
 import threading
 
 from deck_maker.compiler import compile_latex
-from deck_maker.config import MAX_PDF, MAX_SOURCE_PDF, PPTX_TYPE, PUBLIC, settings
+from deck_maker.compiler import beamer_source
+from deck_maker.config import MAX_PDF, MAX_SOURCE_PDF, MAX_SOURCE_TEXT, PPTX_TYPE, PUBLIC, settings
+from deck_maker.content import normalize_content, render_deck
 from deck_maker.converter import convert_pdf
 from deck_maker.exceptions import AppError
 from deck_maker.generator import generate_deck
@@ -42,6 +44,32 @@ def decode_source_pdf(payload: dict) -> tuple[bytes | None, str]:
     name = payload.get("sourceName")
     name = name.strip()[:120] if isinstance(name, str) else ""
     return data, name or "uploaded document"
+
+
+def decode_source_text(payload: dict) -> str | None:
+    """Optional pasted source text (notes, an article, a chapter) to build the deck from."""
+    text = payload.get("sourceText")
+    if text in (None, ""):
+        return None
+    if not isinstance(text, str):
+        raise AppError(HTTPStatus.BAD_REQUEST, "sourceText must be a string.")
+    if len(text) > MAX_SOURCE_TEXT:
+        raise AppError(
+            HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+            f"Pasted text must be {MAX_SOURCE_TEXT:,} characters or fewer.",
+        )
+    return text if text.strip() else None
+
+
+def clear_missing_images(content: dict, images: dict[str, bytes]) -> bool:
+    """Drop image slots that no image was found for, so the editor shows what the slides show."""
+    found = {name.rsplit(".", 1)[0] for name in images}
+    changed = False
+    for slide in content["slides"]:
+        if slide["image"] and slide["image"]["name"] not in found:
+            slide["image"] = None
+            changed = True
+    return changed
 CONVERT_LOCK = threading.Lock()
 
 
@@ -124,11 +152,16 @@ class Handler(SimpleHTTPRequestHandler):
 
             endpoint = self.path.split("?", 1)[0]
             if endpoint == "/api/latex":
-                payload = self.read_json(max_size=MAX_SOURCE_PDF * 4 // 3 + 64 * 1024)
+                payload = self.read_json(max_size=MAX_SOURCE_PDF * 4 // 3 + 4 * MAX_SOURCE_TEXT + 64 * 1024)
                 include_images = bool(payload.get("includeImages"))
                 source_pdf, source_name = decode_source_pdf(payload)
-                if source_pdf and not GROUNDED_LIMIT.acquire(blocking=False):
-                    raise AppError(429, "Another PDF-based deck is being generated. Try again shortly.")
+                source_text = decode_source_text(payload)
+                if source_pdf and source_text:
+                    raise AppError(HTTPStatus.BAD_REQUEST, "Use either a reference PDF or pasted text, not both.")
+                title_page = payload.get("titlePage")
+                grounded = bool(source_pdf or source_text)
+                if grounded and not GROUNDED_LIMIT.acquire(blocking=False):
+                    raise AppError(429, "Another deck is being built from source material. Try again shortly.")
                 try:
                     deck = generate_deck(
                         payload.get("brief"),
@@ -136,18 +169,28 @@ class Handler(SimpleHTTPRequestHandler):
                         include_images=include_images,
                         source_pdf=source_pdf,
                         source_name=source_name,
+                        source_text=source_text,
+                        title_page=title_page if isinstance(title_page, dict) else None,
                     )
                 finally:
-                    if source_pdf:
+                    if grounded:
                         GROUNDED_LIMIT.release()
-                latex_source = deck.latex
-                response_data: dict = {"latex": latex_source}
+                latex_source, images = deck.latex, {}
                 if include_images:
                     taken = {int(name[3:].split(".")[0]) for name in deck.images}
                     images = {**fetch_slide_images(latex_source, skip=taken), **deck.images}
-                    if images:
-                        response_data["images"] = encode_images(images)
+                if clear_missing_images(deck.content, images):
+                    latex_source = render_deck(deck.content)
+                response_data: dict = {"latex": latex_source, "content": deck.content}
+                if images:
+                    response_data["images"] = encode_images(images)
                 self.send_json(HTTPStatus.OK, response_data)
+                return
+
+            if endpoint == "/api/render":
+                payload = self.read_json(max_size=2 * 1024 * 1024)
+                content = normalize_content(payload.get("content"))
+                self.send_json(HTTPStatus.OK, {"latex": beamer_source(render_deck(content)), "content": content})
                 return
 
             if endpoint == "/api/compile":

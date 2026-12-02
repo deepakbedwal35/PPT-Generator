@@ -16,17 +16,19 @@ def gemini_reply(text, finish='STOP', thought=False):
 
 
 def fake_gemini(request, timeout=None):
-    """Answer planner calls with a JSON plan and writer calls with one frame per requested slide."""
+    """Answer planner calls with a JSON plan and writer calls with JSON content for each requested slide."""
     payload = json.loads(request.data)
     user = payload['contents'][0]['parts'][0]['text']
-    if payload['generationConfig'].get('responseMimeType') == 'application/json':
+    system = payload['systemInstruction']['parts'][0]['text']
+    if system.startswith(app.deck_maker.generator.PLANNER_INSTRUCTIONS[:60]):
         count = int(user.split('array: ')[1].split()[0])
         slides = [{'title': f'Part {i}', 'layout': 'concept', 'key_points': ['A point'], 'detail': '', 'image': ''}
                   for i in range(count)]
         return gemini_reply(json.dumps({'title': 'Topic', 'subtitle': '', 'audience': '', 'objective': '',
                                         'refined_brief': '', 'slides': slides}), thought=True)
     numbers = [line.split(':')[0].split()[1] for line in user.splitlines() if line.startswith('FRAME ')]
-    return gemini_reply(''.join(rf'\begin{{frame}}{{S{n}}}x\end{{frame}}' for n in numbers), thought=True)
+    slides = [{'frame': int(n), 'title': f'S{n}', 'blocks': [{'type': 'text', 'text': 'x'}]} for n in numbers]
+    return gemini_reply(json.dumps({'slides': slides}), thought=True)
 
 
 class ValidationTests(unittest.TestCase):
