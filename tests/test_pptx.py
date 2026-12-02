@@ -45,7 +45,7 @@ class PPTXBuilderTests(unittest.TestCase):
         with self.assertRaises(AppError):
             pptx_builder.pptx_from_images([])
         with self.assertRaises(AppError):
-            pptx_builder.pptx_from_images([TINY_PNG] * 31)
+            pptx_builder.pptx_from_images([TINY_PNG] * (pptx_builder.MAX_SLIDES + 1))
 
 
 if __name__ == "__main__":

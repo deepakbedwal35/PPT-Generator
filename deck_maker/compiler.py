@@ -16,7 +16,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urljoin, urlsplit
 
-from deck_maker.config import MAX_PDF, executable_path
+from deck_maker.config import MAX_PDF, MAX_SOURCE, executable_path
 from deck_maker.exceptions import AppError
 
 
@@ -25,8 +25,8 @@ def beamer_source(value: object) -> str:
     if not isinstance(value, str):
         raise AppError(HTTPStatus.BAD_REQUEST, "Provide Beamer LaTeX source.")
     latex = re.sub(r"^```(?:latex|tex)?\s*\n([\s\S]*?)\n```$", r"\1", value.strip(), flags=re.I).strip()
-    if len(latex.encode()) > 64 * 1024:
-        raise AppError(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "Beamer source must be 64 KB or smaller.")
+    if len(latex.encode()) > MAX_SOURCE:
+        raise AppError(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, f"Beamer source must be {MAX_SOURCE // 1024} KB or smaller.")
     if not re.search(r"\\documentclass\s*(?:\[[^\]]*\]\s*)?\{beamer\}", latex):
         raise AppError(
             HTTPStatus.UNPROCESSABLE_ENTITY,
@@ -53,15 +53,49 @@ def compiler_message(log_path: Path, fallback: str) -> str:
 def ensure_pdf(data: bytes) -> bytes:
     """Validate that data is a non-empty PDF within size limits."""
     if len(data) > MAX_PDF:
-        raise AppError(413, "PDF files must be 15 MB or smaller.")
+        raise AppError(413, f"PDF files must be {MAX_PDF // (1024 * 1024)} MB or smaller.")
     if not data.startswith(b"%PDF-"):
         raise AppError(HTTPStatus.UNPROCESSABLE_ENTITY, "The supplied file is not a PDF.")
     return data
 
 
-def compile_latex(value: object) -> bytes:
+def safe_filename(name: str) -> str:
+    return re.sub(r"[^\w.\-]", "_", name)
+
+
+_GRAPHIC_RE = re.compile(r"\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}")
+_COLUMNS_RE = re.compile(r"\\begin\{columns\}(?:\[[^\]]*\])?(.*?)\\end\{columns\}", re.S)
+_COLUMN_SPLIT_RE = re.compile(r"\\column\s*\{[^}]*\}|\\begin\{column\}\{[^}]*\}|\\end\{column\}")
+
+
+def drop_missing_graphics(latex: str, available: set[str]) -> str:
+    """Remove \\includegraphics commands whose files were not supplied, so pdflatex does not abort.
+
+    When a two-column block only existed to hold a missing image, the block is unwrapped so the
+    text uses the full slide width instead of leaving an empty column.
+    """
+
+    def missing(name: str) -> bool:
+        name = name.strip()
+        return not any(name + ext in available for ext in ("", ".png", ".jpg", ".jpeg", ".pdf"))
+
+    def unwrap(match: re.Match) -> str:
+        block = match.group(0)
+        graphics = _GRAPHIC_RE.findall(block)
+        if not graphics or not all(missing(name) for name in graphics):
+            return block
+        parts = _COLUMN_SPLIT_RE.split(match.group(1))
+        # Keep only the text column(s); the image column also held \centering and the hint.
+        return "\n".join(p for p in parts if p.strip() and not _GRAPHIC_RE.search(p))
+
+    latex = _COLUMNS_RE.sub(unwrap, latex)
+    return _GRAPHIC_RE.sub(lambda m: m.group(0) if not missing(m.group(1)) else "", latex)
+
+
+def compile_latex(value: object, images: dict[str, bytes] | None = None) -> bytes:
     """Compile Beamer LaTeX source into PDF bytes using local pdflatex or Overleaf CLSI."""
-    latex = beamer_source(value)
+    images = {safe_filename(name): data for name, data in (images or {}).items()}
+    latex = drop_missing_graphics(beamer_source(value), set(images))
     command = executable_path("LATEX_COMMAND", "pdflatex")
     if not command:
         if os.getenv("OVERLEAF_CLSI_URL"):
@@ -81,6 +115,9 @@ def compile_latex(value: object) -> bytes:
         input_path = folder / "main.tex"
         output_path = folder / "main.pdf"
         input_path.write_text(latex, encoding="utf-8")
+
+        for filename, data in images.items():
+            (folder / filename).write_bytes(data)
         try:
             deadline = time.monotonic() + timeout_ms / 1000
             # Beamer resolves total frame counts, references and navigation on pass two.

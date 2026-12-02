@@ -33,10 +33,21 @@ class CompilerTests(unittest.TestCase):
             self.assertEqual(ctx.exception.status, 422)
 
     def test_beamer_source_too_large(self):
-        large = r"\documentclass{beamer}\begin{document}" + ("x" * 65536) + r"\end{document}"
+        large = r"\documentclass{beamer}\begin{document}" + ("x" * (compiler.MAX_SOURCE + 1)) + r"\end{document}"
         with self.assertRaises(AppError) as ctx:
             compiler.beamer_source(large)
         self.assertEqual(ctx.exception.status, 413)
+
+    def test_missing_image_unwraps_columns(self):
+        frame = (r"\begin{columns}[T]" "\n" r"\column{0.6\textwidth}" "\n" r"\begin{itemize}\item Text\end{itemize}"
+                 "\n" r"\column{0.36\textwidth}" "\n" r"\centering" "\n% image: wind turbine\n"
+                 r"\includegraphics[width=\textwidth]{img2}" "\n" r"\end{columns}")
+        kept = compiler.drop_missing_graphics(frame, {"img2.jpg"})
+        self.assertEqual(kept, frame)
+        dropped = compiler.drop_missing_graphics(frame, set())
+        self.assertNotIn("columns", dropped)
+        self.assertNotIn("includegraphics", dropped)
+        self.assertIn(r"\item Text", dropped)
 
     def test_compiler_message_extraction(self):
         with tempfile.TemporaryDirectory() as tmpdir:

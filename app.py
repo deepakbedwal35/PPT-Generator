@@ -60,23 +60,15 @@ from deck_maker.server import (
 )
 
 
-def generate_latex(brief: object, slide_count: object) -> str:
-    """Generate Beamer LaTeX, resolving generate_latex_once dynamically for patch compatibility."""
-    generate_fn = getattr(sys.modules[__name__], "generate_latex_once", _gen.generate_latex_once)
-    return _gen.generate_latex(brief, slide_count, generate_fn=generate_fn)
-
-
-def generate_latex_once(brief: object, slide_count: object, retry: bool = False) -> str:
-    """Generate Beamer LaTeX once, resolving urllib and time dynamically for patch compatibility."""
+def generate_latex(brief: object, slide_count: object, include_images: bool = False) -> str:
+    """Generate Beamer LaTeX, resolving urllib and time dynamically for patch compatibility."""
     mod = sys.modules[__name__]
-    urlopen_fn = getattr(mod.urllib.request, "urlopen", urllib.request.urlopen)
-    sleep_fn = getattr(mod.time, "sleep", time.sleep)
-    return _gen.generate_latex_once(
+    return _gen.generate_latex(
         brief,
         slide_count,
-        retry=retry,
-        urlopen_fn=urlopen_fn,
-        sleep_fn=sleep_fn,
+        include_images=include_images,
+        urlopen_fn=mod.urllib.request.urlopen,
+        sleep_fn=mod.time.sleep,
     )
 
 

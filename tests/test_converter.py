@@ -1,6 +1,7 @@
 import unittest
 
 from deck_maker import converter
+from deck_maker.config import MAX_PDF
 from deck_maker.exceptions import AppError
 
 
@@ -16,7 +17,7 @@ class ConverterTests(unittest.TestCase):
             self.assertEqual(ctx.exception.status, 422)
 
     def test_ensure_pdf_too_large(self):
-        large = b"%PDF-" + (b"0" * (15 * 1024 * 1024 + 1))
+        large = b"%PDF-" + (b"0" * (MAX_PDF + 1))
         with self.assertRaises(AppError) as ctx:
             converter.ensure_pdf(large)
         self.assertEqual(ctx.exception.status, 413)

@@ -14,6 +14,7 @@ let slides = [];
 let page = 0;
 let deckUrl;
 let pdfUrl;
+let slideImages = {};
 
 function setStatus(message, isError = false) {
   status.textContent = message;
@@ -98,7 +99,7 @@ async function work(message, action) {
 }
 
 async function buildPowerPoint(pdf) {
-  if (pdf.size > 15 * 1024 * 1024) throw new Error('PDF files must be 15 MB or smaller.');
+  if (pdf.size > 60 * 1024 * 1024) throw new Error('PDF files must be 60 MB or smaller.');
   setStatus('Rendering slides and building PowerPoint…');
   const response = await request('/api/pptx', {
     method: 'POST',
@@ -116,7 +117,9 @@ async function buildPowerPoint(pdf) {
 
 async function compileSource() {
   setStatus('Compiling Beamer…');
-  const response = await postJson('/api/compile', { latex: latex.value });
+  const body = { latex: latex.value };
+  if (Object.keys(slideImages).length) body.images = slideImages;
+  const response = await postJson('/api/compile', body);
   await buildPowerPoint(await response.blob());
 }
 
@@ -129,12 +132,18 @@ function updateSource(source) {
 byId('generate-form').addEventListener('submit', event => {
   event.preventDefault();
   if (!config.generate) return;
-  work('Generating Beamer source…', async () => {
+  const wantImages = byId('include-images').checked;
+  const count = byId('slide-count').valueAsNumber;
+  const minutes = count > 20 ? ' Large decks can take a few minutes.' : '';
+  work(`Analysing topic, planning ${count} slides and writing content${wantImages ? ' with images' : ''}…${minutes}`, async () => {
     const response = await postJson('/api/latex', {
       brief: byId('brief').value,
-      slideCount: byId('slide-count').valueAsNumber,
+      slideCount: count,
+      includeImages: wantImages,
     });
-    updateSource((await response.json()).latex);
+    const result = await response.json();
+    slideImages = result.images || {};
+    updateSource(result.latex);
     if (config.compile) await compileSource();
     else setStatus('Source is ready. Configure a local TeX compiler or open it in Overleaf.');
   });
@@ -148,6 +157,7 @@ byId('sample').addEventListener('click', () => work('Loading example…', async 
 
 latex.addEventListener('input', () => {
   if (slides.length) setDeck([]);
+  slideImages = {};
   setStatus('');
   refreshControls();
 });
@@ -188,6 +198,11 @@ request('/api/config').then(response => response.json()).then(data => {
   byId('generation-note').textContent = config.generate
     ? `Gemini: ${config.model}. You can also paste Beamer source below.`
     : 'Set a Gemini API key and model in .env, or paste Beamer source below.';
+  byId('include-images').disabled = !config.generate;
+  if (config.maxSlides) {
+    byId('slide-count').min = config.minSlides;
+    byId('slide-count').max = config.maxSlides;
+  }
   const isMac = navigator.platform.includes('Mac') || navigator.userAgent.includes('Mac');
   const compilerText = config.compile
     ? 'Compiler ready.'
