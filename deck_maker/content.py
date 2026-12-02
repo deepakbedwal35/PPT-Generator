@@ -246,11 +246,40 @@ def latex_escape(text: str) -> str:
 
 
 # Commands that could read or write files, or redefine TeX, are never passed through from math.
-_UNSAFE_MATH = re.compile(
-    r"\\(?:input|include|openin|openout|read|write|immediate|csname|catcode|def|edef|gdef|xdef|let|"
-    r"newcommand|renewcommand|providecommand|usepackage|documentclass|begin|end|special|jobname|"
-    r"verbatiminput|lstinputlisting|includegraphics|loop|repeat|expandafter|endinput|scantokens)(?![A-Za-z])"
-)  # TeX command names end at the first non-letter, so \write18 is caught too
+# Math is compiled only when every command in it is known to exist with the preamble's packages
+# (amsmath, amssymb). Anything else (\SI, \unit, \degree, \input, ...) shows the formula as text,
+# because one unknown command would stop the whole deck from compiling.
+_MATH_COMMANDS = frozenset("""
+alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi varpi rho varrho
+sigma varsigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega
+frac dfrac tfrac cfrac sqrt binom dbinom tbinom overline underline overbrace underbrace overrightarrow
+overleftarrow widehat widetilde hat bar vec dot ddot tilde check breve acute grave mathring
+left right big Big bigg Bigg bigl bigr Bigl Bigr middle
+sum prod coprod int iint iiint oint bigcup bigcap bigoplus bigotimes lim limsup liminf max min sup inf arg
+log ln lg exp sin cos tan cot sec csc sinh cosh tanh coth arcsin arccos arctan det dim ker gcd deg hom Pr mod bmod
+pmod cdot cdots ldots dots vdots ddots times div pm mp ast star circ bullet oplus ominus otimes oslash odot
+leq le geq ge neq ne approx equiv sim simeq cong propto ll gg prec succ preceq succeq doteq
+leqslant geqslant lesssim gtrsim nless ngtr
+in notin ni subset supset subseteq supseteq subsetneq supsetneq cup cap setminus emptyset varnothing
+forall exists nexists neg lnot land lor wedge vee top bot vdash models
+to gets rightarrow leftarrow Rightarrow Leftarrow leftrightarrow Leftrightarrow longrightarrow longleftarrow
+Longrightarrow Longleftarrow longleftrightarrow mapsto longmapsto implies impliedby iff uparrow downarrow
+Uparrow Downarrow updownarrow nearrow searrow nwarrow swarrow rightleftharpoons hookrightarrow
+xrightarrow xleftarrow
+infty partial nabla hbar ell Re Im aleph wp prime angle measuredangle triangle square blacksquare
+perp parallel mid nmid therefore because
+langle rangle lfloor rfloor lceil rceil lvert rvert lVert rVert vert Vert backslash
+mathrm mathbf mathit mathsf mathtt mathcal mathbb mathfrak boldsymbol text textrm textbf textit operatorname
+mathop mathbin mathrel
+overset underset stackrel substack
+quad qquad
+begin end displaystyle textstyle scriptstyle
+""".split())
+_MATH_ENVIRONMENTS = frozenset(
+    "matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix cases aligned gathered".split()
+)
+_COMMAND = re.compile(r"\\([A-Za-z]+)|\\(.)", re.S)
+_SPACING = set(",;:! {}|\\&%#_$")  # \, \; \{ \| \\ \& ... (symbol commands that always exist)
 
 
 def _balanced(math: str) -> bool:
@@ -262,12 +291,47 @@ def _balanced(math: str) -> bool:
     return depth == 0
 
 
+def _math_ok(math: str) -> bool:
+    """True when the math only uses known commands and well-formed structure."""
+    for match in _COMMAND.finditer(math):
+        name, symbol = match.groups()
+        if name is not None and name not in _MATH_COMMANDS:
+            return False
+        if symbol is not None and symbol not in _SPACING:
+            return False
+    environments = re.findall(r"\\(begin|end)\{([^{}]*)\}", math)
+    if len(environments) != len(re.findall(r"\\(?:begin|end)(?![A-Za-z])", math)):
+        return False  # \begin without a {name}
+    stack = []
+    for kind, env in environments:
+        if env not in _MATH_ENVIRONMENTS:
+            return False
+        if kind == "begin":
+            stack.append(env)
+        elif not stack or stack.pop() != env:
+            return False
+    if stack:
+        return False
+    bare = re.sub(r"\\.", "", math)  # drop escaped characters before checking specials
+    if ("&" in bare or "\\\\" in math) and not environments:
+        return False  # alignment and line breaks only work inside a matrix or cases
+    if re.search(r"[%#]", bare):
+        return False
+    if re.search(r"[\^_]\s*(?:$|[}^_&])", math):
+        return False  # x^ or x_ with nothing to raise or lower
+    if re.search(r"([\^_])\s*(?:\{[^{}]*\}|\\[A-Za-z]+|[^\s{\\])\s*\1", math):
+        return False  # double superscript or subscript, like x^2^3
+    if len(re.findall(r"\\left(?![A-Za-z])", math)) != len(re.findall(r"\\right(?![A-Za-z])", math)):
+        return False
+    return _balanced(math)
+
+
 def safe_math(math: str) -> str | None:
     """Math source that is safe to compile, or None if it must be shown as plain text."""
     converted = "".join(_unicode_math(ch) if _unicode_math(ch) is not None else ch for ch in math)
     converted = re.sub(r" {2,}", " ", "".join(ch for ch in converted if 0x20 <= ord(ch) < 0x7F))
-    # ^^5c is TeX notation for a backslash, which would get past the command check above.
-    if not converted.strip() or "^^" in converted or _UNSAFE_MATH.search(converted) or not _balanced(converted):
+    # ^^5c is TeX notation for a backslash, which would get past the command check.
+    if not converted.strip() or "^^" in converted or not _math_ok(converted):
         return None
     if re.search(r"(?<!\\)\$|\\\[|\\\]|\\\(|\\\)", converted):
         return None

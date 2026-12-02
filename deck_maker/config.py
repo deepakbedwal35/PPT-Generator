@@ -118,10 +118,11 @@ def settings() -> dict:
     compiler = executable_path("LATEX_COMMAND", "pdflatex")
     renderer = executable_path("PDFTOPPM_PATH", "pdftoppm")
     return {
-        "generate": bool(os.getenv("GEMINI_API_KEY")),
+        "generate": bool(os.getenv("GEMINI_API_KEY") or os.getenv("GROQ_API_KEY")),
         "compile": bool(compiler or os.getenv("OVERLEAF_CLSI_URL")),
         "render": bool(renderer),
-        "model": os.getenv("GEMINI_MODEL") or DEFAULT_MODEL,
+        "model": (os.getenv("GEMINI_MODEL") or DEFAULT_MODEL) if os.getenv("GEMINI_API_KEY")
+        else (os.getenv("GROQ_MODEL") or "openai/gpt-oss-120b"),
         "compiler": compiler,
         "renderer": renderer,
         "clsi": bool(os.getenv("OVERLEAF_CLSI_URL")),

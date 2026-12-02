@@ -18,6 +18,7 @@ from http import HTTPStatus
 import json
 import os
 import re
+import threading
 import time
 from typing import Callable
 import urllib.error
@@ -61,6 +62,182 @@ def validate_request(brief: object, slide_count: object) -> str:
 # --------------------------------------------------------------------------- Gemini call
 
 
+# --------------------------------------------------------------------------- LLM providers
+#
+# Calls go to a chain of providers. When one is rate limited (HTTP 429) or too busy, the next is
+# tried, and a rate-limited provider is skipped until the wait it asked for has passed:
+#   1. GEMINI_MODEL (main model)
+#   2. Groq, when GROQ_API_KEY is set (GROQ_MODEL)
+#   3. Smaller Gemini models (GEMINI_FALLBACK_MODELS, comma-separated), each with its own quota.
+
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+DEFAULT_GEMINI_FALLBACKS = "gemini-3.1-flash-lite,gemini-2.5-flash-lite"
+GROQ_MAX_TOKENS = 32000  # largest completion Groq's models accept
+DEFAULT_COOLDOWN = 60.0  # seconds to skip a rate-limited provider when it gives no wait time
+TRANSIENT = (500, 502, 503, 504)
+
+_cooldowns: dict[str, float] = {}
+_cooldown_lock = threading.Lock()
+# Callables that receive one dict per provider attempt: provider, model, status ("ok",
+# "rate_limited", "failed"), prompt_tokens, output_tokens. Used by evaluation scripts.
+USAGE_HOOKS: list[Callable[[dict], None]] = []
+
+
+def reset_rate_limits() -> None:
+    with _cooldown_lock:
+        _cooldowns.clear()
+
+
+def _report(**event) -> None:
+    for hook in list(USAGE_HOOKS):
+        hook(event)
+
+
+def llm_providers() -> list[dict]:
+    """The configured provider chain, in order."""
+    providers = []
+    gemini_key = os.getenv("GEMINI_API_KEY")
+    if gemini_key:
+        providers.append({"provider": "gemini", "model": os.getenv("GEMINI_MODEL") or DEFAULT_MODEL, "key": gemini_key})
+    groq_key = os.getenv("GROQ_API_KEY")
+    if groq_key:
+        providers.append({"provider": "groq", "model": os.getenv("GROQ_MODEL") or DEFAULT_GROQ_MODEL, "key": groq_key})
+    if gemini_key:
+        fallbacks = os.getenv("GEMINI_FALLBACK_MODELS", DEFAULT_GEMINI_FALLBACKS)
+        seen = {providers[0]["model"]}
+        for model in (m.strip() for m in fallbacks.split(",")):
+            if model and model not in seen:
+                seen.add(model)
+                providers.append({"provider": "gemini", "model": model, "key": gemini_key})
+    return providers
+
+
+def _gemini_request(p: dict, system: str, user: str, json_output: bool, max_tokens: int, temperature: float):
+    config: dict = {"maxOutputTokens": max_tokens, "temperature": temperature}
+    if json_output:
+        config["responseMimeType"] = "application/json"
+    payload = {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": config,
+    }
+    return urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{quote(p['model'], safe='')}:generateContent",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "x-goog-api-key": p["key"]},
+        method="POST",
+    )
+
+
+def _gemini_text(result: dict) -> tuple[str, dict]:
+    candidates = result.get("candidates") or [{}]
+    if candidates[0].get("finishReason") not in (None, "STOP"):
+        raise AppError(
+            HTTPStatus.BAD_GATEWAY,
+            f"Gemini could not finish the response ({candidates[0].get('finishReason')}). Try again or use fewer slides.",
+        )
+    parts = candidates[0].get("content", {}).get("parts", [])
+    text = "".join(
+        part.get("text", "") for part in parts if isinstance(part.get("text"), str) and not part.get("thought")
+    )
+    usage = result.get("usageMetadata", {})
+    return text, {"prompt_tokens": usage.get("promptTokenCount"), "output_tokens": usage.get("candidatesTokenCount")}
+
+
+def _groq_request(p: dict, system: str, user: str, json_output: bool, max_tokens: int, temperature: float):
+    payload: dict = {
+        "model": p["model"],
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        "max_tokens": min(max_tokens, GROQ_MAX_TOKENS),
+        "temperature": temperature,
+    }
+    if json_output:
+        payload["response_format"] = {"type": "json_object"}
+    if p["model"].startswith("openai/gpt-oss"):
+        payload["reasoning_effort"] = "low"  # reasoning model: keep thinking short, the task is writing
+    return urllib.request.Request(
+        GROQ_URL,
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {p['key']}",
+                 "User-Agent": "deck-maker/1.0"},
+        method="POST",
+    )
+
+
+def _groq_text(result: dict) -> tuple[str, dict]:
+    choice = (result.get("choices") or [{}])[0]
+    if choice.get("finish_reason") not in (None, "stop"):
+        raise AppError(
+            HTTPStatus.BAD_GATEWAY,
+            f"Groq could not finish the response ({choice.get('finish_reason')}). Try again or use fewer slides.",
+        )
+    usage = result.get("usage", {})
+    text = (choice.get("message") or {}).get("content") or ""
+    return text, {"prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}
+
+
+def _retry_after(error: urllib.error.HTTPError, body: str) -> float:
+    """Seconds the provider asked us to wait, from Retry-After or Gemini's retryDelay."""
+    header = (error.headers or {}).get("Retry-After") if error.headers else None
+    try:
+        if header:
+            return max(1.0, float(header))
+    except ValueError:
+        pass
+    match = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', body)
+    return max(1.0, float(match.group(1))) if match else DEFAULT_COOLDOWN
+
+
+class _RateLimited(Exception):
+    pass
+
+
+def _call_provider(p: dict, system: str, user: str, json_output: bool, max_tokens: int, temperature: float,
+                   urlopen: Callable, sleep: Callable) -> str:
+    build, parse = (_groq_request, _groq_text) if p["provider"] == "groq" else (_gemini_request, _gemini_text)
+    name = "Groq" if p["provider"] == "groq" else "Gemini"
+    max_attempts = 3
+    for attempt in range(max_attempts):
+        request = build(p, system, user, json_output, max_tokens, temperature)
+        try:
+            with urlopen(request, timeout=120) as response:
+                result = json.load(response)
+            break
+        except urllib.error.HTTPError as error:
+            body = error.read().decode(errors="replace") if error.fp else ""
+            error.close()
+            if error.code in (429, 413):
+                # 413 is Groq's "request larger than your per-minute token limit": also a quota limit.
+                wait = _retry_after(error, body) if error.code == 429 else DEFAULT_COOLDOWN
+                with _cooldown_lock:
+                    _cooldowns[p["provider"] + ":" + p["model"]] = time.monotonic() + wait
+                raise _RateLimited(f"{name} {p['model']}: HTTP {error.code}") from None
+            if error.code in TRANSIENT and attempt < max_attempts - 1:
+                sleep(2 ** (attempt + 1))
+                continue
+            if error.code in TRANSIENT or p["provider"] == "groq":
+                # Groq is a fallback: any error there (bad JSON, unknown model) moves on to the next model.
+                raise _RateLimited(f"{name} {p['model']}: HTTP {error.code}") from None
+            hint = {
+                400: "Check the request and configured model.",
+                401: "Check the API key.",
+                403: "Check the API key and its permissions.",
+                404: "The configured model is unavailable for this API key.",
+            }.get(error.code, "Try again later.")
+            raise AppError(HTTPStatus.BAD_GATEWAY, f"{name} returned HTTP {error.code} for {p['model']}. {hint}") from None
+        except (urllib.error.URLError, TimeoutError):
+            if attempt < max_attempts - 1:
+                sleep(2 ** (attempt + 1))
+                continue
+            raise _RateLimited(f"Could not reach {name}") from None
+    text, usage = parse(result)
+    if not text.strip():
+        raise AppError(HTTPStatus.BAD_GATEWAY, f"{name} returned an empty response. Try again.")
+    _report(provider=p["provider"], model=p["model"], status="ok", **usage)
+    return text
+
+
 def call_gemini(
     system: str,
     user: str,
@@ -71,68 +248,32 @@ def call_gemini(
     urlopen_fn: Callable | None = None,
     sleep_fn: Callable | None = None,
 ) -> str:
-    """Make one Gemini generateContent call and return the non-thought text."""
+    """Make one LLM call through the provider chain and return the answer text.
+
+    (The name is kept for compatibility: the first provider is Gemini.)"""
     urlopen = urlopen_fn or urllib.request.urlopen
     sleep = sleep_fn or time.sleep
+    providers = llm_providers()
+    if not providers:
+        raise AppError(HTTPStatus.SERVICE_UNAVAILABLE, "Set GEMINI_API_KEY (or GROQ_API_KEY) in .env to generate decks.")
 
-    api_key = os.getenv("GEMINI_API_KEY")
-    model = os.getenv("GEMINI_MODEL") or DEFAULT_MODEL
-    if not api_key:
-        raise AppError(HTTPStatus.SERVICE_UNAVAILABLE, "Set GEMINI_API_KEY in .env to generate LaTeX.")
-
-    config: dict = {"maxOutputTokens": max_tokens, "temperature": temperature}
-    if json_output:
-        config["responseMimeType"] = "application/json"
-    payload = {
-        "systemInstruction": {"parts": [{"text": system}]},
-        "contents": [{"role": "user", "parts": [{"text": user}]}],
-        "generationConfig": config,
-    }
-    request = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{quote(model, safe='')}:generateContent",
-        data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-        method="POST",
+    failures = []
+    for p in providers:
+        key = p["provider"] + ":" + p["model"]
+        with _cooldown_lock:
+            if _cooldowns.get(key, 0) > time.monotonic():
+                failures.append(f"{p['model']} (rate limited)")
+                continue
+        try:
+            return _call_provider(p, system, user, json_output, max_tokens, temperature, urlopen, sleep)
+        except _RateLimited as reason:
+            _report(provider=p["provider"], model=p["model"], status="rate_limited", reason=str(reason))
+            failures.append(str(reason))
+    raise AppError(
+        HTTPStatus.BAD_GATEWAY,
+        "Every AI model is rate limited or unavailable right now (" + "; ".join(failures) + "). "
+        "Wait a minute and try again, or check your API quotas.",
     )
-
-    try:
-        max_attempts = 4
-        for attempt in range(max_attempts):
-            try:
-                with urlopen(request, timeout=120) as response:
-                    result = json.load(response)
-                break
-            except urllib.error.HTTPError as error:
-                if error.code not in (429, 500, 502, 503, 504) or attempt == max_attempts - 1:
-                    raise
-                error.close()
-                sleep(2 ** (attempt + 1))
-    except urllib.error.HTTPError as error:
-        hint = {
-            400: "Check the request and configured model.",
-            403: "Check the API key and its permissions.",
-            404: "The configured model is unavailable for this API key.",
-            429: "Gemini quota or rate limit reached. Check billing or try later.",
-            503: "Gemini service is temporarily overloaded. Try again shortly, or use 'Load example' / paste your Beamer code directly.",
-        }.get(error.code, "Try again later.")
-        error.close()
-        raise AppError(HTTPStatus.BAD_GATEWAY, f"Gemini returned HTTP {error.code}. {hint}") from error
-    except (urllib.error.URLError, TimeoutError) as error:
-        raise AppError(HTTPStatus.BAD_GATEWAY, "Could not reach Gemini. Try again.") from error
-
-    candidates = result.get("candidates") or [{}]
-    if candidates[0].get("finishReason") not in (None, "STOP"):
-        raise AppError(
-            502,
-            f"Gemini could not finish the response ({candidates[0].get('finishReason')}). Try again or use fewer slides.",
-        )
-    parts = candidates[0].get("content", {}).get("parts", [])
-    text = "".join(
-        part.get("text", "") for part in parts if isinstance(part.get("text"), str) and not part.get("thought")
-    )
-    if not text.strip():
-        raise AppError(HTTPStatus.BAD_GATEWAY, "Gemini returned an empty response. Try again.")
-    return text
 
 
 # --------------------------------------------------------------------------- Stage 1: plan
@@ -345,6 +486,10 @@ TEXT RULES
 - Plain text. Put the key term of each bullet in **double asterisks**. Write inline math as $...$ with LaTeX
   inside, e.g. $\\frac{1}{2}mv^2$. Use $...$ for Greek letters, arrows and math symbols ($\\alpha$,
   $\\rightarrow$, $\\leq$) instead of Unicode symbols. No other LaTeX, no Markdown headings, no HTML.
+- Math may use only standard amsmath/amssymb commands (\\frac, \\sqrt, \\sum, \\int, \\vec, \\mathbf, \\text,
+  Greek letters, ...) and the environments pmatrix, bmatrix, vmatrix, cases, aligned. Never use \\SI, \\si,
+  \\unit, \\degree, \\ce or other package commands: write units as text ($9.8\\,\\text{m/s}^2$) and degrees
+  as $^\\circ$. Use & and \\\\ only inside those environments. Formulas outside these rules are shown as plain text.
 - This is JSON: escape every backslash as \\ and every double quote inside text as \".
 
 CONTENT - RICH, SPECIFIC, EXPERT
@@ -411,11 +556,23 @@ def parse_written_slides(text: str, expected: int) -> list[dict]:
         data = json.loads(_clean_json(text))
     except json.JSONDecodeError:
         return []
-    slides = data.get("slides") if isinstance(data, dict) else data
-    if not isinstance(slides, list):
-        return []
-    written = [normalize_slide(s) for s in slides if isinstance(s, dict)]
+    raw = _find_slides(data)
+    if raw and all(isinstance(s.get("frame"), int) for s in raw):
+        raw.sort(key=lambda s: s["frame"])  # misplaced brackets can reorder slides; frames fix that
+    written = [normalize_slide(s) for s in raw]
     return [s for s in written if s["blocks"]][:expected]
+
+
+def _find_slides(data: object) -> list[dict]:
+    """Every slide object in the answer, wherever it sits. Models sometimes misplace a bracket,
+    e.g. [{"slides": [slide 7]}, slide 8], so slides are collected from any depth."""
+    if isinstance(data, dict):
+        if isinstance(data.get("blocks"), list):
+            return [data]
+        return [slide for value in data.values() for slide in _find_slides(value)]
+    if isinstance(data, list):
+        return [slide for item in data for slide in _find_slides(item)]
+    return []
 
 
 def write_batch(

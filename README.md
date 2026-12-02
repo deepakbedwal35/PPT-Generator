@@ -22,6 +22,8 @@ Download (.pptx, .pdf, .tex) ◀── OpenXML PPTX Builder ◀── Poppler (p
   - [How It Works](#how-it-works)
     - [Workflow Diagram](#workflow-diagram)
     - [Pipeline Breakdown](#pipeline-breakdown)
+    - [How slides are stored: content, not LaTeX](#how-slides-are-stored-content-not-latex)
+    - [Long topics and pasted text](#long-topics-and-pasted-text)
     - [Decks from your own PDF (RAG)](#decks-from-your-own-pdf-rag)
   - [Project Architecture \& Modular Structure](#project-architecture--modular-structure)
   - [Requirements \& Prerequisites](#requirements--prerequisites)
@@ -32,6 +34,7 @@ Download (.pptx, .pdf, .tex) ◀── OpenXML PPTX Builder ◀── Poppler (p
       - [Windows](#windows)
   - [Run on your machine](#run-on-your-machine)
     - [How many servers?](#how-many-servers)
+    - [One-time setup](#one-time-setup)
     - [Option A: normal use (one server)](#option-a-normal-use-one-server)
     - [Option B: editing the frontend (two servers)](#option-b-editing-the-frontend-two-servers)
     - [Troubleshooting](#troubleshooting)
@@ -111,6 +114,12 @@ flowchart TD
    - **Privacy policy** (`/privacy`) and **Terms and conditions** (`/terms`).
 
 ---
+
+### When the AI is rate limited
+
+Each AI call goes through a chain: `GEMINI_MODEL`, then Groq (if `GROQ_API_KEY` is set), then each model in `GEMINI_FALLBACK_MODELS`. A model that answers "rate limited" (HTTP 429, or Groq's 413 for a request above its per-minute token limit) is skipped for as long as it asked, so the other calls of the same deck go straight to the next model. Busy errors (5xx) are retried twice before moving on. Real errors, such as a wrong Gemini key, are reported straight away.
+
+Math in slides is only typeset when it uses standard amsmath/amssymb commands; anything else (for example `\SI`, `\degree`) is shown as text, so one unusual formula can never stop a deck from compiling.
 
 ### How slides are stored: content, not LaTeX
 
@@ -389,6 +398,9 @@ The Python server is built for local use: it listens only on `127.0.0.1` and com
 | `PORT` | `3000` | Local HTTP port to bind to (localhost only). |
 | `GEMINI_API_KEY` | *(empty)* | Google Gemini API key. Required only for AI slide generation. |
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model identifier used for Beamer generation. |
+| `GROQ_API_KEY` | (empty) | Optional. Groq is used when the main Gemini model is rate limited or busy. |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Groq model used as the first fallback. |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3.1-flash-lite,gemini-2.5-flash-lite` | Smaller Gemini models tried after Groq, each with its own free quota. |
 | `LATEX_COMMAND` | `pdflatex` | Executable name or full path to `pdflatex`. Automatically discovers macOS, Linux, and Windows paths if unset. |
 | `LATEX_TIMEOUT_MS` | `180000` | Timeout budget for both compilation passes in milliseconds (10,000–600,000). |
 | `PDFTOPPM_PATH` | *(empty)* | Full path to `pdftoppm` binary, or blank for automatic PATH and system discovery. |

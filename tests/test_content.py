@@ -78,6 +78,15 @@ class InlineTests(unittest.TestCase):
             # Escaped as visible text: starts with a literal \$ and contains no live math.
             self.assertTrue(rendered.startswith("\\$") and rendered.endswith("\\$"), (math, rendered))
 
+    def test_math_allowlist(self):
+        for math in (r"\SI{5}{N}", r"\degree", r"a & b", r"x^2^3", r"x_", r"\left(x", r"a \\ b", r"\bm{x}",
+                     r"\begin{split}a\end{split}", r"\text{50%}"):
+            self.assertIsNone(content.safe_math(math), math)
+        for math in (r"\begin{pmatrix}1&2\\3&4\end{pmatrix}", r"f(x)=\begin{cases}1 & x>0\\0 & x\le 0\end{cases}",
+                     r"\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt{\pi}}{2}", r"\left(\frac{a}{b}\right)^2", r"x^{2}_{i}",
+                     r"\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}", r"\mathbb{R}^n", r"50\%"):
+            self.assertIsNotNone(content.safe_math(math), math)
+
     def test_unicode(self):
         self.assertEqual(content.inline("a → b ≤ c"), r"a $\rightarrow$ b $\leq$ c")
         self.assertEqual(content.inline("α and Ω"), r"$\alpha$ and $\Omega$")

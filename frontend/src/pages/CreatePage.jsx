@@ -266,7 +266,7 @@ function GenerationNote({ config, configError }) {
   let text;
   if (configError) text = `The server could not be reached: ${configError}`;
   else if (!config) text = 'Checking the server configuration...';
-  else if (!config.generate) text = 'Generation is off. Set GEMINI_API_KEY in the server .env file.';
+  else if (!config.generate) text = 'Generation is off. Set GEMINI_API_KEY or GROQ_API_KEY in the server .env file.';
   else text = `Model: ${config.model}. Content is AI-generated, so check facts before presenting.`;
   return <p className={hint}>{text}</p>;
 }
