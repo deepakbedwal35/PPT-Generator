@@ -18,7 +18,9 @@ Content shape (all text is plain text; **double asterisks** mark bold and $...$ 
           {"type": "table", "header": [str], "rows": [[str]]},
           {"type": "equation", "latex": str}
         ],
-        "image": {"name": "img3", "query": str} | null,
+        "image": {"name": "img3", "query": str, "credit": str} | null,
+                 # query: what the picture shows (a search phrase or a diagram description);
+                 # credit: author and license, printed small under the picture ("" for none)
         "source": str   # e.g. "pp. 3–5", shown as a small source line
       }]
     }
@@ -46,6 +48,7 @@ LIMITS = {
     "equation": 500,
     "field": 300,
     "presenters": 1000,
+    "credit": 120,
 }
 BLOCK_TYPES = ("bullets", "numbered", "text", "box", "table", "equation")
 BOX_STYLES = {"definition": "block", "example": "exampleblock", "alert": "alertblock"}
@@ -122,7 +125,11 @@ def normalize_slide(slide: object) -> dict:
     blocks = [b for b in (normalize_block(b) for b in slide.get("blocks") or [] if isinstance(slide.get("blocks"), list)) if b]
     image = slide.get("image")
     if isinstance(image, dict) and isinstance(image.get("name"), str) and _IMAGE_NAME.match(image["name"]):
-        image = {"name": image["name"], "query": _text(image.get("query"), LIMITS["field"])}
+        image = {
+            "name": image["name"],
+            "query": _text(image.get("query"), LIMITS["field"]),
+            "credit": _text(image.get("credit"), LIMITS["credit"]),
+        }
     else:
         image = None
     return {
@@ -494,6 +501,8 @@ def render_slide(slide: dict) -> str:
             "\\centering",
             f"% image: {_image_query(slide['image']['query'] or slide['title'])}",
             f"\\includegraphics[width=\\textwidth,height=0.7\\textheight,keepaspectratio]{{{slide['image']['name']}}}",
+            *([f"\\par\\vspace{{2pt}}{{\\fontsize{{5}}{{6}}\\selectfont\\color{{gray}} {latex_escape(slide['image']['credit'])}\\par}}"]
+              if slide["image"].get("credit") else []),
             "\\end{columns}",
         ])
     frame = f"\\begin{{frame}}[t]{{{inline(slide['title'])}}}\n{body}\n\\end{{frame}}"
@@ -516,7 +525,9 @@ def _title_block(content: dict) -> list[str]:
     lines = [rf"\title[{latex_escape(short_title(content['title']))}]{{{title}}}"]
     if content["subtitle"]:
         lines.append(rf"\subtitle{{{inline(content['subtitle'])}}}")
-    presenters = [p for p in page["presenters"].split("\n") if p]
+    # A name made only of characters pdflatex cannot print renders as nothing; an empty line between
+    # \\ breaks stops compilation ("There's no line here to end"), so such names are left out.
+    presenters = [p for p in page["presenters"].split("\n") if p and inline(p).strip()]
     if presenters:
         short = presenters[0][:40] + (" et al." if len(presenters) > 1 else "")
         names = LINE_BREAK.join(inline(p) for p in presenters)
@@ -533,6 +544,7 @@ def _title_block(content: dict) -> list[str]:
         institute.append(place)
     if page["basedOn"]:
         institute.append("Based on: " + inline(page["basedOn"]))
+    institute = [line for line in institute if line.strip() and line.strip() != "Guide:"]
     if institute:
         lines.append(rf"\institute[]{{{LINE_BREAK.join(institute)}}}")
     lines.append(rf"\date{{{inline(page['date'])}}}")

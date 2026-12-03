@@ -205,5 +205,6 @@
  "deckTitle": "Foundations of Machine Learning",
  "pptxBytes": 3231776,
  "analyseSeconds": 14.6,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

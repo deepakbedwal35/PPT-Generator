@@ -96,6 +96,50 @@ export function imageSource(images, name) {
   return `data:${type};base64,${images[file]}`;
 }
 
+// A picture name (img1 ... img999) not used by any slide or stored picture.
+export function nextImageName(content, images) {
+  const taken = new Set(Object.keys(images).map(key => key.replace(/\.[^.]+$/, '')));
+  for (const slide of content?.slides || []) if (slide.image) taken.add(slide.image.name);
+  for (let n = 1; n < 1000; n += 1) if (!taken.has(`img${n}`)) return `img${n}`;
+  throw new Error('This deck has too many pictures.');
+}
+
+// Only the stored pictures that some slide still shows.
+export function usedImages(content, images) {
+  const names = new Set((content?.slides || []).filter(slide => slide.image).map(slide => slide.image.name));
+  return Object.fromEntries(Object.entries(images).filter(([key]) => names.has(key.replace(/\.[^.]+$/, ''))));
+}
+
+const MAX_SIDE = 1600;
+
+// Read an uploaded picture, scaled down to at most 1600px on its longer side, as base64 PNG or JPEG.
+export function readPicture(file) {
+  return new Promise((resolve, reject) => {
+    if (!['image/png', 'image/jpeg'].includes(file.type)) {
+      reject(new Error('Choose a PNG or JPEG picture.'));
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const png = file.type === 'image/png';
+      const data = canvas.toDataURL(png ? 'image/png' : 'image/jpeg', 0.9);
+      resolve({ image: data.split(',', 2)[1], ext: png ? 'png' : 'jpg' });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error(`Could not read ${file.name} as a picture.`));
+    };
+    img.src = url;
+  });
+}
+
 export function slideLabel(content, index) {
   if (index === 0) return 'Title slide';
   return content.slides[index - 1]?.title || 'Untitled slide';

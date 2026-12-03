@@ -12,8 +12,8 @@
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize items}[circle]
 \setbeamerfont{frametitle}{size=\large}
-\title[Wind Turbine Engineering]{Wind Turbine Engineering: An Illustrated Primer}
-\subtitle{Core principles of rotor mechanics, power generation, and grid integration}
+\title[Wind Turbine Engineering]{Wind Turbine Engineering: Mechanics, Power, and Grid Integration}
+\subtitle{An engineering analysis of modern utility-scale wind turbine systems based on technical primers}
 \author{}
 \institute[]{Based on: figure\_heavy.pdf}
 \date{}
@@ -24,30 +24,32 @@
   \titlepage
 \end{frame}
 
-\begin{frame}[t,shrink=1]{Presentation Agenda}
+\begin{frame}[t,shrink=1]{Agenda}
 \begin{enumerate}
-  \item Examine rotor design and \textbf{tower construction} principles for modern utility-scale turbines.
-  \item Analyze the \textbf{power curve} relationship with wind speed, cut-in, rated, and cut-out thresholds.
-  \item Compare conventional geared \textbf{drivetrains} with direct-drive permanent-magnet generator systems.
-  \item Review \textbf{aerodynamic efficiency} limits defined by Betz momentum theory and real rotor performance.
-  \item Explore \textbf{wind farm layout} strategies to mitigate wake losses and optimize turbine spacing.
-  \item Understand electrical \textbf{grid connection}, voltage step-up, and power electronics integration.
+  \item Review rotor design and tower structural considerations for utility-scale turbines.
+  \item Analyze the power curve relationship with wind speed, cut-in, rated, and cut-out thresholds.
+  \item Examine nacelle drivetrain configurations, comparing gearbox systems and direct-drive generators.
+  \item Understand aerodynamic limits using momentum theory and the \textbf{Betz limit}.
+  \item Investigate wind farm layout strategies, wake losses, and wake steering mitigation.
+  \item Explore grid connection infrastructure, voltage step-ups, and power electronics services.
 \end{enumerate}
 \end{frame}
 
-\begin{frame}[t,shrink=1]{Rotor and Tower Construction}
+\begin{frame}[t,shrink=1]{Rotor and Tower Mechanics}
 \begin{columns}[T]
 \column{0.6\textwidth}
+  \small
 \begin{itemize}
-  \item Modern utility-scale turbines predominantly utilize a \textbf{three-blade horizontal-axis} rotor configuration.
+  \item Modern utility-scale wind turbines almost universally utilize a \textbf{three-blade horizontal-axis rotor} configuration.
   \begin{itemize}
-    \item Figure 1: Three-blade horizontal-axis rotor mounted on a tubular tower.
+    \item Three-blade horizontal-axis rotor mounted on a tubular tower.
   \end{itemize}
-  \item Three blades offer an optimal balance between \textbf{aerodynamic efficiency}, cost, and smooth rotational dynamics.
-  \item Blades for large offshore machines exceed \textbf{100 metres} and use glass- or carbon-fibre reinforced epoxy.
-  \item Taller towers elevate the rotor into faster, less turbulent wind to increase \textbf{annual energy yield}.
+  \item Three blades provide an optimal aerodynamic efficiency, cost, and smooth rotation balance compared to wobbling two-blade rotors.
+  \item Blades for large offshore machines exceed \textbf{100 metres} in length and are constructed from glass- or carbon-fibre reinforced epoxy.
+  \item Taller towers lift the rotor into faster, less turbulent wind, directly raising the \textbf{annual energy yield} as wind speed grows with height.
 \end{itemize}
 \column{0.36\textwidth}
+  \small
 \centering
 % image: Figure 1 Three-blade horizontal-axis rotor mounted on a tubular tower
 \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{img3}
@@ -55,21 +57,21 @@
   \par\vfill{\tiny\color{gray} Source: p. 1}
 \end{frame}
 
-\begin{frame}[t,shrink=1]{Turbine Power Curve and Wind Speeds}
+\begin{frame}[t,shrink=1]{The Turbine Power Curve}
 \begin{columns}[T]
 \column{0.6\textwidth}
-  \small
+  \footnotesize
 \begin{itemize}
-  \item Generation begins at the \textbf{cut-in speed} of approximately $3\,\text{m/s}$.
-  \item Power scales roughly with the \textbf{cube of wind speed} between cut-in and rated speed around $12\,\text{m/s}$.
-  \begin{itemize}
-    \item Kinetic power of the air stream is defined as $P = \frac{1}{2}\rho A v^3$.
-  \end{itemize}
-  \item Blades are actively pitched above \textbf{rated speed} to maintain a constant electrical output.
-  \item Rotors are brought to a complete stop at the \textbf{cut-out speed} of about $25\,\text{m/s}$ to protect the structure.
+  \item The power curve plots electrical output against hub-height wind speed across distinct operational zones.
+  \item Below the \textbf{cut-in speed} of about $3\,\text{m/s}$, the turbine does not generate electricity.
+  \item Between cut-in and \textbf{rated speed} around $12\,\text{m/s}$, power rises roughly with the cube of wind speed based on kinetic power $P = \frac{1}{2} \rho A v^3$.
+  \item Above rated speed, blades are pitched to hold constant output until the \textbf{cut-out speed} of about $25\,\text{m/s}$ stops the rotor.
 \end{itemize}
+\begin{block}{Operational Parameters}
+Power $P = \frac{1}{2} \rho A v^3$; operational thresholds at $3\,\text{m/s}$, $12\,\text{m/s}$, and $25\,\text{m/s}$.
+\end{block}
 \column{0.36\textwidth}
-  \small
+  \footnotesize
 \centering
 % image: Figure 2 Typical power curve with cut-in rated and cut-out wind speeds
 \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{img4}
@@ -77,21 +79,21 @@
   \par\vfill{\tiny\color{gray} Source: p. 2}
 \end{frame}
 
-\begin{frame}[t,shrink=1]{Inside the Nacelle Drivetrain}
+\begin{frame}[t,shrink=1]{Inside the Nacelle: Drivetrain Options}
 \begin{columns}[T]
 \column{0.6\textwidth}
-  \small
+  \footnotesize
 \begin{itemize}
-  \item The slow \textbf{main shaft} operates at $10$ to $20\,\text{rpm}$ inside the nacelle housing.
-  \begin{itemize}
-    \item Figure 3: Drivetrain inside the nacelle: main shaft, gearbox, generator and brake.
-  \end{itemize}
-  \item A \textbf{gearbox} raises shaft speed to approximately $1500\,\text{rpm}$ for conventional induction generators.
-  \item Direct-drive alternatives eliminate the gearbox in favor of large \textbf{permanent-magnet generators} to reduce maintenance.
-  \item A \textbf{mechanical brake} and blade pitch system work in tandem to safely halt rotor movement.
+  \item The nacelle houses the primary drivetrain, converting low-speed rotor rotation into high-speed generator input.
+  \item Traditional designs use a slow \textbf{main shaft} ($10-20\,\text{rpm}$) driving a gearbox that raises speed to about $1500\,\text{rpm}$ for an induction generator.
+  \item \textbf{Direct-drive} designs eliminate the gearbox entirely, using a large permanent-magnet generator instead.
+  \item Direct-drive trades higher initial magnet cost for fewer moving parts and reduced maintenance, which is critical for \textbf{offshore applications}.
 \end{itemize}
+\begin{exampleblock}{Core Components}
+Includes main shaft, gearbox, generator, mechanical brake, and blade pitch system.
+\end{exampleblock}
 \column{0.36\textwidth}
-  \small
+  \footnotesize
 \centering
 % image: Figure 3 Drivetrain inside the nacelle main shaft gearbox generator and brak
 \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{img5}
@@ -102,18 +104,16 @@
 \begin{frame}[t,shrink=1]{Aerodynamic Efficiency and the Betz Limit}
 \begin{columns}[T]
 \column{0.6\textwidth}
-  \small
+  \footnotesize
 \begin{itemize}
-  \item Turbines cannot extract all wind kinetic energy because air must retain \textbf{momentum} to exit the rotor plane.
-  \begin{itemize}
-    \item Figure 4: Power coefficient versus axial induction factor, peaking at the Betz limit.
-  \end{itemize}
-  \item Momentum theory expresses the power coefficient as $C_p = 4a(1-a)^2$ using the \textbf{axial induction factor} $a$.
-  \item The theoretical maximum efficiency is $16/27$, or approximately \textbf{$59.3\%$}, achieved at a factor of $a = 1/3$.
-  \item Real rotors achieve a $C_p$ between $0.45$ and \textbf{$0.50$} due to blade drag, tip losses, and wake rotation.
+  \item No turbine can extract 100 percent of the wind's kinetic energy because air must retain velocity to exit the rotor disc.
+  \item Momentum theory defines the \textbf{power coefficient} $C_p = 4a(1 - a)^2$, where $a$ represents the axial induction factor.
+  \item The theoretical maximum efficiency is $16/27$ or approximately \textbf{$59.3\%$}, occurring at $a = 1/3$, known as the Betz limit.
+  \item Real-world rotors achieve a $C_p$ of $0.45$ to $0.50$ due to blade drag, tip losses, and wake rotation.
 \end{itemize}
+\[ C_p = 4a(1 - a)^2 \quad \text{(Max: } \frac{16}{27} \approx 59.3\% \text{ at } a = \frac{1}{3}\text{)} \]
 \column{0.36\textwidth}
-  \small
+  \footnotesize
 \centering
 % image: Figure 4 Power coefficient versus axial induction factor peaking at the Betz l
 \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{img6}
@@ -124,18 +124,18 @@
 \begin{frame}[t,shrink=1]{Wind Farm Layout and Wake Management}
 \begin{columns}[T]
 \column{0.6\textwidth}
-  \small
+  \footnotesize
 \begin{itemize}
-  \item Downstream \textbf{wakes} from upstream rotors create slower and more turbulent wind conditions, causing significant shadowing effects.
-  \begin{itemize}
-    \item Figure 5: Wind farm layout with turbines spaced in rows across the prevailing wind.
-  \end{itemize}
-  \item Turbines are typically spaced 5 to 10 rotor diameters apart along the prevailing wind direction and 3 to 5 across it.
-  \item Wake effects account for approximately \textbf{10 percent} of potential output losses in large offshore wind installations.
-  \item \textbf{Wake steering} techniques use intentional upstream yawing to deflect wakes away from downstream machines.
+  \item Turbines in a wind farm shade each other, creating a slower and more turbulent \textbf{wake} downwind from every rotor.
+  \item To limit wake losses, turbines are spaced \textbf{5 to 10 rotor diameters} in-line and \textbf{3 to 5 diameters} cross-wind.
+  \item Even with optimal spacing, wake effects account for roughly \textbf{10 percent} of potential output losses in large offshore farms.
+  \item \textbf{Wake steering} techniques intentionally yaw upstream turbines slightly to deflect wakes away from downstream machines.
 \end{itemize}
+\begin{block}{Layout Strategy}
+Optimizing spatial arrangement and utilizing active wake steering minimizes downstream velocity deficits and turbulence intensity.
+\end{block}
 \column{0.36\textwidth}
-  \small
+  \footnotesize
 \centering
 % image: Figure 5 Wind farm layout with turbines spaced in rows across the prevailing wi
 \includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{img7}
@@ -145,14 +145,14 @@
 
 \begin{frame}[t,shrink=1]{Grid Connection and Power Integration}
 \begin{itemize}
-  \item Individual turbine outputs step up to a medium-voltage collector system, commonly rated at \textbf{33 kV}.
-  \item Substations further elevate voltage levels to match primary \textbf{transmission grid} requirements.
-  \begin{itemize}
-    \item Figure 6: Grid connection through a substation, with optional battery storage.
-  \end{itemize}
-  \item Grid operators integrate forecasting, energy reserves, and battery storage to balance variable \textbf{wind supply}.
-  \item Advanced power electronics provide vital grid services including \textbf{reactive power support} and \textbf{fault ride-through}.
+  \item Each turbine output is stepped up to a medium-voltage collector system, commonly \textbf{33 kV}, before reaching a transmission substation.
+  \item Grid operators combine advanced \textbf{forecasting}, spinning reserves, and \textbf{battery storage} to balance variable wind supply with fluctuating demand.
+  \item \textbf{Power electronics} embedded in modern turbines deliver essential grid services including reactive power support and fault ride-through capabilities.
+  \item Substation infrastructure completes the transmission pathway from localized multi-turbine arrays to regional electrical grids.
 \end{itemize}
+\begin{alertblock}{Integration Summary}
+Reliable integration requires robust 33 kV collector networks, power electronics for stability, and energy storage to manage intermittency.
+\end{alertblock}
 \end{frame}
 
 \end{document}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.23)  3 DEC 2026 01:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.23)  3 DEC 2026 03:01
 entering extended mode
  file:line:error style messages enabled.
  %&-line parsing enabled.
@@ -957,95 +957,221 @@ r/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] [2
 
 ]
 LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
-47.
+57.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 4
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5
 7.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-47.
+57.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-47.
+57.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 47.
+(Font)              <9> on input line 57.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 47.
+(Font)              <6> on input line 57.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 47.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 47.
+(Font)              <5> on input line 57.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 57.
 
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 47.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 57.
 
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.95> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 47.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 47.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 57.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 47.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 57.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 57.
+<img3.jpg, id=62, 963.6pt x 642.4pt>
+File: img3.jpg Graphic file (type jpg)
+<use img3.jpg>
+Package pdftex.def Info: img3.jpg  used on input line 57.
+(pdftex.def)             Requested size: 157.84027pt x 105.22685pt.
  [3
 
-{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
+{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc} <./i
+mg3.jpg>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 69.
+(Font)              <10> on input line 78.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 69.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <9> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 69.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 69.
-<img4.png, id=83, 331.2375pt x 213.79875pt>
+(Font)              <7> on input line 78.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 78.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 78.
+<img4.png, id=85, 250.9375pt x 334.24875pt>
 File: img4.png Graphic file (type png)
 <use img4.png>
-Package pdftex.def Info: img4.png  used on input line 69.
-(pdftex.def)             Requested size: 157.84991pt x 101.88495pt.
+Package pdftex.def Info: img4.png  used on input line 78.
+(pdftex.def)             Requested size: 122.10274pt x 162.64087pt.
  [4
 
  <./img4.png (PNG copy)>]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 82.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 82.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 82.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 82.
+<img5.jpg, id=106, 963.6pt x 719.68875pt>
+File: img5.jpg Graphic file (type jpg)
+<use img5.jpg>
+Package pdftex.def Info: img5.jpg  used on input line 100.
+(pdftex.def)             Requested size: 157.84027pt x 117.88695pt.
  [5
 
-] [6
+ <./img5.jpg>]
+<img6.png, id=126, 250.9375pt x 404.51125pt>
+File: img6.png Graphic file (type png)
+<use img6.png>
+Package pdftex.def Info: img6.png  used on input line 122.
+(pdftex.def)             Requested size: 100.89395pt x 162.64107pt.
+ [6
 
-] [7
+ <./img6.png (PNG copy)>]
+<img7.jpg, id=146, 963.6pt x 829.0975pt>
+File: img7.jpg Graphic file (type jpg)
+<use img7.jpg>
+Package pdftex.def Info: img7.jpg  used on input line 148.
+(pdftex.def)             Requested size: 157.84027pt x 135.80841pt.
 
-] [8
 
-] [9
+Class beamer Warning: Frame text is shrunk by a factor of 6.86646 percent inste
+ad of 1 percent on input line 148.
 
-] [10
+[7
 
-] [11
+ <./img7.jpg>]
+Underfull \hbox (badness 10000) in paragraph at lines 174--174
+[]\T1/lmss/bx/n/9 Architectural Fo-
+ []
 
-] [12
+
+Underfull \hbox (badness 10000) in paragraph at lines 174--174
+[]\T1/lmss/bx/n/9 Key Struc-tural
+ []
+
+
+Underfull \hbox (badness 3758) in paragraph at lines 174--174
+\T1/lmss/m/n/9 to com-bat Cathar
+ []
+
+
+Underfull \hbox (badness 5862) in paragraph at lines 174--174
+\T1/lmss/m/n/9 in-ter-nal but-tresses,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 174--174
+[]\T1/lmss/m/n/9 Restricted ex-te-rior
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 174--174
+[]\T1/lmss/m/n/9 Wide foot-prints
+ []
+
+
+Overfull \hbox (9.6932pt too wide) in paragraph at lines 174--174
+[][] 
+ []
+
+<img8.png, id=155, 250.9375pt x 334.24875pt>
+File: img8.png Graphic file (type png)
+<use img8.png>
+Package pdftex.def Info: img8.png  used on input line 174.
+(pdftex.def)             Requested size: 122.10274pt x 162.64087pt.
+
+Class beamer Warning: Frame text is shrunk by a factor of 9.40552 percent inste
+ad of 1 percent on input line 174.
+
+[8
+
+ <./img8.png (PNG copy)>]
+<img9.jpg, id=175, 963.6pt x 1427.3325pt>
+File: img9.jpg Graphic file (type jpg)
+<use img9.jpg>
+Package pdftex.def Info: img9.jpg  used on input line 202.
+(pdftex.def)             Requested size: 109.78978pt x 162.62611pt.
+
+
+Class beamer Warning: Frame text is shrunk by a factor of 19.30847 percent inst
+ead of 1 percent on input line 202.
+
+[9
+
+ <./img9.jpg>]
+Underfull \hbox (badness 2635) in paragraph at lines 227--227
+\T1/lmss/m/n/9 in-ter-nal walls cov-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 227--227
+[]\T1/lmss/m/n/9 Scarcity of lo-cal
+ []
+
+
+Underfull \hbox (badness 7326) in paragraph at lines 227--227
+\T1/lmss/m/n/9 stone in north-ern
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 227--227
+\T1/lmss/m/n/9 com-bined with
+ []
+
+
+Underfull \hbox (badness 1675) in paragraph at lines 227--227
+\T1/lmss/m/n/9 re-li-gious brick ma-
+ []
+
+
+Overfull \hbox (9.6932pt too wide) in paragraph at lines 227--227
+[][][][]  
+ []
+
+<img10.png, id=192, 250.9375pt x 403.5075pt>
+File: img10.png Graphic file (type png)
+<use img10.png>
+Package pdftex.def Info: img10.png  used on input line 227.
+(pdftex.def)             Requested size: 101.14284pt x 162.6377pt.
+[10
+
+ <./img10.png (PNG copy)>]
+<img11.jpg, id=210, 963.6pt x 621.32124pt>
+File: img11.jpg Graphic file (type jpg)
+<use img11.jpg>
+Package pdftex.def Info: img11.jpg  used on input line 255.
+(pdftex.def)             Requested size: 157.84027pt x 101.7741pt.
+
+
+Class beamer Warning: Frame text is shrunk by a factor of 15.1886 percent inste
+ad of 1 percent on input line 255.
+
+[11
+
+ <./img11.jpg>]
+
+Class beamer Warning: Frame text is shrunk by a factor of 22.44873 percent inst
+ead of 1 percent on input line 280.
+
+[12
 
 ]
 \tf@nav=\write6
@@ -1066,13 +1192,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 22193 strings out of 469006
- 430310 string characters out of 5454812
- 799744 words of memory out of 5000000
- 50393 multiletter control sequences out of 15000+600000
- 711552 words of font info for 99 fonts, out of 8000000 for 9000
+ 22295 strings out of 469006
+ 432395 string characters out of 5454812
+ 803819 words of memory out of 5000000
+ 50497 multiletter control sequences out of 15000+600000
+ 695598 words of font info for 86 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 101i,16n,107p,401b,819s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 101i,16n,107p,401b,877s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmss10.pfb></u
 sr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmss12.pfb></usr/lo
 cal/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmss8.pfb></usr/local/te
@@ -1080,10 +1206,10 @@ xlive/2026basic/texmf-dist/fonts/type1/public/lm/lmss9.pfb></usr/local/texlive/
 2026basic/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb></usr/local/texlive/202
 6basic/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2026basi
 c/texmf-dist/fonts/type1/public/lm/lmsy9.pfb>
-Output written on main.pdf (12 pages, 293280 bytes).
+Output written on main.pdf (12 pages, 2393867 bytes).
 PDF statistics:
- 201 PDF objects out of 1000 (max. 8388607)
- 125 compressed objects within 2 object streams
+ 275 PDF objects out of 1000 (max. 8388607)
+ 157 compressed objects within 2 object streams
  25 named destinations out of 1000 (max. 500000)
- 204 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 448 words of extra memory for PDF output out of 10000 (max. 10000000)
 

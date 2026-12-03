@@ -71,5 +71,6 @@
  "deckTitle": "Mastering Binary Search: Algorithm, Mechanics, and Implementation",
  "pptxBytes": 263089,
  "analyseSeconds": 2.8,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

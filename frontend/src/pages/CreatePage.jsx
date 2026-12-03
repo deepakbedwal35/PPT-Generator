@@ -14,7 +14,6 @@ export default function CreatePage() {
   const { config, configError, busy, themeId, chooseTheme, generate, report } = useDeck();
   const navigate = useNavigate();
   const [brief, setBrief] = useState('');
-  const [slideCount, setSlideCount] = useState(10);
   const [includeImages, setIncludeImages] = useState(false);
   const [sourceKind, setSourceKind] = useState('none');
   const [sourceFile, setSourceFile] = useState(null);
@@ -23,11 +22,9 @@ export default function CreatePage() {
   const [titlePage, setTitlePage] = useState(() => ({
     title: '', subtitle: '', presenters: '', course: '', guide: '', department: '', institution: '', date: today(),
   }));
-  const ids = { brief: useId(), count: useId(), pdf: useId(), text: useId(), images: useId() };
+  const ids = { brief: useId(), pdf: useId(), text: useId(), images: useId() };
 
   const canGenerate = Boolean(config?.generate) && !busy;
-  const minSlides = config?.minSlides ?? 3;
-  const maxSlides = config?.maxSlides ?? 100;
   const maxSource = config?.maxSourcePdf ?? 30 * MB;
   const maxText = config?.maxSourceText ?? 1_000_000;
   const pdfSupported = config ? config.sourcePdf !== false : true;
@@ -52,7 +49,6 @@ export default function CreatePage() {
     if (!canGenerate) return;
     const ok = await generate({
       brief,
-      slideCount,
       includeImages,
       sourceFile: sourceKind === 'pdf' ? sourceFile : null,
       sourceText: sourceKind === 'text' ? sourceText.trim() : '',
@@ -167,22 +163,7 @@ export default function CreatePage() {
               )}
             </fieldset>
 
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label htmlFor={ids.count} className={label}>Number of slides</label>
-                <input
-                  id={ids.count}
-                  type="number"
-                  min={minSlides}
-                  max={maxSlides}
-                  required
-                  value={slideCount}
-                  onChange={event => setSlideCount(event.target.valueAsNumber)}
-                  disabled={busy}
-                  className={`${input} max-w-32`}
-                />
-                <p className={hint}>{minSlides} to {maxSlides}, including the title slide.</p>
-              </div>
+            <div>
               <div>
                 <span className={label}>Pictures</span>
                 <label htmlFor={ids.images} className="mt-3 flex items-start gap-2 text-sm text-ink">

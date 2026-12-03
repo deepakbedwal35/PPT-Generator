@@ -12,7 +12,7 @@ import { useDeck } from '../state/DeckContext.jsx';
 export default function EditPage() {
   const {
     config, content, setContent, dirty, busy, images, deck, themeId, chooseTheme, applyContent, loadExample,
-    latexMode, discardLatexEdits, outdated,
+    latexMode, discardLatexEdits, outdated, setSlideImage,
   } = useDeck();
   const [index, setIndex] = useState(0); // 0 is the title slide; n is content.slides[n - 1]
   const pickerId = useId();
@@ -65,8 +65,8 @@ export default function EditPage() {
   return (
     <>
       <PageHeader title="Edit slides">
-        Change the words on any slide. Layout, fonts and spacing are handled for you, and the theme applies to
-        every slide.
+        Change the words and pictures on any slide. Layout, fonts and spacing are handled for you, and the theme
+        applies to every slide.
       </PageHeader>
 
       {latexMode === 'custom' && (
@@ -160,10 +160,14 @@ export default function EditPage() {
                 <code className="font-mono">$x^2$</code> for math, <code className="font-mono">\$</code> for a dollar sign.
               </p>
               <SlideEditor
+                key={current}
                 slide={content.slides[slideIndex]}
                 onChange={slide => setContent(updateSlide(content, slideIndex, () => slide))}
                 images={images}
                 disabled={busy}
+                deckTitle={content.title}
+                config={config}
+                onPickImage={picked => setSlideImage(slideIndex, picked)}
               />
             </>
           )}

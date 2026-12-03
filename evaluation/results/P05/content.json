@@ -1,0 +1,344 @@
+{
+ "title": "Foundations of Probability: Law of Large Numbers and Central Limit Theorem",
+ "subtitle": "Mathematical principles governing random sums, averages, and asymptotic normality",
+ "titlePage": {
+  "presenters": "",
+  "course": "",
+  "guide": "",
+  "department": "",
+  "institution": "",
+  "date": "",
+  "basedOn": "grinstead_probability.pdf"
+ },
+ "slides": [
+  {
+   "title": "Agenda: Foundations of Probability Limits",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "Reviewing the frequency interpretation of probability and long-run empirical stability.",
+       "children": []
+      },
+      {
+       "text": "Establishing the **Chebyshev Inequality** for discrete and continuous random variables.",
+       "children": []
+      },
+      {
+       "text": "Proving the **Weak Law of Large Numbers** for independent trials processes.",
+       "children": []
+      },
+      {
+       "text": "Analyzing the **Central Limit Theorem** for binomial distributions and general sums.",
+       "children": []
+      },
+      {
+       "text": "Exploring continuous variable extensions and practical statistical applications.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": ""
+  },
+  {
+   "title": "Frequency Interpretation and the Law of Averages",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Probability can be viewed intuitively as the long-run frequency with which an outcome occurs over repeated trials.",
+       "children": []
+      },
+      {
+       "text": "James Bernoulli first proved the Law of Large Numbers in his 1713 work **Ars Conjectandi**.",
+       "children": []
+      },
+      {
+       "text": "The **Strong Law of Large Numbers** states that the proportion of 1s in an infinite binary sequence tends to $1/2$ with probability $1$.",
+       "children": [
+        "Strong Law of Large Numbers: $P(\\lim (S_n/n) = p) = 1$ for Bernoulli trials with success probability $p$."
+       ]
+      },
+      {
+       "text": "Independent trials processes form the foundation of classical probability theory and statistical modeling.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 313, 318"
+  },
+  {
+   "title": "The Chebyshev Inequality",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Let $X$ be a discrete random variable with expected value $\\mu$ and variance $\\sigma^2$, and let $\\epsilon$ be a positive real number.",
+       "children": []
+      },
+      {
+       "text": "The **Chebyshev Inequality** states that $P(|X - \\mu| \\geq \\epsilon)$ is less than or equal to $V(X) / \\epsilon^2$.",
+       "children": []
+      },
+      {
+       "text": "For any random variable, the probability of a deviation from the mean of more than $k$ standard deviations is at most $1/k^2$.",
+       "children": [
+        "$P(|X - \\mu| \\geq k\\sigma) \\leq 1 / k^2$; for $k = 5$, the probability of deviation is at most $0.04$."
+       ]
+      },
+      {
+       "text": "Although crude for specific distributions, the inequality applies universally and enables proof of the Law of Large Numbers.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 314, 324"
+  },
+  {
+   "title": "Weak Law of Large Numbers for Discrete Variables",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Let $X_1, X_2, \\dots, X_n$ be an independent trials process with finite expected value $\\mu$ and finite variance $\\sigma^2$.",
+       "children": []
+      },
+      {
+       "text": "Let $S_n = X_1 + X_2 + \\dots + X_n$ represent the sum of the random variables in the process.",
+       "children": []
+      },
+      {
+       "text": "Applying **Chebyshev's inequality** to $S_n/n$ yields a variance of $\\sigma^2 / n$.",
+       "children": [
+        "$V(S_n/n) = \\sigma^2 / n$; as $n \\rightarrow \\infty$, $P(|S_n/n - \\mu| < \\epsilon) \\rightarrow 1$."
+       ]
+      },
+      {
+       "text": "As $n$ approaches infinity, the probability $P(|S_n/n - \\mu| \\geq \\epsilon)$ tends to $0$ for any positive $\\epsilon$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 315, 324"
+  },
+  {
+   "title": "Bernoulli Trials and Empirical Coin Tossing",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Coin Tossing Simulation",
+     "text": "For 100 coin tosses, the distribution of heads concentrates tightly around the expected value of 50. As $n$ grows, the empirical proportion concentrates within $(.45, .55)$."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "For **Bernoulli trials** with success probability $p$, let $X_j$ equal $1$ for success and $0$ for failure.",
+       "children": []
+      },
+      {
+       "text": "$S_n$ represents the total number of successes in $n$ trials, making $S_n/n$ the sample proportion.",
+       "children": []
+      },
+      {
+       "text": "The Law of Large Numbers guarantees that the proportion of successes converges in probability to $p$ as $n$ increases.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 269, 316"
+  },
+  {
+   "title": "Law of Large Numbers for Continuous Variables",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Continuous random variables with density function $f$, finite mean $\\mu$, and finite variance $\\sigma^2$ follow an analogous law.",
+       "children": []
+      },
+      {
+       "text": "The continuous Chebyshev inequality states $P(|X - \\mu| \\geq \\epsilon) \\leq \\frac{\\sigma^2}{\\epsilon^2}$ for any positive $\\epsilon > 0$.",
+       "children": []
+      },
+      {
+       "text": "The Law of Large Numbers requires a **finite variance**; if $\\sigma^2$ is infinite, the theorem may fail entirely.",
+       "children": []
+      },
+      {
+       "text": "The **Cauchy density** has undefined expected value and variance, causing the sample average distribution to remain unchanged as $n$ increases.",
+       "children": [
+        "Cauchy density function: $f_{A_n}(x) = \\frac{1}{\\pi(1 + x^2)}$",
+        "The distribution does not contract with $n$"
+       ]
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 324, 328"
+  },
+  {
+   "title": "Introduction to the Central Limit Theorem",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The **Central Limit Theorem** states that the distribution of the sum of independent random variables is well-approximated by a normal density.",
+       "children": []
+      },
+      {
+       "text": "The standard normal density function is given by $\\varphi(x) = \\frac{1}{\\sqrt{2\\pi}} e^{-x^2 / 2}$ with total area under the curve equal to $1$.",
+       "children": []
+      },
+      {
+       "text": "The theorem applies when independent random variables each contribute a small amount to the total sum.",
+       "children": []
+      },
+      {
+       "text": "Unlike the Law of Large Numbers, the Central Limit Theorem provides detailed information about the **shape** of the standardized distribution.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 333, 358"
+  },
+  {
+   "title": "Central Limit Theorem for Binomial Distributions",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Let $S_n$ be the number of successes in $n$ Bernoulli trials with success probability $p$ and $q = 1 - p$.",
+       "children": []
+      },
+      {
+       "text": "Individual binomial probabilities tend to $0$ as $n$ tends to infinity, necessitating **interval probability calculations**.",
+       "children": []
+      },
+      {
+       "text": "The standardized sum is defined as $S_n^* = \\frac{S_n - np}{\\sqrt{npq}}$, which always has expected value $0$ and variance $1$.",
+       "children": []
+      },
+      {
+       "text": "Theorem 9.2 states that the limit of the standardized binomial distribution approaches the standard normal integral as $n$ approaches infinity.",
+       "children": [
+        "$\\lim_{n \\to \\infty} P\\left(a \\leq \\frac{S_n - np}{\\sqrt{npq}} \\leq b\\right) = \\int_a^b \\varphi(x)\\,dx$"
+       ]
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 241, 338"
+  },
+  {
+   "title": "Discrete Independent Trials and General Sums",
+   "blocks": [
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Example 9.5: Rolling a Die 420 Times",
+     "text": "For 420 rolls of a die, each $X_j$ has expected value $\\mu = 7/2$ and variance $\\sigma^2 = 35/12$. The expected sum $E(S_{420}) = 1470$ and standard deviation $\\sigma(S_{420}) = 35$. Normal approximation yields $P(1400 \\leq S_{420} \\leq 1550) \\approx NA(-2.01, 2.30) = .9670$."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The Central Limit Theorem extends to any independent trials process where individual trials have **finite variance**.",
+       "children": []
+      },
+      {
+       "text": "Theorem 9.4 formulates the general discrete sum limit using the standard normal density $\\varphi(x)$ and scaled parameters.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 269, 351"
+  },
+  {
+   "title": "Continuous Independent Trials and Density Functions",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Let $S_n$ be the sum of $n$ independent continuous random variables with common density function $p$, mean $\\mu$, and variance $\\sigma^2$.",
+       "children": []
+      },
+      {
+       "text": "The standardized sum is given by $S_n^* = \\frac{S_n - n\\mu}{\\sqrt{n}\\sigma}$, ensuring mean $0$ and variance $1$ for all $n$.",
+       "children": []
+      },
+      {
+       "text": "As demonstrated with exponential and uniform distributions, standardized sums converge to the **standard normal density** $\\varphi(x)$.",
+       "children": []
+      },
+      {
+       "text": "The **moment generating function** and characteristic functions provide rigorous tools to prove asymptotic normality via limits of $g_n^*(t) \\rightarrow e^{t^2/2}$.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": null,
+   "source": "pp. 407, 410"
+  },
+  {
+   "title": "Key Takeaways: LLM, CLT, and Practical Estimation",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The **Law of Large Numbers** guarantees the consistency of sample means, ensuring they converge to expected values under finite variance conditions.",
+       "children": []
+      },
+      {
+       "text": "The **Central Limit Theorem** establishes asymptotic normality for standardized sums, providing powerful approximations for independent trials processes.",
+       "children": []
+      },
+      {
+       "text": "Practical statistical estimation relies on using the sample variance $\\bar{\\sigma}^2$ to approximate $\\sigma^2$ for determining confidence levels.",
+       "children": []
+      },
+      {
+       "text": "Chebyshev's inequality provides a universal probability bound for any random variable, though the Central Limit Theorem generally yields tighter estimates.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Summary of Limit Theorems",
+     "text": "We rely on the Law of Large Numbers for estimating the variance, and the Central Limit Theorem for estimating the mean and determining confidence intervals."
+    }
+   ],
+   "image": null,
+   "source": ""
+  }
+ ]
+}

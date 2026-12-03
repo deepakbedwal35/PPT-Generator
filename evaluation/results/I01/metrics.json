@@ -7,40 +7,42 @@
  "images": {
   "requested": 7,
   "pdfFigures": 0,
+  "diagrams": 0,
   "web": 7,
-  "found": 7
+  "found": 7,
+  "credited": 7
  },
  "status": "ok",
- "generateSeconds": 17.1,
+ "generateSeconds": 21.7,
  "calls": [
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 797,
-   "output_tokens": 1636,
+   "prompt_tokens": 920,
+   "output_tokens": 1668,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 1644,
-   "output_tokens": 1110,
+   "prompt_tokens": 1632,
+   "output_tokens": 881,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 1754,
-   "output_tokens": 1287,
+   "prompt_tokens": 1744,
+   "output_tokens": 1311,
    "reason": null
   }
  ],
  "okCalls": 3,
- "promptTokens": 4195,
- "outputTokens": 4033,
+ "promptTokens": 4296,
+ "outputTokens": 3860,
  "modelsUsed": {
   "gemini-3.5-flash-lite": 3
  },
@@ -48,13 +50,7 @@
  "compiles": true,
  "pages": 10,
  "pagesMatch": true,
- "overfull": [
-  {
-   "kind": "hbox",
-   "pt": 11.81827,
-   "slide": 9
-  }
- ],
+ "overfull": [],
  "shrunkSlides": {},
  "smallFontSlides": [
   3,
@@ -66,29 +62,27 @@
   9
  ],
  "wordsPerSlide": [
-  61,
-  82,
-  87,
-  74,
+  52,
   80,
-  88,
-  90,
-  72,
-  80
+  84,
+  79,
+  80,
+  70,
+  68,
+  70,
+  86
  ],
- "avgWords": 79.3,
+ "avgWords": 74.3,
  "sparseSlides": [],
  "emptySlides": [],
  "denseSlides": [],
  "blockTypes": {
   "numbered": 1,
-  "bullets": 7,
-  "box": 2,
-  "table": 1,
-  "text": 1
+  "bullets": 8,
+  "box": 1
  },
  "math": {
-  "inline": 23,
+  "inline": 26,
   "inlineFallback": 0,
   "equations": 0,
   "equationFallback": 0,
@@ -96,12 +90,13 @@
  },
  "textbackslashInLatex": 0,
  "droppedCharsInTitle": 0,
+ "droppedLetterRatio": 0.0,
  "titlePage": {
   "title": "shown",
   "subtitle": "shown"
  },
- "deckTitle": "Worlds of the Solar System: A Comprehensive Tour",
- "pptxBytes": 2660392,
- "analyseSeconds": 7.2,
+ "deckTitle": "Tour of the Solar System: Worlds in Detail",
+ "pptxBytes": 2702181,
+ "analyseSeconds": 6.3,
  "verdict": "pass"
 }

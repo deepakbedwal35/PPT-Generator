@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from http import HTTPStatus
 import json
+import logging
 import os
 import re
 import threading
@@ -38,10 +39,12 @@ from deck_maker.content import (  # noqa: F401  (fit_frame, latex_escape and sho
     short_title,
 )
 from deck_maker.config import DEFAULT_MODEL, MAX_SLIDES, MIN_SLIDES
+from deck_maker import diagram as diagrams
 from deck_maker.exceptions import AppError
 
 BATCH_SIZE = 5
 MAX_PARALLEL_CALLS = 4
+MAX_DIAGRAMS = 3  # model-drawn diagrams per generated deck
 
 
 def count_frames(latex: str) -> int:
@@ -54,6 +57,8 @@ def validate_request(brief: object, slide_count: object) -> str:
     """Check the brief and slide count, returning the stripped brief."""
     if not isinstance(brief, str) or not brief.strip() or len(brief) > 4000:
         raise AppError(HTTPStatus.BAD_REQUEST, "Enter a presentation brief of 1 to 4,000 characters.")
+    if slide_count is None:
+        return brief.strip()  # the planner chooses the count
     if type(slide_count) is not int or not MIN_SLIDES <= slide_count <= MAX_SLIDES:
         raise AppError(HTTPStatus.BAD_REQUEST, f"Choose between {MIN_SLIDES} and {MAX_SLIDES} slides.")
     return brief.strip()
@@ -304,13 +309,15 @@ STEP 2 - Produce the plan as JSON with exactly this shape:
       "layout": "one of: agenda, concept, process, comparison, example, data, timeline, case_study, summary",
       "key_points": ["4 to 6 substantive points"],
       "detail": "Optional: a formula, worked example, short definition, or comparison data the slide should show",
-      "image": "2-4 word encyclopedia-style image search phrase naming the slide's concrete subject, or empty string"
+      "image": "2-4 word encyclopedia-style image search phrase naming the slide's concrete subject, or empty string",
+      "diagram": "One sentence describing a simple labelled boxes-and-arrows diagram of this slide, or empty string"
     }
   ]
 }
 
 RULES FOR THE SLIDES ARRAY:
-- It must contain EXACTLY the number of slides requested in the message. The title slide is generated \
+- It must contain EXACTLY the number of slides requested in the message, or, when the message lets you \
+choose, the number that best fits the topic and material. The title slide is generated \
 separately and is NOT part of this array.
 - If there are 6 or more slides, the first one is an agenda/overview slide. The last slide is always a \
 "Key Takeaways" summary slide with concrete, specific takeaways (never a 'Thank you' or 'Questions' slide).
@@ -326,6 +333,10 @@ relationship qualitatively instead.
 - "image" is non-empty only when a diagram or real photo of the slide's literal subject would help \
 (e.g. "neural network diagram", "wind turbine farm"). Never metaphors, people, emotions or abstract words. \
 Agenda and summary slides always use "".
+- "diagram" is non-empty only when the slide explains a process, cycle, sequence of steps, hierarchy, \
+architecture or cause-and-effect chain that a simple labelled diagram shows better than a photo. Name the \
+boxes and arrows, e.g. "Cycle: light reactions -> ATP and NADPH -> Calvin cycle -> glucose". Use it on at \
+most 3 slides. When "diagram" is set, "image" is "". Agenda and summary slides always use "".
 - Plain text only in JSON (no LaTeX, no Markdown).
 """
 
@@ -386,6 +397,7 @@ def _parse_plan(text: str) -> dict:
                 if isinstance(slide.get("sources"), list)
                 else [],
                 "figure": str(slide.get("figure", "") or "").strip(),
+                "diagram": str(slide.get("diagram", "") or "").strip(),
             }
         )
     plan["slides"] = slides
@@ -395,9 +407,13 @@ def _parse_plan(text: str) -> dict:
     return plan
 
 
+AUTO_CONTENT_SLIDES = (6, 20)  # range the planner picks from when no slide count is given
+AUTO_PLANNING_ESTIMATE = 12  # content slides assumed when sizing retrieval for an automatic count
+
+
 def plan_deck(
     brief: str,
-    content_slides: int,
+    content_slides: int | None,
     call: Callable[..., str],
     context: list[rag.Chunk] | None = None,
     figures: list[rag.Figure] | None = None,
@@ -410,21 +426,31 @@ def plan_deck(
     system = PLANNER_INSTRUCTIONS + (GROUNDED_PLANNER_INSTRUCTIONS if context is not None else "")
     if figures:
         system += FIGURE_PLANNER_INSTRUCTIONS
-    user = (
-        f"Number of content slides required in the slides array: {content_slides}\n\n"
-        f"User's presentation request:\n{brief}"
-    )
+    if content_slides is None:
+        low, high = AUTO_CONTENT_SLIDES
+        count_line = (
+            f"Number of content slides: choose it yourself, between {low} and {high}, to fit how much "
+            "the topic (and any material below) supports. Do not pad with filler."
+        )
+    else:
+        count_line = f"Number of content slides required in the slides array: {content_slides}"
+    user = f"{count_line}\n\nUser's presentation request:\n{brief}"
     if context is not None:
         user += f"\n\nPASSAGES FROM THE USER'S DOCUMENT:\n\n{rag.format_context(context)}"
     if figures:
         user += f"\n\nFIGURES IN THE USER'S DOCUMENT:\n{rag.format_figures(figures)}"
-    tokens = min(60000, 2000 + content_slides * 450)
+    tokens = min(60000, 2000 + (content_slides or AUTO_CONTENT_SLIDES[1]) * 450)
     plan = _parse_plan(call(system, user, json_output=True, max_tokens=tokens))
     if context is not None and not plan["covered"]:
         raise AppError(
             HTTPStatus.UNPROCESSABLE_ENTITY,
             "The uploaded PDF does not seem to cover this topic. Check the topic or upload a different document.",
         )
+    if content_slides is None:
+        low, high = AUTO_CONTENT_SLIDES
+        if len(plan["slides"]) < MIN_SLIDES - 1:
+            raise AppError(HTTPStatus.BAD_GATEWAY, "The model planned too few slides. Try generating again.")
+        content_slides = min(len(plan["slides"]), high, MAX_SLIDES - 1)
     if len(plan["slides"]) < content_slides:
         retry_user = user + (
             f"\n\nYour previous plan had {len(plan['slides'])} slides. It MUST have exactly {content_slides}. "
@@ -463,6 +489,7 @@ def _attach_figures(plan: dict, figures: list[rag.Figure]) -> None:
             continue
         used.add(figure.figure_id)
         slide["image"] = figure.caption[:80] or f"figure from page {figure.page}"
+        slide["diagram"] = ""
 
 
 # --------------------------------------------------------------------------- Stage 2: write
@@ -526,8 +553,8 @@ def _slide_spec(number: int, slide: dict, include_images: bool, excerpts: list[r
     lines += [f"  - {point}" for point in slide["key_points"]]
     if slide["detail"]:
         lines.append(f"  detail to include: {slide['detail']}")
-    if include_images and slide["image"]:
-        lines.append(f"  image: yes ({slide['image']})")
+    if include_images and (slide["image"] or slide.get("diagram")):
+        lines.append(f"  image: yes ({slide['image'] or 'diagram: ' + slide['diagram']})")
     if excerpts:
         lines.append("  SOURCE EXCERPTS for this frame:")
         lines += [f'    ({_where(c)}) "{c.text}"' for c in excerpts]
@@ -651,11 +678,36 @@ def _source_label(
     return rag.page_label(pages)
 
 
+_GENERIC_BRIEF_WORDS = frozenset("""
+slide slides presentation presentations deck decks make create build prepare generate write summary summarise
+summarize summarising summarizing overview notes note document documents text chapter chapters lecture lectures
+students student class course about explain explaining introduction intro basic basics using based from this that
+these those with into onto their there here what which should would could please give main points topic topics
+detailed simple short long cover covering include including focus audience pages page paper section sections
+""".split())
+
+
+def off_topic(brief: str, index: rag.DocumentIndex) -> bool:
+    """True when fewer than half of the brief's distinctive words occur in the source material.
+
+    A cheap guard before planning: the model is asked to flag uncovered topics too, but with short
+    material it sometimes writes a deck about the material instead ("The Roman Empire" from notes
+    on photosynthesis). Two or more distinctive words are needed, so generic requests ("make slides
+    from these notes") are never rejected. Words match on their first five letters."""
+    words = {w.lower() for w in re.findall(r"[^\W\d_]{4,}", brief)} - _GENERIC_BRIEF_WORDS
+    if len(words) < 2:
+        return False
+    source = " ".join(chunk.text for chunk in index.chunks).lower()
+    hits = sum(1 for word in words if word[:5] in source)
+    return hits * 2 < len(words)
+
+
 @dataclass
 class Deck:
     latex: str
     content: dict  # editable slide content; see deck_maker.content
     images: dict[str, bytes] = field(default_factory=dict)  # e.g. {"img4.png": <figure from the PDF>}
+    diagrams: list[str] = field(default_factory=list)  # image names of model-drawn diagrams, e.g. ["img3"]
 
 
 def generate_latex(*args, **kwargs) -> str:
@@ -686,6 +738,7 @@ def generate_deck(
     title_page: dict | None = None,
 ) -> Deck:
     """Generate an editable deck with exactly `slide_count` slides (title slide included).
+    With `slide_count=None` the planner chooses how many slides the topic needs.
 
     With `source_pdf`, `source_text` or a prebuilt `index` the deck is grounded in that material:
     the topic is retrieved from it, slides are written only from retrieved passages, and slides
@@ -703,14 +756,20 @@ def generate_deck(
     elif index is None and source_text:
         index = rag.build_text_index(source_text)
 
-    context = planning_context(index, brief, slide_count - 1) if index else None
+    if index and off_topic(brief, index):
+        raise AppError(
+            HTTPStatus.UNPROCESSABLE_ENTITY,
+            "The source material does not mention this topic. Check the topic or use different material.",
+        )
+    context = planning_context(index, brief, (slide_count or AUTO_PLANNING_ESTIMATE + 1) - 1) if index else None
     if context is not None and not context:
         raise AppError(
             HTTPStatus.UNPROCESSABLE_ENTITY,
             "Nothing in the source material matches this topic. Check the topic or use different material.",
         )
     figures = index.figures() if index and include_images else []
-    plan = plan_deck(brief, slide_count - 1, call, context, figures)
+    plan = plan_deck(brief, slide_count - 1 if slide_count is not None else None, call, context, figures)
+    slide_count = len(plan["slides"]) + 1
     numbered = list(enumerate(plan["slides"], 2))
     figure_by_id = {f.figure_id: f for f in figures}
     slide_figures = {n: figure_by_id[s["figure"]] for n, s in numbered if s["figure"] in figure_by_id}
@@ -720,11 +779,19 @@ def generate_deck(
         results = list(pool.map(lambda batch: write_batch(plan, batch, include_images, call, excerpts), batches))
     written = [slide for batch_slides in results for slide in batch_slides]
 
+    drawn = {}
+    if include_images and diagrams.diagrams_available():
+        wanted = [(n, s) for n, s in numbered if s["diagram"] and n not in slide_figures][:MAX_DIAGRAMS]
+        drawn = _draw_diagrams(wanted, dict(zip((n for n, _ in numbered), written)), plan["title"], call)
+
     slides = []
     for (number, planned), slide in zip(numbered, written):
         image = None
-        if include_images and planned["image"]:
-            image = {"name": f"img{number}", "query": planned["image"]}
+        if include_images and number in drawn:
+            image = {"name": f"img{number}", "query": planned["diagram"]}
+        elif include_images and (planned["image"] or planned["diagram"]):
+            # A diagram that could not be drawn falls back to a picture search on the slide title.
+            image = {"name": f"img{number}", "query": planned["image"] or planned["title"]}
         slide.update(
             title=slide["title"] or planned["title"],
             image=image,
@@ -746,4 +813,27 @@ def generate_deck(
             f"The deck has {count_frames(latex)} slides instead of {slide_count}. Try generating again.",
         )
     images = {f"img{number}.png": figure.data for number, figure in slide_figures.items()}
-    return Deck(latex, content, images)
+    images.update({f"img{number}.png": png for number, png in drawn.items()})
+    return Deck(latex, content, images, [f"img{number}" for number in sorted(drawn)])
+
+
+def _draw_diagrams(
+    wanted: list[tuple[int, dict]], written: dict[int, dict], deck_title: str, call: Callable[..., str]
+) -> dict[int, bytes]:
+    """PNG diagrams for the planned slides that asked for one; slides whose diagram fails are left out."""
+    if not wanted:
+        return {}
+
+    def draw(item: tuple[int, dict]) -> tuple[int, bytes | None]:
+        number, planned = item
+        try:
+            png, _code = diagrams.generate_diagram(
+                planned["diagram"], diagrams.slide_summary(written.get(number)), deck_title, call
+            )
+            return number, png
+        except AppError as error:
+            logging.getLogger("deck.diagram").warning("Diagram for slide %s failed: %s", number, error.message)
+            return number, None
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        return {number: png for number, png in pool.map(draw, wanted) if png}

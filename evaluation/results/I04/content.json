@@ -1,6 +1,6 @@
 {
- "title": "Structure, Formation, and Components of the Solar System",
- "subtitle": "An overview of the Sun, inner and outer planets, and small bodies",
+ "title": "Architecture and Evolution of the Solar System",
+ "subtitle": "Formation mechanisms, stellar properties, planetary classifications, and small body populations",
  "titlePage": {
   "presenters": "",
   "course": "",
@@ -12,184 +12,25 @@
  },
  "slides": [
   {
-   "title": "Solar System Overview and Mass Distribution",
-   "blocks": [
-    {
-     "type": "text",
-     "text": "The Solar System is a gravitationally bound system consisting of the Sun and all the masses that orbit it, including eight planets, dwarf planets, moons, and small bodies."
-    },
-    {
-     "type": "bullets",
-     "items": [
-      {
-       "text": "The **Sun** accounts for $99.86\\%$ of the Solar System's total mass and dominates it gravitationally.",
-       "children": [
-        "Principal mass is concentrated in the Sun and giant planets.",
-        "Minor objects make up a negligible fraction of the total system mass."
-       ]
-      },
-      {
-       "text": "The four **giant planets** account for $99\\%$ of the remaining mass, with Jupiter and Saturn comprising over $90\\%$.",
-       "children": []
-      },
-      {
-       "text": "Terrestrial planets, dwarf planets, moons, asteroids, and comets together comprise less than $0.002\\%$ of the total mass.",
-       "children": []
-      }
-     ]
-    }
-   ],
-   "image": null,
-   "source": ""
-  },
-  {
-   "title": "Solar System Formation and Evolution",
+   "title": "Overview of the Solar System",
    "blocks": [
     {
      "type": "numbered",
      "items": [
       {
-       "text": "The Solar System formed at least $4.568$ billion years ago from the **gravitational collapse** of a region within a large molecular cloud.",
+       "text": "The **Solar System** is a gravitationally bound single-star system located within the Milky Way Galaxy.",
        "children": []
       },
       {
-       "text": "Conservation of **angular momentum** caused the collapsing pre-solar nebula to rotate faster and flatten into a protoplanetary disc.",
+       "text": "The **Sun** accounts for $99.86\\%$ of the total mass of the entire Solar System.",
        "children": []
       },
       {
-       "text": "Planets formed by **accretion**, where dust and gas gravitationally attracted each other and coalesced into larger bodies.",
+       "text": "Eight planets dominate their orbits, divided into **inner terrestrial worlds** and **outer giant planets**.",
        "children": []
       },
       {
-       "text": "Following disc dissipation, the **Nice model** proposes that gravitational encounters caused gas giants to migrate into different orbits.",
-       "children": []
-      }
-     ]
-    }
-   ],
-   "image": {
-    "name": "img3",
-    "query": "figure from page 3"
-   },
-   "source": "pp. 2–3"
-  },
-  {
-   "title": "The Sun: Core Fusion and the Heliosphere",
-   "blocks": [
-    {
-     "type": "bullets",
-     "items": [
-      {
-       "text": "The Sun is a **G-type main-sequence star** whose core fuses hydrogen into helium, releasing energy emitted through the photosphere.",
-       "children": [
-        "Core hydrogen fusion powers the Sun and creates a decreasing temperature gradient."
-       ]
-      },
-      {
-       "text": "The Sun's main-sequence phase will last about **$10$ billion years** until core hydrogen is entirely converted to helium.",
-       "children": []
-      },
-      {
-       "text": "The **solar wind** radiates a continuous stream of charged plasma particles that fills the vacuum between Solar System bodies.",
-       "children": []
-      },
-      {
-       "text": "The **heliosphere** is the region of space dominated by the Solar magnetosphere and extends to at least $100\\,\\text{AU}$.",
-       "children": []
-      }
-     ]
-    }
-   ],
-   "image": null,
-   "source": "pp. 1, 4, 8"
-  },
-  {
-   "title": "The Inner Solar System and Terrestrial Planets",
-   "blocks": [
-    {
-     "type": "bullets",
-     "items": [
-      {
-       "text": "The inner Solar System comprises the **terrestrial planets** (Mercury, Venus, Earth, Mars) and the asteroids.",
-       "children": [
-        "Inner planets are rocky, dense, and relatively close to the Sun within the frost line."
-       ]
-      },
-      {
-       "text": "Terrestrial planets are composed largely of **refractory minerals** like silicates and metals such as iron and nickel.",
-       "children": []
-      },
-      {
-       "text": "Earth and Mars are the only planets that orbit within the Sun's **habitable zone** where surface water can remain liquid.",
-       "children": []
-      },
-      {
-       "text": "Heat from the early accretion process exceeded hydrocarbon boiling points inside the **soot line**, leaving inner planets with low carbon content.",
-       "children": []
-      }
-     ]
-    }
-   ],
-   "image": null,
-   "source": "pp. 1, 3, 8"
-  },
-  {
-   "title": "The Outer Solar System: Gas and Ice Giants",
-   "blocks": [
-    {
-     "type": "bullets",
-     "items": [
-      {
-       "text": "The outer planets include two **gas giants** (Jupiter and Saturn) and two **ice giants** (Uranus and Neptune).",
-       "children": [
-        "Outer planets contain vast amounts of volatile ices and gases, comprising the bulk of non-stellar mass."
-       ]
-      },
-      {
-       "text": "Jupiter and Saturn are composed mainly of gases with extremely low melting points, such as **hydrogen, helium, and neon**.",
-       "children": []
-      },
-      {
-       "text": "Uranus and Neptune are largely composed of chemical compounds with melting points up to a few hundred kelvins, such as **water, ammonia, and methane**.",
-       "children": []
-      },
-      {
-       "text": "The outer planets formed beyond the **frost line**, where cooler temperatures allowed volatile icy compounds to remain solid.",
-       "children": []
-      }
-     ]
-    }
-   ],
-   "image": {
-    "name": "img6",
-    "query": "figure from page 11"
-   },
-   "source": "pp. 1, 3, 11"
-  },
-  {
-   "title": "Asteroids and the Asteroid Belt",
-   "blocks": [
-    {
-     "type": "bullets",
-     "items": [
-      {
-       "text": "Asteroids are **small Solar System bodies** composed mainly of carbonaceous, refractory rocky, and metallic minerals with some ice.",
-       "children": [
-        "They range in size from a few meters to hundreds of kilometers."
-       ]
-      },
-      {
-       "text": "The **asteroid belt** occupies a torus-shaped region between 2.3 and 3.3 AU from the Sun, lying between the orbits of Mars and Jupiter.",
-       "children": []
-      },
-      {
-       "text": "Asteroids represent primitive building blocks prevented from forming a planet by **Jovian gravitational perturbations**.",
-       "children": [
-        "The total mass of the asteroid belt is unlikely to be more than a thousandth of that of Earth."
-       ]
-      },
-      {
-       "text": "**Near-Earth asteroids** have orbits approaching relative closeness to Earth, and tens of thousands are classified as potentially hazardous objects.",
+       "text": "A vast array of **small Solar System bodies** occupy regions like the asteroid belt and Kuiper belt.",
        "children": []
       }
      ]
@@ -197,45 +38,196 @@
     {
      "type": "box",
      "style": "definition",
-     "title": "Protoplanetary Remnants",
-     "text": "Ceres is the largest object in the asteroid belt and the only dwarf planet there, measuring 940 km in diameter with a surface containing carbon, frozen water, and hydrated minerals."
+     "title": "System Parameters and Location",
+     "text": "System age is approximately $4.568$ billion years, located in the **Local Interstellar Cloud** within the **Orion-Cygnus Arm**."
     }
    ],
-   "image": {
-    "name": "img7",
-    "query": "figure from page 10"
-   },
-   "source": "p. 10"
+   "image": null,
+   "source": ""
   },
   {
-   "title": "Comets, Centaurs, and Small Bodies",
+   "title": "Formation and Protoplanetary Evolution",
    "blocks": [
     {
-     "type": "bullets",
+     "type": "numbered",
      "items": [
       {
-       "text": "Comets are **volatile-rich small bodies** typically a few kilometers across, possessing highly eccentric orbits that stretch far beyond the inner planets.",
+       "text": "The system formed at least $4.568$ billion years ago from the **gravitational collapse** of a region within a large molecular cloud.",
        "children": [
-        "Proximity to the Sun causes surface ice to sublimate, creating a coma and a long tail of gas and dust."
+        "Molecular cloud consisted mostly of hydrogen with helium and heavier elements fused by previous generations of stars."
        ]
       },
       {
-       "text": "Short-period comets originate in the **Kuiper belt**, whereas long-period comets originate in the distant **Oort cloud**.",
+       "text": "Conservation of **angular momentum** caused the collapsing pre-solar nebula to spin faster and flatten into a protoplanetary disc.",
        "children": []
       },
       {
-       "text": "**Centaurs** are icy, comet-like bodies with semi-major axes between Jupiter and Neptune that originated as Kuiper belt or scattered disc objects.",
+       "text": "The protostar at the center became hotter, while dust and gas coalesced via **accretion** to form hundreds of early protoplanets.",
        "children": []
       },
       {
-       "text": "Volatile-rich small bodies populate the distant regions of the Solar System and display dramatic activity when entering the inner system.",
+       "text": "The **Nice model** and **grand tack hypothesis** describe subsequent planetary migration and the scattering of planetesimals.",
        "children": []
       }
      ]
     }
    ],
+   "image": {
+    "name": "img3",
+    "query": "figure from page 3",
+    "credit": ""
+   },
+   "source": "pp. 2–3"
+  },
+  {
+   "title": "The Sun and Its Heliosphere",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The Sun is a **G-type main-sequence star** containing $99.86\\%$ of the system's known mass.",
+       "children": []
+      },
+      {
+       "text": "Inside the core, **hydrogen is fused into helium**, releasing energy emitted through the photosphere.",
+       "children": []
+      },
+      {
+       "text": "The Sun radiates a continuous stream of charged plasma particles known as the **solar wind**.",
+       "children": []
+      },
+      {
+       "text": "The **heliosphere** spans much of the Solar System, eventually being halted by the interstellar medium at the heliopause.",
+       "children": [
+        "Solar main-sequence phase lasts about $10$ billion years, before expanding into a red giant when core hydrogen is exhausted."
+       ]
+      }
+     ]
+    }
+   ],
    "image": null,
-   "source": "pp. 12, 16"
+   "source": "pp. 1–2, 4, 8"
+  },
+  {
+   "title": "The Inner Terrestrial Planets",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Property",
+      "Inner Terrestrial Planets"
+     ],
+     "rows": [
+      [
+       "Planetary Members",
+       "Mercury, Venus, Earth, and Mars (located within the frost line)."
+      ],
+      [
+       "Composition",
+       "Dense, rocky compositions composed mainly of silicates, iron, and nickel."
+      ],
+      [
+       "Moons and Rings",
+       "Few or no natural moons, and completely lack planetary ring systems."
+      ],
+      [
+       "Habitability",
+       "Earth and Mars orbit within the Sun's habitable zone for liquid surface water."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Heat from accretion exceeded the boiling point of hydrocarbon molecules near the Sun (the soot line), leading to low carbon content and small planetary sizes."
+    }
+   ],
+   "image": {
+    "name": "img5",
+    "query": "figure from page 9",
+    "credit": ""
+   },
+   "source": "pp. 1, 3, 8–9"
+  },
+  {
+   "title": "The Outer Giant Planets",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Planet Class",
+      "Key Members",
+      "Primary Composition"
+     ],
+     "rows": [
+      [
+       "Gas Giants",
+       "Jupiter, Saturn",
+       "Gases with extremely low melting points such as hydrogen, helium, and neon."
+      ],
+      [
+       "Ice Giants",
+       "Uranus, Neptune",
+       "Ices in the astronomical sense, including water, methane, ammonia, and hydrogen sulfide."
+      ]
+     ]
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Giant planets collectively make up **$99\\%$ of the mass** orbiting the Sun beyond the frost line at approximately $5\\,\\text{AU}$.",
+       "children": []
+      },
+      {
+       "text": "Lower temperatures beyond the frost line allowed **volatile icy compounds** to remain solid, enabling planets to capture massive atmospheres.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img6",
+    "query": "figure from page 11",
+    "credit": ""
+   },
+   "source": "pp. 1, 3, 11"
+  },
+  {
+   "title": "Small Bodies: Asteroids and Meteoroids",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "**Asteroids** are small Solar System bodies composed mainly of carbonaceous, rocky, and metallic minerals with some ice.",
+       "children": [
+        "They range in size from a few meters to hundreds of kilometers across."
+       ]
+      },
+      {
+       "text": "The **asteroid belt** occupies a torus-shaped region between $2.3$ and $3.3\\,\\text{AU}$ from the Sun, held between Mars and Jupiter.",
+       "children": [
+        "Gravitational interference from Jupiter prevented this material from coalescing into a planet."
+       ]
+      },
+      {
+       "text": "Diverse populations include near-Earth asteroids, Mars-crossing asteroids, Hilda asteroids, and planetary trojans at stable **Lagrange points**.",
+       "children": []
+      },
+      {
+       "text": "**Meteoroids** form via disintegration of comets and asteroids or impact debris, producing bright meteors upon atmospheric entry.",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "image": {
+    "name": "img7",
+    "query": "figure from page 10",
+    "credit": ""
+   },
+   "source": "pp. 10–11, 16"
   },
   {
    "title": "The Kuiper Belt and Trans-Neptunian Regions",
@@ -244,52 +236,93 @@
      "type": "bullets",
      "items": [
       {
-       "text": "The **Kuiper belt** is a great ring of debris extending between 30 and 50 AU from the Sun, consisting mainly of objects composed primarily of ice.",
+       "text": "The **Kuiper belt** is a great ring of debris extending between $30$ and $50\\,\\text{AU}$ from the Sun, consisting mainly of ice-rich objects.",
        "children": [
-        "It contains over 100,000 objects greater than 50 km in diameter, though its total mass is only a fraction of Earth's."
+        "It contains thousands of small worlds and dwarf planets such as Pluto, Haumea, Makemake, and Quaoar."
        ]
       },
       {
-       "text": "Objects of planetary mass that do not dominate their orbit but directly orbit the Sun are classified as **dwarf planets**, such as Pluto, Eris, and Haumea.",
+       "text": "Extreme trans-Neptunian objects feature very large orbits with semi-major axes extending from $150$ to over $250\\,\\text{AU}$.",
        "children": []
       },
       {
-       "text": "**Extreme trans-Neptunian objects** (ETNOs) have very large orbits with semi-major axes at least 150 to 250 AU wide.",
-       "children": []
-      },
-      {
-       "text": "The theorized **Oort cloud** extends from beyond 2,000 AU to the edge of the Sun's Hill sphere and serves as the source for long-period comets.",
+       "text": "The **scattered disc** and sednoids represent even more distant populations less affected by Neptune's gravitational influence.",
        "children": []
       }
      ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Total Mass and Extent",
+     "text": "The total mass of the Kuiper belt is estimated to be only a tenth or a hundredth the mass of Earth, despite containing over 100,000 objects with a diameter greater than $50\\,\\text{km}$."
     }
    ],
    "image": {
-    "name": "img9",
-    "query": "figure from page 14"
+    "name": "img8",
+    "query": "figure from page 13",
+    "credit": ""
    },
-   "source": "pp. 1–2, 13–14"
+   "source": "pp. 1, 13–14"
   },
   {
-   "title": "Key Takeaways: Architecture of the Solar System",
+   "title": "Comets and the Oort Cloud",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "The Solar System originated **4.568 billion years ago** from the gravitational collapse of a molecular cloud and subsequent protoplanetary disk accretion.",
+       "text": "**Comets** are small bodies typically a few kilometers across composed largely of volatile ices on highly eccentric orbits.",
        "children": []
       },
       {
-       "text": "The Sun dominates the system, containing **99.86 percent** of its mass and powering the heliosphere via hydrogen fusion.",
+       "text": "Proximity to the Sun causes icy surfaces to sublimate, creating a visible **coma** and long tail of gas and dust.",
        "children": []
       },
       {
-       "text": "Planetary bodies are strictly segregated by the **frost line** into dense inner terrestrial planets and massive outer gas and ice giants.",
+       "text": "**Short-period comets** originate in the Kuiper belt, while long-period comets originate in the distant Oort cloud.",
        "children": []
       },
       {
-       "text": "A diverse population of small bodies—including **asteroids, comets, and trans-Neptunian objects**—fills the regions from the asteroid belt to the Oort cloud.",
+       "text": "The theorized **Oort cloud** extends from beyond $2,000\\,\\text{AU}$ to the edge of the Sun's Hill sphere at up to $230,000\\,\\text{AU}$.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Cometary Trajectories",
+     "text": "Halley's Comet and Hale-Bopp illustrate short-period and long-period cometary trajectories respectively, highlighting different dynamical origins across the outer Solar System."
+    }
+   ],
+   "image": {
+    "name": "img9",
+    "query": "figure from page 16",
+    "credit": ""
+   },
+   "source": "pp. 2, 16–17"
+  },
+  {
+   "title": "Key Takeaways on the Solar System",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "The Solar System originated **$4.568$ billion years ago** from a collapsing molecular cloud, culminating in a Sun-dominated gravitational system.",
+       "children": []
+      },
+      {
+       "text": "Planetary architecture is defined by the **frost line**, separating inner rocky terrestrial planets from outer massive gas and ice giants.",
+       "children": []
+      },
+      {
+       "text": "Small body reservoirs including the asteroid belt, Kuiper belt, and Oort cloud preserve remnants from the early protoplanetary disc.",
+       "children": []
+      },
+      {
+       "text": "Orbits are governed by Kepler's laws on human scales, while long-term dynamical evolution remains subject to **chaotic gravitational interactions**.",
        "children": []
       }
      ]
@@ -297,8 +330,8 @@
     {
      "type": "box",
      "style": "alert",
-     "title": "Summary",
-     "text": "Summary of formation history, mass distribution, planetary zoning, and small body reservoirs."
+     "title": "Structural Zones Summary",
+     "text": "The system spans from the inner terrestrial planets, through the asteroid belt and outer giant planets, out to the Kuiper belt and the boundary Oort cloud."
     }
    ],
    "image": null,

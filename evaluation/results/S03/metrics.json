@@ -96,5 +96,6 @@
  },
  "pptxBytes": 1188443,
  "analyseSeconds": 5.8,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

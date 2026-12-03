@@ -3,42 +3,98 @@
  "group": "title-page",
  "requested": 6,
  "theme": "academic",
- "pacingWaitS": 12.0,
+ "pacingWaitS": 0.0,
  "images": {
   "requested": 0,
   "pdfFigures": 0,
+  "diagrams": 0,
   "web": 0,
-  "found": 0
+  "found": 0,
+  "credited": 0
  },
  "status": "ok",
- "generateSeconds": 7.5,
+ "generateSeconds": 8.1,
  "calls": [
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 788,
-   "output_tokens": 942,
+   "prompt_tokens": 911,
+   "output_tokens": 1106,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 1680,
-   "output_tokens": 1429,
+   "prompt_tokens": 1778,
+   "output_tokens": 1350,
    "reason": null
   }
  ],
  "okCalls": 2,
- "promptTokens": 2468,
- "outputTokens": 2371,
+ "promptTokens": 2689,
+ "outputTokens": 2456,
  "modelsUsed": {
   "gemini-3.5-flash-lite": 2
  },
  "rateLimitedEvents": 0,
- "compiles": false,
- "compileError": "./main.tex:26: LaTeX Error: There's no line here to end.",
- "analyseSeconds": 0.5,
- "verdict": "fail"
+ "compiles": true,
+ "pages": 6,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {
+  "2": {
+   "overflowPt": 4.7,
+   "approxScale": 0.98
+  }
+ },
+ "smallFontSlides": [
+  2
+ ],
+ "wordsPerSlide": [
+  106,
+  86,
+  90,
+  69,
+  83
+ ],
+ "avgWords": 86.8,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "bullets": 4,
+  "box": 2,
+  "table": 1,
+  "numbered": 1
+ },
+ "math": {
+  "inline": 1,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "droppedLetterRatio": 0.0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "course": "shown",
+  "guide": "shown",
+  "institution": "shown",
+  "date": "shown",
+  "presenter1": "shown",
+  "presenter2": "shown",
+  "presenter3": "shown",
+  "presenter4": "missing",
+  "presenter5": "missing",
+  "presenter6": "missing"
+ },
+ "deckTitle": "Bridging Boundaries: Mastering Cross-Cultural Communication in Global Teams",
+ "pptxBytes": 790712,
+ "analyseSeconds": 4.6,
+ "verdict": "pass"
 }

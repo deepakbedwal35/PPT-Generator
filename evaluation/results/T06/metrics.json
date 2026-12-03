@@ -81,5 +81,6 @@
  "deckTitle": "भारत में जल संरक्षण और प्रबंधन",
  "pptxBytes": 41867,
  "analyseSeconds": 3.0,
- "verdict": "pass"
+ "verdict": "fail",
+ "droppedLetterRatio": 0.983
 }

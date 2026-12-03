@@ -127,6 +127,11 @@ def settings() -> dict:
         "renderer": renderer,
         "clsi": bool(os.getenv("OVERLEAF_CLSI_URL")),
         "images": True,
+        "diagrams": bool(
+            (os.getenv("GEMINI_API_KEY") or os.getenv("GROQ_API_KEY"))
+            and (compiler or os.getenv("OVERLEAF_CLSI_URL"))
+            and renderer
+        ),
         "sourcePdf": bool(executable_path("PDFTOTEXT_PATH", "pdftotext")),
         "maxSourcePdf": MAX_SOURCE_PDF,
         "maxSourceText": MAX_SOURCE_TEXT,

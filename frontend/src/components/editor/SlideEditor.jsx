@@ -1,13 +1,13 @@
-import { BLOCK_LABELS, blankBlock, imageSource, move, removeAt, replaceAt } from '../../lib/deckContent.js';
+import { BLOCK_LABELS, blankBlock, move, removeAt, replaceAt } from '../../lib/deckContent.js';
 import { smallButton, smallDangerButton } from '../ui.js';
 import BlockEditor from './BlockEditor.jsx';
 import { Field } from './fields.jsx';
+import ImagePanel from './ImagePanel.jsx';
 
 const MAX_BLOCKS = 8;
 
-export default function SlideEditor({ slide, onChange, images, disabled }) {
+export default function SlideEditor({ slide, onChange, images, disabled, deckTitle, config, onPickImage }) {
   const setBlocks = blocks => onChange({ ...slide, blocks });
-  const picture = slide.image ? imageSource(images, slide.image.name) : '';
 
   return (
     <div className="space-y-5">
@@ -48,22 +48,15 @@ export default function SlideEditor({ slide, onChange, images, disabled }) {
         </div>
       )}
 
-      {slide.image && (
-        <section aria-label="Picture" className="flex flex-wrap items-center gap-4 rounded-md border border-line p-3">
-          {picture ? (
-            <img src={picture} alt={`Picture on this slide: ${slide.image.query}`} className="h-20 w-32 rounded-sm border border-line object-contain" />
-          ) : (
-            <p className="text-sm text-muted">No picture was found for this slide.</p>
-          )}
-          <div className="text-sm">
-            <p className="font-medium text-ink">Picture</p>
-            <p className="text-muted">Shown on the right side of the slide.</p>
-          </div>
-          <button type="button" onClick={() => onChange({ ...slide, image: null })} disabled={disabled} className={`${smallDangerButton} ml-auto`}>
-            Remove picture
-          </button>
-        </section>
-      )}
+      <ImagePanel
+        slide={slide}
+        images={images}
+        deckTitle={deckTitle}
+        config={config}
+        disabled={disabled}
+        onPick={onPickImage}
+        onChange={onChange}
+      />
 
       {slide.source !== '' && (
         <Field

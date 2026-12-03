@@ -43,7 +43,8 @@ def beamer_source(value: object) -> str:
 def compiler_message(log_path: Path, fallback: str) -> str:
     """Extract readable compiler error message from pdflatex log."""
     text = log_path.read_text(encoding="utf-8", errors="replace") if log_path.exists() else fallback
-    match = re.search(r"^!\s+(.+)$", text, re.M)
+    # "! Message" in classic mode, "file.tex:12: Message" with -file-line-error (paths wrap in the log).
+    match = re.search(r"^(?:!\s+.+|\S*:\d+:\s+.+)$", text, re.M)
     if match:
         excerpt = text[match.start() :].splitlines()[:10]
         return "Beamer compilation failed:\n" + "\n".join(excerpt)
@@ -96,19 +97,31 @@ def compile_latex(value: object, images: dict[str, bytes] | None = None) -> byte
     """Compile Beamer LaTeX source into PDF bytes using local pdflatex or Overleaf CLSI."""
     images = {safe_filename(name): data for name, data in (images or {}).items()}
     latex = drop_missing_graphics(beamer_source(value), set(images))
-    command = executable_path("LATEX_COMMAND", "pdflatex")
-    if not command:
-        if os.getenv("OVERLEAF_CLSI_URL"):
-            return compile_overleaf(latex)
-        raise AppError(503, "Install MiKTeX or set LATEX_COMMAND to a valid pdflatex executable.")
+    if not executable_path("LATEX_COMMAND", "pdflatex") and os.getenv("OVERLEAF_CLSI_URL"):
+        return compile_overleaf(latex)
+    # Beamer resolves total frame counts, references and navigation on pass two.
+    return ensure_pdf(run_pdflatex(latex, images, passes=2))
 
+
+def latex_timeout() -> float:
+    """Configured LATEX_TIMEOUT_MS, in seconds."""
     try:
         timeout_ms = int(os.getenv("LATEX_TIMEOUT_MS", "180000"))
     except ValueError as error:
         raise AppError(500, "LATEX_TIMEOUT_MS must be an integer.") from error
     if not 10_000 <= timeout_ms <= 600_000:
         raise AppError(HTTPStatus.INTERNAL_SERVER_ERROR, "LATEX_TIMEOUT_MS must be between 10000 and 600000.")
+    return timeout_ms / 1000
 
+
+def run_pdflatex(
+    latex: str, files: dict[str, bytes] | None = None, passes: int = 1, timeout: float | None = None
+) -> bytes:
+    """Run local pdflatex (no shell escape) on a document in a fresh folder and return the PDF bytes."""
+    command = executable_path("LATEX_COMMAND", "pdflatex")
+    if not command:
+        raise AppError(503, "Install MiKTeX or set LATEX_COMMAND to a valid pdflatex executable.")
+    seconds = timeout if timeout is not None else latex_timeout()
     executable = shutil.which(command) or command
     with tempfile.TemporaryDirectory(prefix="beamer-compile-") as directory:
         folder = Path(directory)
@@ -116,12 +129,11 @@ def compile_latex(value: object, images: dict[str, bytes] | None = None) -> byte
         output_path = folder / "main.pdf"
         input_path.write_text(latex, encoding="utf-8")
 
-        for filename, data in images.items():
+        for filename, data in (files or {}).items():
             (folder / filename).write_bytes(data)
         try:
-            deadline = time.monotonic() + timeout_ms / 1000
-            # Beamer resolves total frame counts, references and navigation on pass two.
-            for _ in range(2):
+            deadline = time.monotonic() + seconds
+            for _ in range(passes):
                 result = subprocess.run(
                     [
                         executable,
@@ -153,9 +165,7 @@ def compile_latex(value: object, images: dict[str, bytes] | None = None) -> byte
             fallback = (result.stderr + result.stdout).decode(errors="replace")
             raise AppError(HTTPStatus.UNPROCESSABLE_ENTITY, compiler_message(folder / "main.log", fallback))
 
-        pdf = output_path.read_bytes()
-
-    return ensure_pdf(pdf)
+        return output_path.read_bytes()
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):

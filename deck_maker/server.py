@@ -18,10 +18,13 @@ from deck_maker.config import MAX_PDF, MAX_SOURCE_PDF, MAX_SOURCE_TEXT, PPTX_TYP
 from deck_maker.content import normalize_content, render_deck
 from deck_maker.converter import convert_pdf
 from deck_maker.exceptions import AppError
-from deck_maker.generator import generate_deck
-from deck_maker.image_search import decode_images, encode_images, fetch_slide_images
+from deck_maker.diagram import diagrams_available, generate_diagram, slide_summary
+from deck_maker.generator import call_gemini, generate_deck
+from deck_maker.image_search import decode_images, encode_images, fetch_slide_images_with_credits, search_images
 
 COMPILE_LOCK = threading.Lock()
+SEARCH_LIMIT = threading.BoundedSemaphore(4)  # per-slide image searches running at once
+DIAGRAM_LIMIT = threading.BoundedSemaphore(2)  # diagrams being drawn at once (LLM call + pdflatex)
 GROUNDED_LIMIT = threading.BoundedSemaphore(2)  # PDF indexing is CPU- and API-heavy
 
 
@@ -70,6 +73,20 @@ def clear_missing_images(content: dict, images: dict[str, bytes]) -> bool:
             slide["image"] = None
             changed = True
     return changed
+
+
+def apply_image_credits(content: dict, credits: dict[str, str]) -> None:
+    """Put each found image's credit line (author, license) on its slide."""
+    for slide in content["slides"]:
+        if slide["image"] and credits.get(slide["image"]["name"]):
+            slide["image"]["credit"] = credits[slide["image"]["name"]][:120]
+
+
+def _short_text(payload: dict, key: str, limit: int) -> str:
+    value = payload.get(key)
+    return " ".join(value.split())[:limit] if isinstance(value, str) else ""
+
+
 CONVERT_LOCK = threading.Lock()
 
 
@@ -179,13 +196,54 @@ class Handler(SimpleHTTPRequestHandler):
                 latex_source, images = deck.latex, {}
                 if include_images:
                     taken = {int(name[3:].split(".")[0]) for name in deck.images}
-                    images = {**fetch_slide_images(latex_source, skip=taken), **deck.images}
-                if clear_missing_images(deck.content, images):
+                    found, credits = fetch_slide_images_with_credits(latex_source, skip=taken)
+                    images = {**found, **deck.images}
+                    apply_image_credits(deck.content, credits)
+                    clear_missing_images(deck.content, images)
+                    latex_source = render_deck(deck.content)
+                elif clear_missing_images(deck.content, images):
                     latex_source = render_deck(deck.content)
                 response_data: dict = {"latex": latex_source, "content": deck.content}
                 if images:
                     response_data["images"] = encode_images(images)
                 self.send_json(HTTPStatus.OK, response_data)
+                return
+
+            if endpoint == "/api/images/search":
+                payload = self.read_json()
+                query = _short_text(payload, "query", 120)
+                if not query:
+                    raise AppError(HTTPStatus.BAD_REQUEST, "Type what the picture should show.")
+                page = payload.get("page", 1)
+                page = page if type(page) is int and 1 <= page <= 10 else 1
+                if not SEARCH_LIMIT.acquire(timeout=30):
+                    raise AppError(429, "Too many image searches at once. Try again shortly.")
+                try:
+                    results = search_images(query, _short_text(payload, "topic", 200), page)
+                finally:
+                    SEARCH_LIMIT.release()
+                self.send_json(HTTPStatus.OK, {"results": [
+                    {"image": base64.b64encode(r["data"]).decode(), "ext": r["ext"], "credit": r["credit"][:120]}
+                    for r in results
+                ]})
+                return
+
+            if endpoint == "/api/images/diagram":
+                payload = self.read_json()
+                if not diagrams_available():
+                    raise AppError(503, "Drawing diagrams needs an AI key, a LaTeX compiler and Poppler on the server.")
+                if not DIAGRAM_LIMIT.acquire(blocking=False):
+                    raise AppError(429, "Another diagram is being drawn. Try again shortly.")
+                try:
+                    png, code = generate_diagram(
+                        _short_text(payload, "description", 500),
+                        slide_summary(payload.get("slide")),
+                        _short_text(payload, "deckTitle", 200),
+                        call_gemini,
+                    )
+                finally:
+                    DIAGRAM_LIMIT.release()
+                self.send_json(HTTPStatus.OK, {"image": base64.b64encode(png).decode(), "ext": "png", "code": code})
                 return
 
             if endpoint == "/api/render":

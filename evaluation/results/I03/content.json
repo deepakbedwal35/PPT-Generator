@@ -1,6 +1,6 @@
 {
- "title": "Wind Turbine Engineering: An Illustrated Primer",
- "subtitle": "Core principles of rotor mechanics, power generation, and grid integration",
+ "title": "Wind Turbine Engineering: Mechanics, Power, and Grid Integration",
+ "subtitle": "An engineering analysis of modern utility-scale wind turbine systems based on technical primers",
  "titlePage": {
   "presenters": "",
   "course": "",
@@ -12,33 +12,33 @@
  },
  "slides": [
   {
-   "title": "Presentation Agenda",
+   "title": "Agenda",
    "blocks": [
     {
      "type": "numbered",
      "items": [
       {
-       "text": "Examine rotor design and **tower construction** principles for modern utility-scale turbines.",
+       "text": "Review rotor design and tower structural considerations for utility-scale turbines.",
        "children": []
       },
       {
-       "text": "Analyze the **power curve** relationship with wind speed, cut-in, rated, and cut-out thresholds.",
+       "text": "Analyze the power curve relationship with wind speed, cut-in, rated, and cut-out thresholds.",
        "children": []
       },
       {
-       "text": "Compare conventional geared **drivetrains** with direct-drive permanent-magnet generator systems.",
+       "text": "Examine nacelle drivetrain configurations, comparing gearbox systems and direct-drive generators.",
        "children": []
       },
       {
-       "text": "Review **aerodynamic efficiency** limits defined by Betz momentum theory and real rotor performance.",
+       "text": "Understand aerodynamic limits using momentum theory and the **Betz limit**.",
        "children": []
       },
       {
-       "text": "Explore **wind farm layout** strategies to mitigate wake losses and optimize turbine spacing.",
+       "text": "Investigate wind farm layout strategies, wake losses, and wake steering mitigation.",
        "children": []
       },
       {
-       "text": "Understand electrical **grid connection**, voltage step-up, and power electronics integration.",
+       "text": "Explore grid connection infrastructure, voltage step-ups, and power electronics services.",
        "children": []
       }
      ]
@@ -48,27 +48,27 @@
    "source": ""
   },
   {
-   "title": "Rotor and Tower Construction",
+   "title": "Rotor and Tower Mechanics",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "Modern utility-scale turbines predominantly utilize a **three-blade horizontal-axis** rotor configuration.",
+       "text": "Modern utility-scale wind turbines almost universally utilize a **three-blade horizontal-axis rotor** configuration.",
        "children": [
-        "Figure 1: Three-blade horizontal-axis rotor mounted on a tubular tower."
+        "Three-blade horizontal-axis rotor mounted on a tubular tower."
        ]
       },
       {
-       "text": "Three blades offer an optimal balance between **aerodynamic efficiency**, cost, and smooth rotational dynamics.",
+       "text": "Three blades provide an optimal aerodynamic efficiency, cost, and smooth rotation balance compared to wobbling two-blade rotors.",
        "children": []
       },
       {
-       "text": "Blades for large offshore machines exceed **100 metres** and use glass- or carbon-fibre reinforced epoxy.",
+       "text": "Blades for large offshore machines exceed **100 metres** in length and are constructed from glass- or carbon-fibre reinforced epoxy.",
        "children": []
       },
       {
-       "text": "Taller towers elevate the rotor into faster, less turbulent wind to increase **annual energy yield**.",
+       "text": "Taller towers lift the rotor into faster, less turbulent wind, directly raising the **annual energy yield** as wind speed grows with height.",
        "children": []
       }
      ]
@@ -76,73 +76,84 @@
    ],
    "image": {
     "name": "img3",
-    "query": "Figure 1: Three-blade horizontal-axis rotor mounted on a tubular tower."
+    "query": "Figure 1: Three-blade horizontal-axis rotor mounted on a tubular tower.",
+    "credit": ""
    },
    "source": "p. 1"
   },
   {
-   "title": "Turbine Power Curve and Wind Speeds",
+   "title": "The Turbine Power Curve",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "Generation begins at the **cut-in speed** of approximately $3\\,\\text{m/s}$.",
+       "text": "The power curve plots electrical output against hub-height wind speed across distinct operational zones.",
        "children": []
       },
       {
-       "text": "Power scales roughly with the **cube of wind speed** between cut-in and rated speed around $12\\,\\text{m/s}$.",
-       "children": [
-        "Kinetic power of the air stream is defined as $P = \\frac{1}{2}\\rho A v^3$."
-       ]
-      },
-      {
-       "text": "Blades are actively pitched above **rated speed** to maintain a constant electrical output.",
+       "text": "Below the **cut-in speed** of about $3\\,\\text{m/s}$, the turbine does not generate electricity.",
        "children": []
       },
       {
-       "text": "Rotors are brought to a complete stop at the **cut-out speed** of about $25\\,\\text{m/s}$ to protect the structure.",
+       "text": "Between cut-in and **rated speed** around $12\\,\\text{m/s}$, power rises roughly with the cube of wind speed based on kinetic power $P = \\frac{1}{2} \\rho A v^3$.",
+       "children": []
+      },
+      {
+       "text": "Above rated speed, blades are pitched to hold constant output until the **cut-out speed** of about $25\\,\\text{m/s}$ stops the rotor.",
        "children": []
       }
      ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Operational Parameters",
+     "text": "Power $P = \\frac{1}{2} \\rho A v^3$; operational thresholds at $3\\,\\text{m/s}$, $12\\,\\text{m/s}$, and $25\\,\\text{m/s}$."
     }
    ],
    "image": {
     "name": "img4",
-    "query": "Figure 2: Typical power curve with cut-in, rated and cut-out wind speeds."
+    "query": "Figure 2: Typical power curve with cut-in, rated and cut-out wind speeds.",
+    "credit": ""
    },
    "source": "p. 2"
   },
   {
-   "title": "Inside the Nacelle Drivetrain",
+   "title": "Inside the Nacelle: Drivetrain Options",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "The slow **main shaft** operates at $10$ to $20\\,\\text{rpm}$ inside the nacelle housing.",
-       "children": [
-        "Figure 3: Drivetrain inside the nacelle: main shaft, gearbox, generator and brake."
-       ]
-      },
-      {
-       "text": "A **gearbox** raises shaft speed to approximately $1500\\,\\text{rpm}$ for conventional induction generators.",
+       "text": "The nacelle houses the primary drivetrain, converting low-speed rotor rotation into high-speed generator input.",
        "children": []
       },
       {
-       "text": "Direct-drive alternatives eliminate the gearbox in favor of large **permanent-magnet generators** to reduce maintenance.",
+       "text": "Traditional designs use a slow **main shaft** ($10-20\\,\\text{rpm}$) driving a gearbox that raises speed to about $1500\\,\\text{rpm}$ for an induction generator.",
        "children": []
       },
       {
-       "text": "A **mechanical brake** and blade pitch system work in tandem to safely halt rotor movement.",
+       "text": "**Direct-drive** designs eliminate the gearbox entirely, using a large permanent-magnet generator instead.",
+       "children": []
+      },
+      {
+       "text": "Direct-drive trades higher initial magnet cost for fewer moving parts and reduced maintenance, which is critical for **offshore applications**.",
        "children": []
       }
      ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Core Components",
+     "text": "Includes main shaft, gearbox, generator, mechanical brake, and blade pitch system."
     }
    ],
    "image": {
     "name": "img5",
-    "query": "Figure 3: Drivetrain inside the nacelle: main shaft, gearbox, generator and brak"
+    "query": "Figure 3: Drivetrain inside the nacelle: main shaft, gearbox, generator and brak",
+    "credit": ""
    },
    "source": "p. 2"
   },
@@ -153,29 +164,32 @@
      "type": "bullets",
      "items": [
       {
-       "text": "Turbines cannot extract all wind kinetic energy because air must retain **momentum** to exit the rotor plane.",
-       "children": [
-        "Figure 4: Power coefficient versus axial induction factor, peaking at the Betz limit."
-       ]
-      },
-      {
-       "text": "Momentum theory expresses the power coefficient as $C_p = 4a(1-a)^2$ using the **axial induction factor** $a$.",
+       "text": "No turbine can extract 100 percent of the wind's kinetic energy because air must retain velocity to exit the rotor disc.",
        "children": []
       },
       {
-       "text": "The theoretical maximum efficiency is $16/27$, or approximately **$59.3\\%$**, achieved at a factor of $a = 1/3$.",
+       "text": "Momentum theory defines the **power coefficient** $C_p = 4a(1 - a)^2$, where $a$ represents the axial induction factor.",
        "children": []
       },
       {
-       "text": "Real rotors achieve a $C_p$ between $0.45$ and **$0.50$** due to blade drag, tip losses, and wake rotation.",
+       "text": "The theoretical maximum efficiency is $16/27$ or approximately **$59.3\\%$**, occurring at $a = 1/3$, known as the Betz limit.",
+       "children": []
+      },
+      {
+       "text": "Real-world rotors achieve a $C_p$ of $0.45$ to $0.50$ due to blade drag, tip losses, and wake rotation.",
        "children": []
       }
      ]
+    },
+    {
+     "type": "equation",
+     "latex": "C_p = 4a(1 - a)^2 \\quad \\text{(Max: } \\frac{16}{27} \\approx 59.3\\% \\text{ at } a = \\frac{1}{3}\\text{)}"
     }
    ],
    "image": {
     "name": "img6",
-    "query": "Figure 4: Power coefficient versus axial induction factor, peaking at the Betz l"
+    "query": "Figure 4: Power coefficient versus axial induction factor, peaking at the Betz l",
+    "credit": ""
    },
    "source": "pp. 2–3"
   },
@@ -186,29 +200,34 @@
      "type": "bullets",
      "items": [
       {
-       "text": "Downstream **wakes** from upstream rotors create slower and more turbulent wind conditions, causing significant shadowing effects.",
-       "children": [
-        "Figure 5: Wind farm layout with turbines spaced in rows across the prevailing wind."
-       ]
-      },
-      {
-       "text": "Turbines are typically spaced 5 to 10 rotor diameters apart along the prevailing wind direction and 3 to 5 across it.",
+       "text": "Turbines in a wind farm shade each other, creating a slower and more turbulent **wake** downwind from every rotor.",
        "children": []
       },
       {
-       "text": "Wake effects account for approximately **10 percent** of potential output losses in large offshore wind installations.",
+       "text": "To limit wake losses, turbines are spaced **5 to 10 rotor diameters** in-line and **3 to 5 diameters** cross-wind.",
        "children": []
       },
       {
-       "text": "**Wake steering** techniques use intentional upstream yawing to deflect wakes away from downstream machines.",
+       "text": "Even with optimal spacing, wake effects account for roughly **10 percent** of potential output losses in large offshore farms.",
+       "children": []
+      },
+      {
+       "text": "**Wake steering** techniques intentionally yaw upstream turbines slightly to deflect wakes away from downstream machines.",
        "children": []
       }
      ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Layout Strategy",
+     "text": "Optimizing spatial arrangement and utilizing active wake steering minimizes downstream velocity deficits and turbulence intensity."
     }
    ],
    "image": {
     "name": "img7",
-    "query": "Figure 5: Wind farm layout with turbines spaced in rows across the prevailing wi"
+    "query": "Figure 5: Wind farm layout with turbines spaced in rows across the prevailing wi",
+    "credit": ""
    },
    "source": "p. 3"
   },
@@ -219,24 +238,28 @@
      "type": "bullets",
      "items": [
       {
-       "text": "Individual turbine outputs step up to a medium-voltage collector system, commonly rated at **33 kV**.",
+       "text": "Each turbine output is stepped up to a medium-voltage collector system, commonly **33 kV**, before reaching a transmission substation.",
        "children": []
       },
       {
-       "text": "Substations further elevate voltage levels to match primary **transmission grid** requirements.",
-       "children": [
-        "Figure 6: Grid connection through a substation, with optional battery storage."
-       ]
-      },
-      {
-       "text": "Grid operators integrate forecasting, energy reserves, and battery storage to balance variable **wind supply**.",
+       "text": "Grid operators combine advanced **forecasting**, spinning reserves, and **battery storage** to balance variable wind supply with fluctuating demand.",
        "children": []
       },
       {
-       "text": "Advanced power electronics provide vital grid services including **reactive power support** and **fault ride-through**.",
+       "text": "**Power electronics** embedded in modern turbines deliver essential grid services including reactive power support and fault ride-through capabilities.",
+       "children": []
+      },
+      {
+       "text": "Substation infrastructure completes the transmission pathway from localized multi-turbine arrays to regional electrical grids.",
        "children": []
       }
      ]
+    },
+    {
+     "type": "box",
+     "style": "alert",
+     "title": "Integration Summary",
+     "text": "Reliable integration requires robust 33 kV collector networks, power electronics for stability, and energy storage to manage intermittency."
     }
    ],
    "image": null,

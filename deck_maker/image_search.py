@@ -1,12 +1,18 @@
-"""Image search and download using Wikimedia Commons (no API key required)."""
+"""Image search and download from Wikimedia Commons and Openverse (no API keys required).
+
+Openverse adds Creative Commons images from Flickr, museums and other collections. Every result
+carries a short credit line (author and license), shown under the picture on the slide.
+"""
 
 from __future__ import annotations
 
 import base64
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
+import html
 import json
 import re
 import threading
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -103,6 +109,32 @@ def search_candidates(query: str, focus: str | None = None, context: str = "") -
     deck topic), a result must also mention at least one of its words, so a generic slide
     title like 'Weight Updates' cannot pull in a picture of bathroom scales.
     """
+    return [found.url for found in wikimedia_results(query, focus, context)]
+
+
+@dataclass(frozen=True)
+class Found:
+    url: str
+    credit: str
+
+
+def _plain(text: str) -> str:
+    return " ".join(re.sub(r"<[^>]+>", " ", html.unescape(text)).split())
+
+
+def _wikimedia_credit(page: dict) -> str:
+    meta = ((page.get("imageinfo") or [{}])[0].get("extmetadata")) or {}
+    artist = re.sub(r"\bUser:\s*", "", _plain(str((meta.get("Artist") or {}).get("value", ""))))
+    artist = re.split(r"\s*[:(;]\s*", artist)[0][:50].strip(" ,")
+    license_name = _plain(str((meta.get("LicenseShortName") or {}).get("value", "")))[:40]
+    parts = [p for p in (artist, license_name) if p]
+    return ", ".join(parts + ["Wikimedia Commons"])
+
+
+def wikimedia_results(
+    query: str, focus: str | None = None, context: str = "", offset: int = 0, min_relevance: float | None = None
+) -> list[Found]:
+    """Safe, relevant Commons images for a query, best first (see search_candidates)."""
     focus = focus or query
     if not query.strip() or is_unsafe_text(query) or not _subject_words(focus):
         return []
@@ -113,10 +145,11 @@ def search_candidates(query: str, focus: str | None = None, context: str = "") -
         "gsrnamespace": "6",
         "prop": "imageinfo",
         "iiprop": "url|mime|extmetadata",
-        "iiextmetadatafilter": "Categories|ImageDescription|ObjectName|Restrictions",
+        "iiextmetadatafilter": "Categories|ImageDescription|ObjectName|Restrictions|Artist|LicenseShortName",
         "iiurlwidth": "800",
         "format": "json",
         "gsrlimit": "15",
+        "gsroffset": str(offset),
     })
     request = urllib.request.Request(
         f"https://commons.wikimedia.org/w/api.php?{params}",
@@ -126,11 +159,11 @@ def search_candidates(query: str, focus: str | None = None, context: str = "") -
         with urllib.request.urlopen(request, timeout=15) as response:
             data = json.load(response)
         pages = data.get("query", {}).get("pages", {})
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, AttributeError):
         return []
-    threshold = _min_relevance(focus)
+    threshold = _min_relevance(focus) if min_relevance is None else min_relevance
     context_words = _subject_words(context)
-    scored: list[tuple[float, int, str]] = []
+    scored: list[tuple[float, int, Found]] = []
     for page in pages.values():
         info = (page.get("imageinfo") or [{}])[0]
         thumb = info.get("thumburl")
@@ -140,9 +173,74 @@ def search_candidates(query: str, focus: str | None = None, context: str = "") -
         if context_words and not context_words & words:
             continue
         score = _relevance(words, focus)
-        if score >= threshold:
-            scored.append((-score, page.get("index", 999), thumb))
-    return [thumb for _, _, thumb in sorted(scored)]
+        if score >= threshold and score > 0:
+            scored.append((-score, page.get("index", 999), Found(thumb, _wikimedia_credit(page))))
+    return [found for _, _, found in sorted(scored, key=lambda item: item[:2])]
+
+
+_LICENSE_NAMES = {"cc0": "CC0", "pdm": "Public domain"}
+
+
+def _openverse_credit(item: dict) -> str:
+    license_code = str(item.get("license") or "").lower()
+    if license_code in _LICENSE_NAMES:
+        license_name = _LICENSE_NAMES[license_code]
+    else:
+        license_name = f"CC {license_code.upper()} {item.get('license_version') or ''}".strip()
+    creator = _plain(str(item.get("creator") or ""))[:60]
+    source = str(item.get("source") or item.get("provider") or "").replace("_", " ").title()
+    return ", ".join(p for p in (creator, license_name, source) if p)
+
+
+def openverse_results(
+    query: str, focus: str | None = None, context: str = "", page: int = 1, min_relevance: float | None = None
+) -> list[Found]:
+    """Safe, relevant Creative Commons images from Openverse (Wikimedia's own files are skipped,
+    because Commons is searched directly)."""
+    focus = focus or query
+    if not query.strip() or is_unsafe_text(query) or not _subject_words(focus):
+        return []
+    params = urllib.parse.urlencode({"q": query, "page_size": "20", "page": str(page), "mature": "false"})
+    request = urllib.request.Request(
+        f"https://api.openverse.org/v1/images/?{params}", headers={"User-Agent": _USER_AGENT}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            items = json.load(response).get("results") or []
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, AttributeError):
+        return []
+    threshold = _min_relevance(focus) if min_relevance is None else min_relevance
+    context_words = _subject_words(context)
+    scored: list[tuple[float, int, Found]] = []
+    for position, item in enumerate(items):
+        if not isinstance(item, dict) or item.get("mature") or item.get("source") == "wikimedia":
+            continue
+        tags = " ".join(str(t.get("name", "")) for t in item.get("tags") or [] if isinstance(t, dict))
+        text = f"{item.get('title') or ''} {tags}"
+        if is_unsafe_text(text) or (item.get("filetype") or "jpg").lower() not in ("jpg", "jpeg", "png"):
+            continue
+        url = item.get("thumbnail") or item.get("url")
+        if not url:
+            continue
+        words = {_stem(w) for w in re.findall(r"[A-Za-z]+", text)}
+        if context_words and not context_words & words:
+            continue
+        score = _relevance(words, focus)
+        if score >= threshold and score > 0:
+            scored.append((-score, position, Found(url, _openverse_credit(item))))
+    return [found for _, _, found in sorted(scored, key=lambda item: item[:2])]
+
+
+def find_images(
+    query: str, focus: str | None = None, context: str = "", page: int = 1, min_relevance: float | None = None
+) -> list[Found]:
+    """Commons results first, then Openverse, without duplicates. Both are searched in parallel."""
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        commons = pool.submit(wikimedia_results, query, focus, context, (page - 1) * 15, min_relevance)
+        openverse = pool.submit(openverse_results, query, focus, context, page, min_relevance)
+        results = commons.result() + openverse.result()
+    seen: set[str] = set()
+    return [f for f in results if not (f.url in seen or seen.add(f.url))]
 
 
 def search_wikimedia(query: str) -> str | None:
@@ -260,34 +358,52 @@ def _queries(hint: str, title: str, topic: str) -> list[tuple[str, str, str]]:
 _used_lock = threading.Lock()
 
 
+def _image_ext(data: bytes) -> str | None:
+    """'png' or 'jpg' from the file's first bytes, or None for anything pdflatex cannot embed."""
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return "jpg"
+    return None
+
+
 def _fetch_one(
     frame_number: int, hint: str, title: str, topic: str, used: set[str]
-) -> tuple[str, bytes] | None:
-    """Try specific queries in turn and download the best relevant image not already used."""
+) -> tuple[str, bytes, str] | None:
+    """Try specific queries in turn and download the best relevant image not already used.
+
+    Returns (filename, bytes, credit)."""
     for query, focus, context in _queries(hint, title, topic):
-        for url in search_candidates(query, focus, context):
+        for found in find_images(query, focus, context):
             with _used_lock:
-                if url in used:
+                if found.url in used:
                     continue
-                used.add(url)
-            data = download_image(url)
-            if data:
-                ext = "png" if url.lower().split("?")[0].endswith(".png") else "jpg"
-                return f"img{frame_number}.{ext}", data
+                used.add(found.url)
+            data = download_image(found.url)
+            ext = _image_ext(data) if data else None
+            if ext:
+                return f"img{frame_number}.{ext}", data, found.credit
     return None
 
 
 def fetch_slide_images(latex: str, skip: set[int] | frozenset[int] = frozenset()) -> dict[str, bytes]:
+    """Search and download images for every \\includegraphics{imgN} in the LaTeX (see fetch_slide_images_with_credits)."""
+    return fetch_slide_images_with_credits(latex, skip)[0]
+
+
+def fetch_slide_images_with_credits(
+    latex: str, skip: set[int] | frozenset[int] = frozenset()
+) -> tuple[dict[str, bytes], dict[str, str]]:
     """Search and download images for every \\includegraphics{imgN} in the LaTeX.
 
-    Uses Wikimedia Commons — no API key required.
-    Returns a dict mapping filenames (e.g. 'img2.jpg') to image bytes.
+    Uses Wikimedia Commons and Openverse; no API key required.
+    Returns ({'img2.jpg': bytes}, {'img2': 'credit line'}).
     Images are fetched in parallel for speed. Frame numbers in `skip` already have an image
     (for example a figure from the reference PDF) and are not searched.
     """
     refs = [n for n in image_references(latex) if n not in skip]
     if not refs:
-        return {}
+        return {}, {}
 
     titles = extract_frame_titles(latex)
     hints = extract_image_hints(latex)
@@ -295,15 +411,44 @@ def fetch_slide_images(latex: str, skip: set[int] | frozenset[int] = frozenset()
 
     tasks = [(n, hints.get(n, ""), titles.get(n, "")) for n in dict.fromkeys(refs)]
     images: dict[str, bytes] = {}
+    credits: dict[str, str] = {}
     used: set[str] = set()
     with ThreadPoolExecutor(max_workers=min(len(tasks), 4)) as pool:
         futures = {pool.submit(_fetch_one, n, hint, title, topic, used): n for n, hint, title in tasks}
         for future in as_completed(futures):
             result = future.result()
             if result:
-                images[result[0]] = result[1]
+                name, data, credit = result
+                images[name] = data
+                credits[name.rsplit(".", 1)[0]] = credit
+    return images, credits
 
-    return images
+
+SEARCH_PAGE_SIZE = 6
+
+
+def search_images(query: str, topic: str = "", page: int = 1) -> list[dict]:
+    """Images for the editor's per-slide search: up to SEARCH_PAGE_SIZE downloaded results.
+
+    The person typed or confirmed the query, so any subject word in common is enough;
+    the deck topic only orders the search, it is not required in each result.
+    Returns [{'data': bytes, 'ext': 'jpg', 'credit': str, 'url': str}]."""
+    query = " ".join(query.split())[:120]
+    results = find_images(query, query, "", page=page, min_relevance=0.01)
+    if len(results) < SEARCH_PAGE_SIZE and topic and page == 1:
+        extra = find_images(f"{query} {_keywords(topic)}", query, "", page=1, min_relevance=0.01)
+        known = {f.url for f in results}
+        results += [f for f in extra if f.url not in known]
+    chosen = results[: SEARCH_PAGE_SIZE * 2]  # some downloads fail; keep spares
+
+    def fetch(found: Found) -> dict | None:
+        data = download_image(found.url)
+        ext = _image_ext(data) if data else None
+        return {"data": data, "ext": ext, "credit": found.credit, "url": found.url} if ext else None
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        downloaded = [item for item in pool.map(fetch, chosen) if item]
+    return downloaded[:SEARCH_PAGE_SIZE]
 
 
 def encode_images(images: dict[str, bytes]) -> dict[str, str]:
@@ -313,4 +458,4 @@ def encode_images(images: dict[str, bytes]) -> dict[str, str]:
 
 def decode_images(encoded: dict[str, str]) -> dict[str, bytes]:
     """Decode base64-encoded images back to bytes."""
-    return {name: base64.b64decode(data) for name, data in encoded.items()}
+    return {name: base64.b64decode(data) for name, data in encoded.items() if isinstance(data, str)}

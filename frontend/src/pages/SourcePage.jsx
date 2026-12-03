@@ -4,12 +4,13 @@ import PageHeader from '../components/PageHeader.jsx';
 import { ThemePreview, ThemeSelect } from '../components/ThemePicker.jsx';
 import { input, label, panel, primaryButton, secondaryButton, textLink } from '../components/ui.js';
 import { downloadText } from '../lib/api.js';
+import { base64ToBytes, bytesToBase64, makeZip } from '../lib/zip.js';
 import { useDeck } from '../state/DeckContext.jsx';
 
 const FENCE_RE = /^```(?:latex|tex)?\s*\n([\s\S]*?)\n```$/i;
 
 export default function SourcePage() {
-  const { config, content, latex, latexMode, busy, themeId, editLatex, chooseTheme, compile, report } = useDeck();
+  const { config, content, latex, latexMode, images, busy, themeId, editLatex, chooseTheme, compile, report } = useDeck();
   const navigate = useNavigate();
   const overleafField = useRef(null);
   const editorId = useId();
@@ -24,8 +25,15 @@ export default function SourcePage() {
       event.preventDefault();
       return;
     }
-    overleafField.current.value = encodeURIComponent(latex.trim().replace(FENCE_RE, '$1'));
-    report('Compile the project in Overleaf, download its PDF, then convert it on the Import PDF page. Pictures are not sent to Overleaf.');
+    // Send main.tex and every picture as one zip project, so \includegraphics finds its files in Overleaf.
+    const source = latex.trim().replace(FENCE_RE, '$1');
+    const files = [{ name: 'main.tex', data: new TextEncoder().encode(source) }];
+    for (const [name, data] of Object.entries(images || {})) {
+      files.push({ name, data: base64ToBytes(data) });
+    }
+    overleafField.current.value = `data:application/zip;base64,${bytesToBase64(makeZip(files))}`;
+    const pictures = files.length - 1;
+    report(`Opening the project in Overleaf${pictures ? ` with ${pictures} picture${pictures === 1 ? '' : 's'}` : ''}. Compile it there, download its PDF, then convert it on the Import PDF page.`);
   }
 
   return (
@@ -65,8 +73,9 @@ export default function SourcePage() {
               </button>
             )}
             <form method="post" action="https://www.overleaf.com/docs" target="_blank" onSubmit={openInOverleaf}>
-              <input type="hidden" name="encoded_snip" ref={overleafField} />
+              <input type="hidden" name="snip_uri" ref={overleafField} />
               <input type="hidden" name="engine" value="pdflatex" />
+              <input type="hidden" name="main_document" value="main.tex" />
               <button type="submit" disabled={busy || !hasSource} className={secondaryButton}>
                 Open in Overleaf
               </button>

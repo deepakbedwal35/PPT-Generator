@@ -87,5 +87,6 @@
  "deckTitle": "Kubernetes for Backend Engineers: Moving Beyond Docker",
  "pptxBytes": 1091711,
  "analyseSeconds": 6.4,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

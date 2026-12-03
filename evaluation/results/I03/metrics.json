@@ -7,40 +7,42 @@
  "images": {
   "requested": 5,
   "pdfFigures": 5,
+  "diagrams": 0,
   "web": 0,
-  "found": 5
+  "found": 5,
+  "credited": 0
  },
  "status": "ok",
- "generateSeconds": 7.6,
+ "generateSeconds": 10.1,
  "calls": [
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 2311,
-   "output_tokens": 1455,
+   "prompt_tokens": 2434,
+   "output_tokens": 1703,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 3156,
-   "output_tokens": 445,
+   "prompt_tokens": 6334,
+   "output_tokens": 1425,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 6214,
-   "output_tokens": 1328,
+   "prompt_tokens": 3223,
+   "output_tokens": 578,
    "reason": null
   }
  ],
  "okCalls": 3,
- "promptTokens": 11681,
- "outputTokens": 3228,
+ "promptTokens": 11991,
+ "outputTokens": 3706,
  "modelsUsed": {
   "gemini-3.5-flash-lite": 3
  },
@@ -51,43 +53,47 @@
  "overfull": [],
  "shrunkSlides": {},
  "smallFontSlides": [
+  3,
   4,
   5,
   6,
   7
  ],
  "wordsPerSlide": [
-  71,
-  68,
+  65,
+  82,
+  115,
   88,
-  74,
-  92,
-  87,
-  70
+  86,
+  95,
+  94
  ],
- "avgWords": 78.6,
+ "avgWords": 89.3,
  "sparseSlides": [],
  "emptySlides": [],
  "denseSlides": [],
  "blockTypes": {
   "numbered": 1,
-  "bullets": 6
+  "bullets": 6,
+  "box": 4,
+  "equation": 1
  },
  "math": {
-  "inline": 15,
+  "inline": 18,
   "inlineFallback": 0,
-  "equations": 0,
+  "equations": 1,
   "equationFallback": 0,
   "failedSamples": []
  },
  "textbackslashInLatex": 0,
  "droppedCharsInTitle": 0,
+ "droppedLetterRatio": 0.0,
  "titlePage": {
   "title": "shown",
   "subtitle": "shown",
   "basedOn": "shown"
  },
- "deckTitle": "Wind Turbine Engineering: An Illustrated Primer",
+ "deckTitle": "Wind Turbine Engineering: Mechanics, Power, and Grid Integration",
  "sources": {
   "withFooter": 5,
   "withoutFooter": [
@@ -103,7 +109,7 @@
    "p. 3"
   ]
  },
- "pptxBytes": 847180,
- "analyseSeconds": 5.1,
+ "pptxBytes": 874314,
+ "analyseSeconds": 5.3,
  "verdict": "pass"
 }

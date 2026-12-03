@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addTableColumn, addTableRow, blankBlock, blankSlide, imageSource, insertAt, move, previewFor, removeAt,
-  removeTableColumn, slideLabel, updateSlide, MAX_TABLE_COLUMNS,
+  removeTableColumn, slideLabel, updateSlide, MAX_TABLE_COLUMNS, nextImageName, usedImages,
 } from './deckContent.js';
 
 const content = { title: 'T', slides: [{ title: 'A' }, { title: 'B' }, { title: 'C' }] };
@@ -88,5 +88,18 @@ describe('previewFor', () => {
   it('has no preview for hand-written LaTeX or an unbuilt deck', () => {
     expect(previewFor({ slides: ['x'], builtContent: null }, built, 1).image).toBe('');
     expect(previewFor({ slides: [], builtContent: built }, built, 1).image).toBe('');
+  });
+});
+
+describe('picture names', () => {
+  const deck = { slides: [{ image: { name: 'img2' } }, { image: null }, { image: { name: 'img3' } }] };
+
+  it('picks a name no slide or stored picture uses', () => {
+    expect(nextImageName(deck, { 'img1.png': 'x' })).toBe('img4');
+    expect(nextImageName({ slides: [] }, {})).toBe('img1');
+  });
+
+  it('keeps only pictures that a slide still shows', () => {
+    expect(usedImages(deck, { 'img1.png': 'a', 'img2.jpg': 'b', 'img3.png': 'c' })).toEqual({ 'img2.jpg': 'b', 'img3.png': 'c' });
   });
 });

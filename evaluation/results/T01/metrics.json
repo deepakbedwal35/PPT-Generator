@@ -95,5 +95,6 @@
  "deckTitle": "The Mechanics of Photosynthesis",
  "pptxBytes": 729515,
  "analyseSeconds": 6.3,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

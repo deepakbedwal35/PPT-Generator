@@ -13,7 +13,7 @@ export default function PrivacyPage() {
 
       <Section title="What you send">
         <List>
-          <li>The topic or brief you type, the number of slides and your picture setting.</li>
+          <li>The topic or brief you type and your picture setting.</li>
           <li>A reference PDF or pasted source text, if you provide one.</li>
           <li>
             Title slide details, such as names, roll numbers, course, guide and institution, if you enter them.
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
             use a remote compilation service, your Beamer source is sent to that service to produce the PDF.
           </li>
           <li>
-            <strong>Overleaf.</strong> Only if you click Open in Overleaf, your browser sends the Beamer source
+            <strong>Overleaf.</strong> Only if you click Open in Overleaf, your browser sends the Beamer source and its pictures
             directly to Overleaf, and{' '}
             <a href="https://www.overleaf.com/legal" className={textLink} rel="noreferrer">Overleaf's policies</a> apply.
           </li>

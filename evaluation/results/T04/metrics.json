@@ -87,5 +87,6 @@
  "deckTitle": "Mastering Cryptobiosis: The Extreme Survival Mechanisms of Tardigrades",
  "pptxBytes": 968895,
  "analyseSeconds": 5.5,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

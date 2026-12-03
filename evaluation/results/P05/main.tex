@@ -1,0 +1,169 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% deck-theme:start
+\usetheme{default}
+\definecolor{deckcanvas}{RGB}{28,31,36}
+\setbeamercolor{background canvas}{bg=deckcanvas}
+\setbeamercolor{normal text}{fg=white!90!black,bg=deckcanvas}
+\usecolortheme[RGB={120,196,170}]{structure}
+\setbeamercolor{block title}{fg=white,bg=white!16!deckcanvas}
+\setbeamercolor{block body}{fg=white!90!black,bg=white!8!deckcanvas}
+\setbeamercolor{block title example}{fg=white,bg=white!16!deckcanvas}
+\setbeamercolor{block body example}{fg=white!90!black,bg=white!8!deckcanvas}
+\setbeamercolor{block title alerted}{fg=white,bg=red!45!deckcanvas}
+\setbeamercolor{block body alerted}{fg=white!90!black,bg=white!8!deckcanvas}
+\setbeamertemplate{footline}[frame number]
+% deck-theme:end
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\large}
+\title[Foundations of Probability]{Foundations of Probability: Law of Large Numbers and Central Limit Theorem}
+\subtitle{Mathematical principles governing random sums, averages, and asymptotic normality}
+\author{}
+\institute[]{Based on: grinstead\_probability.pdf}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Agenda: Foundations of Probability Limits}
+\begin{enumerate}
+  \item Reviewing the frequency interpretation of probability and long-run empirical stability.
+  \item Establishing the \textbf{Chebyshev Inequality} for discrete and continuous random variables.
+  \item Proving the \textbf{Weak Law of Large Numbers} for independent trials processes.
+  \item Analyzing the \textbf{Central Limit Theorem} for binomial distributions and general sums.
+  \item Exploring continuous variable extensions and practical statistical applications.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Frequency Interpretation and the Law of Averages}
+\begin{itemize}
+  \item Probability can be viewed intuitively as the long-run frequency with which an outcome occurs over repeated trials.
+  \item James Bernoulli first proved the Law of Large Numbers in his 1713 work \textbf{Ars Conjectandi}.
+  \item The \textbf{Strong Law of Large Numbers} states that the proportion of 1s in an infinite binary sequence tends to $1/2$ with probability $1$.
+  \begin{itemize}
+    \item Strong Law of Large Numbers: $P(\lim (S_n/n) = p) = 1$ for Bernoulli trials with success probability $p$.
+  \end{itemize}
+  \item Independent trials processes form the foundation of classical probability theory and statistical modeling.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 313, 318}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{The Chebyshev Inequality}
+\begin{itemize}
+  \item Let $X$ be a discrete random variable with expected value $\mu$ and variance $\sigma^2$, and let $\epsilon$ be a positive real number.
+  \item The \textbf{Chebyshev Inequality} states that $P(|X - \mu| \geq \epsilon)$ is less than or equal to $V(X) / \epsilon^2$.
+  \item For any random variable, the probability of a deviation from the mean of more than $k$ standard deviations is at most $1/k^2$.
+  \begin{itemize}
+    \item $P(|X - \mu| \geq k\sigma) \leq 1 / k^2$; for $k = 5$, the probability of deviation is at most $0.04$.
+  \end{itemize}
+  \item Although crude for specific distributions, the inequality applies universally and enables proof of the Law of Large Numbers.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 314, 324}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Weak Law of Large Numbers for Discrete Variables}
+\begin{itemize}
+  \item Let $X_1, X_2, \dots, X_n$ be an independent trials process with finite expected value $\mu$ and finite variance $\sigma^2$.
+  \item Let $S_n = X_1 + X_2 + \dots + X_n$ represent the sum of the random variables in the process.
+  \item Applying \textbf{Chebyshev's inequality} to $S_n/n$ yields a variance of $\sigma^2 / n$.
+  \begin{itemize}
+    \item $V(S_n/n) = \sigma^2 / n$; as $n \rightarrow \infty$, $P(|S_n/n - \mu| < \epsilon) \rightarrow 1$.
+  \end{itemize}
+  \item As $n$ approaches infinity, the probability $P(|S_n/n - \mu| \geq \epsilon)$ tends to $0$ for any positive $\epsilon$.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 315, 324}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Bernoulli Trials and Empirical Coin Tossing}
+\begin{exampleblock}{Coin Tossing Simulation}
+For 100 coin tosses, the distribution of heads concentrates tightly around the expected value of 50. As $n$ grows, the empirical proportion concentrates within $(.45, .55)$.
+\end{exampleblock}
+\begin{itemize}
+  \item For \textbf{Bernoulli trials} with success probability $p$, let $X_j$ equal $1$ for success and $0$ for failure.
+  \item $S_n$ represents the total number of successes in $n$ trials, making $S_n/n$ the sample proportion.
+  \item The Law of Large Numbers guarantees that the proportion of successes converges in probability to $p$ as $n$ increases.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 269, 316}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Law of Large Numbers for Continuous Variables}
+\begin{itemize}
+  \item Continuous random variables with density function $f$, finite mean $\mu$, and finite variance $\sigma^2$ follow an analogous law.
+  \item The continuous Chebyshev inequality states $P(|X - \mu| \geq \epsilon) \leq \frac{\sigma^2}{\epsilon^2}$ for any positive $\epsilon > 0$.
+  \item The Law of Large Numbers requires a \textbf{finite variance}; if $\sigma^2$ is infinite, the theorem may fail entirely.
+  \item The \textbf{Cauchy density} has undefined expected value and variance, causing the sample average distribution to remain unchanged as $n$ increases.
+  \begin{itemize}
+    \item Cauchy density function: $f_{A_n}(x) = \frac{1}{\pi(1 + x^2)}$
+    \item The distribution does not contract with $n$
+  \end{itemize}
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 324, 328}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Introduction to the Central Limit Theorem}
+\begin{itemize}
+  \item The \textbf{Central Limit Theorem} states that the distribution of the sum of independent random variables is well-approximated by a normal density.
+  \item The standard normal density function is given by $\varphi(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2 / 2}$ with total area under the curve equal to $1$.
+  \item The theorem applies when independent random variables each contribute a small amount to the total sum.
+  \item Unlike the Law of Large Numbers, the Central Limit Theorem provides detailed information about the \textbf{shape} of the standardized distribution.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 333, 358}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Central Limit Theorem for Binomial Distributions}
+\begin{itemize}
+  \item Let $S_n$ be the number of successes in $n$ Bernoulli trials with success probability $p$ and $q = 1 - p$.
+  \item Individual binomial probabilities tend to $0$ as $n$ tends to infinity, necessitating \textbf{interval probability calculations}.
+  \item The standardized sum is defined as $S_n^* = \frac{S_n - np}{\sqrt{npq}}$, which always has expected value $0$ and variance $1$.
+  \item Theorem 9.2 states that the limit of the standardized binomial distribution approaches the standard normal integral as $n$ approaches infinity.
+  \begin{itemize}
+    \item $\lim_{n \to \infty} P\left(a \leq \frac{S_n - np}{\sqrt{npq}} \leq b\right) = \int_a^b \varphi(x)\,dx$
+  \end{itemize}
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 241, 338}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Discrete Independent Trials and General Sums}
+\begin{exampleblock}{Example 9.5: Rolling a Die 420 Times}
+For 420 rolls of a die, each $X_j$ has expected value $\mu = 7/2$ and variance $\sigma^2 = 35/12$. The expected sum $E(S_{420}) = 1470$ and standard deviation $\sigma(S_{420}) = 35$. Normal approximation yields $P(1400 \leq S_{420} \leq 1550) \approx NA(-2.01, 2.30) = .9670$.
+\end{exampleblock}
+\begin{itemize}
+  \item The Central Limit Theorem extends to any independent trials process where individual trials have \textbf{finite variance}.
+  \item Theorem 9.4 formulates the general discrete sum limit using the standard normal density $\varphi(x)$ and scaled parameters.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 269, 351}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Continuous Independent Trials and Density Functions}
+\begin{itemize}
+  \item Let $S_n$ be the sum of $n$ independent continuous random variables with common density function $p$, mean $\mu$, and variance $\sigma^2$.
+  \item The standardized sum is given by $S_n^* = \frac{S_n - n\mu}{\sqrt{n}\sigma}$, ensuring mean $0$ and variance $1$ for all $n$.
+  \item As demonstrated with exponential and uniform distributions, standardized sums converge to the \textbf{standard normal density} $\varphi(x)$.
+  \item The \textbf{moment generating function} and characteristic functions provide rigorous tools to prove asymptotic normality via limits of $g_n^*(t) \rightarrow e^{t^2/2}$.
+\end{itemize}
+  \par\vfill{\tiny\color{gray} Source: pp. 407, 410}
+\end{frame}
+
+\begin{frame}[t,shrink=1]{Key Takeaways: LLM, CLT, and Practical Estimation}
+  \small
+\begin{itemize}
+  \item The \textbf{Law of Large Numbers} guarantees the consistency of sample means, ensuring they converge to expected values under finite variance conditions.
+  \item The \textbf{Central Limit Theorem} establishes asymptotic normality for standardized sums, providing powerful approximations for independent trials processes.
+  \item Practical statistical estimation relies on using the sample variance $\bar{\sigma}^2$ to approximate $\sigma^2$ for determining confidence levels.
+  \item Chebyshev's inequality provides a universal probability bound for any random variable, though the Central Limit Theorem generally yields tighter estimates.
+\end{itemize}
+\begin{alertblock}{Summary of Limit Theorems}
+We rely on the Law of Large Numbers for estimating the variance, and the Central Limit Theorem for estimating the mean and determining confidence intervals.
+\end{alertblock}
+\end{frame}
+
+\end{document}

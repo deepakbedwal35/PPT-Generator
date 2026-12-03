@@ -41,9 +41,9 @@ from deck_maker.config import load_environment  # noqa: E402
 from deck_maker.content import latex_escape, safe_math  # noqa: E402
 from deck_maker.converter import convert_pdf  # noqa: E402
 from deck_maker.exceptions import AppError  # noqa: E402
-from deck_maker.image_search import fetch_slide_images  # noqa: E402
+from deck_maker.image_search import fetch_slide_images_with_credits  # noqa: E402
 from deck_maker.content import render_deck  # noqa: E402
-from deck_maker.server import clear_missing_images  # noqa: E402
+from deck_maker.server import apply_image_credits, clear_missing_images  # noqa: E402
 from scripts.render_theme_previews import apply_theme  # noqa: E402
 
 CASES = HERE / "cases.json"
@@ -286,12 +286,15 @@ def generate(case: dict, folder: Path) -> dict:
         title_page=case.get("titlePage"), **load_source(case),
     )
     latex, images, web = deck.latex, {}, {}
+    requested_images = sum(1 for s in deck.content["slides"] if s["image"])
     if case["includeImages"]:
         taken = {int(name[3:].split(".")[0]) for name in deck.images}
-        web = fetch_slide_images(latex, skip=taken)
+        web, credits = fetch_slide_images_with_credits(latex, skip=taken)
         images = {**web, **deck.images}
-    requested_images = sum(1 for s in deck.content["slides"] if s["image"])
-    if clear_missing_images(deck.content, images):
+        apply_image_credits(deck.content, credits)
+        clear_missing_images(deck.content, images)
+        latex = render_deck(deck.content)
+    elif clear_missing_images(deck.content, images):
         latex = render_deck(deck.content)
     latex = apply_theme(latex, THEMES[case["theme"]])
     (folder / "main.tex").write_text(latex, encoding="utf-8")
@@ -301,7 +304,10 @@ def generate(case: dict, folder: Path) -> dict:
     img_dir.mkdir()
     for name, data in images.items():
         (img_dir / name).write_bytes(data)
-    return {"requested": requested_images, "pdfFigures": len(deck.images), "web": len(web), "found": len(images)}
+    drawn = deck.diagrams
+    credited = sum(1 for s in deck.content["slides"] if s["image"] and s["image"]["credit"])
+    return {"requested": requested_images, "pdfFigures": len(deck.images) - len(drawn), "diagrams": len(drawn),
+            "web": len(web), "found": len(images), "credited": credited}
 
 
 def analyse(case: dict, folder: Path, metrics: dict) -> None:

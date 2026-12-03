@@ -7,42 +7,60 @@
  "images": {
   "requested": 7,
   "pdfFigures": 0,
-  "web": 3,
-  "found": 3
+  "diagrams": 2,
+  "web": 4,
+  "found": 6,
+  "credited": 4
  },
  "status": "ok",
- "generateSeconds": 17.1,
+ "generateSeconds": 22.8,
  "calls": [
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 809,
-   "output_tokens": 1701,
+   "prompt_tokens": 932,
+   "output_tokens": 1801,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 1705,
-   "output_tokens": 1071,
+   "prompt_tokens": 1834,
+   "output_tokens": 1315,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 1857,
-   "output_tokens": 981,
+   "prompt_tokens": 1749,
+   "output_tokens": 964,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 936,
+   "output_tokens": 252,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 921,
+   "output_tokens": 276,
    "reason": null
   }
  ],
- "okCalls": 3,
- "promptTokens": 4371,
- "outputTokens": 3753,
+ "okCalls": 5,
+ "promptTokens": 6372,
+ "outputTokens": 4608,
  "modelsUsed": {
-  "gemini-3.5-flash-lite": 3
+  "gemini-3.5-flash-lite": 5
  },
  "rateLimitedEvents": 0,
  "compiles": true,
@@ -52,27 +70,31 @@
  "shrunkSlides": {},
  "smallFontSlides": [
   3,
-  4
+  4,
+  6,
+  7,
+  8,
+  9
  ],
  "wordsPerSlide": [
-  61,
-  76,
-  74,
-  65,
-  66,
-  75,
-  82,
-  85,
-  85
+  81,
+  71,
+  69,
+  71,
+  71,
+  73,
+  71,
+  68,
+  66
  ],
- "avgWords": 74.3,
+ "avgWords": 71.2,
  "sparseSlides": [],
  "emptySlides": [],
  "denseSlides": [],
  "blockTypes": {
   "numbered": 1,
   "bullets": 8,
-  "box": 4
+  "box": 8
  },
  "math": {
   "inline": 1,
@@ -83,12 +105,13 @@
  },
  "textbackslashInLatex": 0,
  "droppedCharsInTitle": 0,
+ "droppedLetterRatio": 0.0,
  "titlePage": {
   "title": "shown",
   "subtitle": "shown"
  },
- "deckTitle": "A History of Western Architectural Styles",
- "pptxBytes": 2608911,
- "analyseSeconds": 6.8,
+ "deckTitle": "Evolution of Architectural Styles: From Classical Antiquity to Modernism",
+ "pptxBytes": 3047783,
+ "analyseSeconds": 7.6,
  "verdict": "pass"
 }

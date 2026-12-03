@@ -1,6 +1,6 @@
 {
- "title": "Gothic Architecture: Evolution, Mechanics, and Regional Styles",
- "subtitle": "A comprehensive examination of medieval building traditions from northern France to the Gothic Revival",
+ "title": "Gothic Architecture: Evolution, Engineering, and Regional Styles",
+ "subtitle": "A comprehensive examination of medieval European architecture from its French origins to international revivals",
  "titlePage": {
   "presenters": "",
   "course": "",
@@ -18,23 +18,23 @@
      "type": "numbered",
      "items": [
       {
-       "text": "Examine the chronological scope and geographic spread of Gothic architecture from the late **12th to the 18th century**.",
+       "text": "Origins and historical context in northern France during the late 12th century",
        "children": []
       },
       {
-       "text": "Analyze the foundational structural elements including **pointed arches**, **rib vaults**, and **flying buttresses**.",
+       "text": "Core structural innovations including pointed arches, rib vaults, and flying buttresses",
        "children": []
       },
       {
-       "text": "Trace the stylistic transition from **Romanesque precedents** to **Early and High Gothic** innovations.",
+       "text": "Evolution from Early Gothic through High Gothic to the Late Gothic and Flamboyant styles",
        "children": []
       },
       {
-       "text": "Compare **regional expressions** across France, England, Italy, Spain, Portugal, and Germany.",
+       "text": "Diverse regional expressions across England, Germany, Spain, Italy, and Portugal",
        "children": []
       },
       {
-       "text": "Review the **historiography** of the style, from Renaissance pejorative views to 18th and 19th-century Gothic revivals.",
+       "text": "Decline during the Renaissance and subsequent Gothic revivals from the 18th to 20th centuries",
        "children": []
       }
      ]
@@ -44,25 +44,25 @@
    "source": ""
   },
   {
-   "title": "Origins and Chronology of the Gothic Style",
+   "title": "Origins and Etymology of the Gothic Style",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "Gothic architecture prevailed in Europe from the **late 12th to the 16th century** during the High and Late Middle Ages.",
+       "text": "The style was **prevalent in Europe** from the late 12th to the 16th century during the High and Late Middle Ages.",
        "children": []
       },
       {
-       "text": "The style evolved directly from **Romanesque architecture** and was eventually succeeded by **Renaissance architecture**.",
+       "text": "It evolved directly from **Romanesque architecture** in the Île-de-France and Picardy regions of northern France.",
        "children": []
       },
       {
-       "text": "It originated in the **Île-de-France** and **Picardy** regions of northern France during the 12th century.",
+       "text": "The **Abbey of Saint-Denis**, reconstructed between 1140 and 1144, is considered the first true Gothic building.",
        "children": []
       },
       {
-       "text": "Contemporaries initially referred to the style as **opus Francigenum** meaning French work, opus modernum, or novum opus.",
+       "text": "Medieval contemporaries initially termed it **opus Francigenum** or French work to denote its geographic origins.",
        "children": []
       }
      ]
@@ -70,33 +70,33 @@
     {
      "type": "box",
      "style": "definition",
-     "title": "Early Gothic Landmark",
-     "text": "The **Basilica of Saint-Denis** near Paris is considered the first Gothic building, with its Early Gothic ambulatory choir reconstructed between **1140 and 1144**."
+     "title": "Pejorative Terminology",
+     "text": "Giorgio Vasari used the term **barbarous German style** in 1550 to describe Gothic architecture, attributing its invention to the Goths and viewing it as contrary to classical antiquity."
     }
    ],
-   "image": null,
-   "source": "pp. 1–2, 7"
+   "image": {
+    "name": "img3",
+    "query": "Abbey of Saint Denis choir",
+    "credit": "Valerie McGlinchey, CC BY-SA 2.0 uk, Wikimedia Commons"
+   },
+   "source": "pp. 1–2"
   },
   {
-   "title": "Romanesque Precedents and Architectural Foundations",
+   "title": "Romanesque Antecedents and Foundation",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "The Gothic cathedral plan was based on the ancient **Roman basilica** adopted by Romanesque architecture.",
+       "text": "Gothic builders retained the fundamental **Latin cross plan**, nave, transept, choir, and ambulatory from Roman basilica models.",
        "children": []
       },
       {
-       "text": "Designs retained the **Latin cross plan** featuring a nave, transept, choir, ambulatory, and radiating chapels.",
+       "text": "They maintained the traditional **three-storey internal elevation** consisting of arcade, triforium, and clerestory.",
        "children": []
       },
       {
-       "text": "The common three-storey elevation of **arcade, triforium, and clerestory** was continued from Romanesque traditions.",
-       "children": []
-      },
-      {
-       "text": "Early rib vaults began to appear in the late 11th century in England and Normandy, such as at **Durham Cathedral** begun in 1093.",
+       "text": "Early high rib vaults appeared in Norman buildings such as **Durham Cathedral**, begun in 1093.",
        "children": []
       }
      ]
@@ -104,250 +104,324 @@
     {
      "type": "box",
      "style": "example",
-     "title": "Vault Evolution",
-     "text": "Romanesque masons used round barrel vaults and groin vaults before adopting complex rib vaults, which laid the technical groundwork for Gothic vertical expansion."
+     "title": "Structural Evolution",
+     "text": "Comparison shows **Romanesque walls were thick** with small openings, whereas Gothic structures utilized thin walls pierced by large windows."
     }
    ],
    "image": {
     "name": "img4",
-    "query": "figure from page 3"
+    "query": "figure from page 3",
+    "credit": ""
    },
-   "source": "pp. 2–3, 7"
+   "source": "pp. 3, 7"
   },
   {
-   "title": "Core Structural Innovations: Arches and Vaults",
+   "title": "Core Structural Innovations",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "The Gothic **rib vault** directed structural thrust to the corners of the bay and downwards to pillars, replacing evenly distributed wall weights.",
+       "text": "The Gothic **rib vault** directed structural thrust to the corners of the bay rather than evenly along the walls.",
+       "children": []
+      },
+      {
+       "text": "**Pointed arches** varied from sharp lancet forms to wide shapes, replacing heavy round Romanesque arches.",
+       "children": []
+      },
+      {
+       "text": "**Flying buttresses** supported high vaults and enabled walls to be pierced with large traceried stained glass windows.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Structural Mechanics",
+     "text": "Structural mechanics replaced thick load-bearing walls with an exterior system of buttresses and concentrated vertical supports."
+    }
+   ],
+   "image": {
+    "name": "img5",
+    "query": "flying buttress cathedral exterior",
+    "credit": "Harry Mitchell, CC BY 4.0, Wikimedia Commons"
+   },
+   "source": "p. 31"
+  },
+  {
+   "title": "Early Gothic and High Gothic Periods",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      {
+       "text": "The **proto-gothic** or Early Gothic period extended approximately from 1130 to 1180, elaborating structural solutions.",
+       "children": []
+      },
+      {
+       "text": "**High Gothic** emerged as a brief yet productive period from roughly 1194 to 1250, producing major landmarks.",
+       "children": []
+      },
+      {
+       "text": "**Reims Cathedral**, constructed between 1211 and 1345, stands as a premier example of High Gothic west front design.",
+       "children": []
+      },
+      {
+       "text": "French cathedrals of this era tended to be **shorter, taller**, and terminated in apsidal east ends.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Engineering Philosophy",
+     "text": "High Gothic engineering prioritized extreme vertical height, thin walls, and maximized interior light through massive clerestories."
+    }
+   ],
+   "image": {
+    "name": "img6",
+    "query": "figure from page 9",
+    "credit": ""
+   },
+   "source": "pp. 7, 9"
+  },
+  {
+   "title": "English Gothic Architecture",
+   "blocks": [
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "English cathedrals are **extremely long and comparatively low**, retaining the thick-wall technique of Anglo-Norman traditions.",
        "children": [
-        "Vault thrust directed to pillars allows thin walls and dissolution of masonry into stained glass."
+        "Maintained straight, square east ends with separate, large Lady Chapels dedicated to the Virgin Mary."
        ]
       },
       {
-       "text": "Unlike barrel vaults which required thick walls and small windows, rib vaults enabled **thinner walls** and much larger openings.",
+       "text": "Thomas Rickman divided English Gothic into **Early English, Decorated, and Perpendicular** styles in his 1812 publication.",
        "children": []
       },
       {
-       "text": "Pointed arches varied from very sharp forms to wide, flattened forms and were more **structurally efficient** than round Roman arches.",
+       "text": "Edmund Sharpe proposed an alternative chronological division focused strictly on **window tracery design** and masonry.",
        "children": []
       },
       {
-       "text": "Complex **flying buttresses** supported the high vaults and the tall walls pierced with windows.",
+       "text": "Perpendicular Gothic survived across centuries, culminating in **fan-vaulted structures** built as late as 1640.",
+       "children": []
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Horizontal Emphasis",
+     "text": "The Wells Cathedral west front (1225-1240) and Ely Cathedral demonstrate the distinct horizontal emphasis and massive scale characteristic of English Gothic design."
+    }
+   ],
+   "image": {
+    "name": "img7",
+    "query": "Wells Cathedral west front",
+    "credit": "Diliff, CC BY-SA 3.0, Wikimedia Commons"
+   },
+   "source": "pp. 9, 14, 50"
+  },
+  {
+   "title": "Regional Variations: Southern and Norman Gothic",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Region",
+      "Architectural Focus",
+      "Key Structural Features"
+     ],
+     "rows": [
+      [
+       "Southern Gothic",
+       "Austere architecture to combat Cathar dissent",
+       "Massive brick walls, internal buttresses, no flying buttresses"
+      ],
+      [
+       "Albi Cathedral",
+       "Restrained masonry profile",
+       "Restricted exterior ornament and wide wall frescoes"
+      ],
+      [
+       "Norman Gothic",
+       "Wide footprints and heavy masonry vaults",
+       "High lantern towers and deeply moulded lancet arches"
+      ]
+     ]
+    },
+    {
+     "type": "bullets",
+     "items": [
+      {
+       "text": "Geopolitical integration under Philip Augustus rapidly spread **Île-de-France Gothic art** into Norman military and civic architecture.",
+       "children": []
+      },
+      {
+       "text": "Southern Gothic favoured massive wall surfaces decorated with **frescoes**, contrasting with the transparent glass walls of northern cathedrals.",
        "children": []
       }
      ]
     }
    ],
-   "image": null,
-   "source": "pp. 1, 31, 59"
+   "image": {
+    "name": "img8",
+    "query": "figure from page 20",
+    "credit": ""
+   },
+   "source": "pp. 19–20"
   },
   {
-   "title": "Regional Variations: England and Normandy",
+   "title": "Iberian and Portuguese Gothic Adaptations",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "English cathedrals tend to be extremely long and comparatively low, maintaining **Anglo-Norman thick-wall techniques** and horizontal arcades.",
+       "text": "Spanish Gothic cathedrals such as Toledo, Burgos, and León closely followed **French and German High Gothic** models.",
        "children": [
-        "English Gothic cathedrals emphasize horizontal continuity and square east ends over vertical apse designs."
+        "Iberian churches were comparatively wide, featuring very high arcades and low clerestories reminiscent of German hall churches."
        ]
       },
       {
-       "text": "Instead of French apsidal east ends, English churches frequently feature **straight, square east ends** and large separate Lady Chapels.",
-       "children": []
+       "text": "Portuguese Gothic was characterized by **restrained, blocky volumes** and fortress-like exteriors lacking steep spires.",
+       "children": [
+        "Cistercian monasteries like Alcobaça introduced early Gothic building techniques into Portugal during the late 12th century."
+       ]
       },
       {
-       "text": "Norman Gothic churches featured wide plans, long transepts, heavy vaults, **deeply moulded lancet arches**, and high lantern towers.",
-       "children": []
-      },
-      {
-       "text": "Historians like **Thomas Rickman** divided English Gothic into Early English, Decorated, and Perpendicular styles.",
+       "text": "The late 13th-century **Manueline style** combined Late Gothic exuberance with naturalist, heraldic, and maritime iconography.",
        "children": []
       }
      ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Manueline Ornamentation",
+     "text": "The Tomar chapter house window (1510-1514) exemplifies the decorative ornamentation of Portuguese Late Gothic and Manueline design."
     }
    ],
-   "image": null,
-   "source": "pp. 9, 19, 50"
+   "image": {
+    "name": "img9",
+    "query": "Manueline window Tomar chapter house",
+    "credit": "Daniel VILLAFRUELA ., CC BY-SA 4.0, Wikimedia Commons"
+   },
+   "source": "pp. 27, 29, 31"
   },
   {
-   "title": "Regional Variations: Southern France and Languedoc",
+   "title": "Italian Gothic and Brick Gothic Developments",
+   "blocks": [
+    {
+     "type": "table",
+     "header": [
+      "Tradition",
+      "Primary Driver",
+      "Distinctive Feature"
+     ],
+     "rows": [
+      [
+       "Italian Gothic",
+       "Persistence of classical traditions",
+       "Mass and flatness of internal walls covered with frescoes"
+      ],
+      [
+       "Brick Gothic",
+       "Scarcity of local stone in northern Europe",
+       "Simpler brick forms combined with French elevations"
+      ],
+      [
+       "Lübeck & Malbork",
+       "Hanseatic and Baltic urban planning",
+       "Large-scale civic and religious brick masonry"
+      ]
+     ]
+    },
+    {
+     "type": "box",
+     "style": "example",
+     "title": "Assisi Interior",
+     "text": "The Upper Basilica of Assisi (1228-1239) illustrates the Italian preference for preserved wall planes and fresco ornamentation over dissolved glass curtains."
+    }
+   ],
+   "image": {
+    "name": "img10",
+    "query": "figure from page 21",
+    "credit": ""
+   },
+   "source": "pp. 21, 23–25"
+  },
+  {
+   "title": "Secular, Civic, and Educational Gothic Architecture",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "**Southern Gothic**, also known as Toulouse or Languedoc Gothic, developed following the Albigensian Crusade against the Cathars.",
-       "children": [
-        "Conceived as a militant architecture to reassert Catholic control and counter Cathar rejection of church luxury."
-       ]
-      },
-      {
-       "text": "**Albi Cathedral** (1282–1480) exemplifies the massive, restrained exterior walls and fortress-like presence of southern French Gothic.",
-       "children": [
-        "Albi Cathedral nave and choir reflect the austere, defensive aesthetic of Southern Gothic."
-       ]
-      },
-      {
-       "text": "Preaching against dissent shaped interiors focused on large congregational spaces rather than soaring vertical elevations.",
+       "text": "The Gothic style was widely adopted in royal and papal **secular palaces**, including the Palais de la Cité, the Louvre, and the Doge's Palace.",
        "children": []
       },
       {
-       "text": "Massive plain brick walls featured internal buttresses instead of flying buttresses, creating a monolithic exterior with narrow windows.",
-       "children": []
+       "text": "Civic architecture featured ornate town halls in northern France, Flanders, and the Netherlands with **prominent bell towers**.",
+       "children": [
+        "Spanish civil Gothic produced the Silk Exchange in Valencia with twisting columns beneath its vaulted ceiling."
+       ]
+      },
+      {
+       "text": "English university colleges adopted dedicated Gothic buildings derived from **monastic cloisters and courtyards**.",
+       "children": [
+        "Mob Quad at Merton College, Oxford (1288-1378) represents the oldest existing collegiate example."
+       ]
       }
      ]
+    },
+    {
+     "type": "box",
+     "style": "definition",
+     "title": "Adaptation of Forms",
+     "text": "Secular Gothic demonstrated the adaptability of pointed arches and rib vaults beyond ecclesiastical structures into civic governance."
     }
    ],
-   "image": null,
-   "source": "p. 20"
+   "image": {
+    "name": "img11",
+    "query": "Valencia Silk Exchange interior",
+    "credit": "No machine-readable author provided. Felivet~commo, CC BY-SA 3.0, Wikimedia Commons"
+   },
+   "source": "pp. 59, 61, 63"
   },
   {
-   "title": "Regional Variations: Italy and the Iberian Peninsula",
+   "title": "Decline, Criticisms, and the 19th-Century Revivals",
    "blocks": [
     {
      "type": "bullets",
      "items": [
       {
-       "text": "The Gothic style arrived late in **Italy** and failed to take deep root due to strong classical traditions and regional civic structures.",
+       "text": "The Gothic style lost dominance in mid-15th century Italy as architects returned to classical Roman models inspired by antiquity.",
        "children": [
-        "Italian structures favored frescoed flat walls over dissolving the structure into stained glass."
+        "Giorgio Vasari criticized the style in 1550 as a barbaric and outdated 'barbarous German style'."
        ]
       },
       {
-       "text": "Spanish Gothic cathedrals such as Toledo, Burgos, and León are wide and feature very high arcades topped by low clerestories.",
+       "text": "Renaissance writers like François Rabelais echoed these criticisms, associating Gothic design with the destruction of progress.",
        "children": [
-        "Iberian buildings emphasized spatial width and low clerestories similar to German hall churches."
+        "Christopher Wren later praised Islamic and Gothic vaulting techniques for structural efficiency while preferring classical styles."
        ]
       },
       {
-       "text": "**Portuguese Gothic** is characterized by restrained volumes, blocky exterior forms, and Cistercian foundations like Alcobaça Monastery.",
-       "children": []
-      },
-      {
-       "text": "Late Gothic in Portugal produced the exuberant **Manueline style**, combining naturalistic, heraldic, and maritime iconography.",
-       "children": []
-      }
-     ]
-    }
-   ],
-   "image": null,
-   "source": "pp. 24–25, 27, 29, 31"
-  },
-  {
-   "title": "Secular, Civic, and Educational Architecture",
-   "blocks": [
-    {
-     "type": "bullets",
-     "items": [
-      {
-       "text": "The Gothic style was widely used in royal residences, palaces, castles, town halls, guildhalls, and houses across Europe.",
+       "text": "A series of Gothic revivals began in mid-18th-century England with Horace Walpole's Strawberry Hill villa and Westminster Abbey towers.",
        "children": [
-        "Secular landmarks include the Palais de la Cité, the Doge's Palace in Venice, and Malbork Castle."
+        "Perpendicular was the first Gothic style revived during this whimsical early period."
        ]
       },
       {
-       "text": "Civic town halls in northern France, Flanders, and the Netherlands featured flamboyant decoration, ornate accolades, and imposing bell towers.",
+       "text": "The 19th-century Victorian Gothic revival established neo-Gothic as the preferred style for civic, ecclesiastical, and institutional buildings.",
        "children": [
-        "Civic town halls and college quadrangles adapted Gothic decorative and spatial forms for secular institutions."
-       ]
-      },
-      {
-       "text": "Educational architecture emerged in 13th-century England as university colleges adopted layouts derived from monastic cloisters.",
-       "children": []
-      },
-      {
-       "text": "Early collegiate examples include **Mob Quad** at Merton College, Oxford, constructed between 1288 and 1378.",
-       "children": []
-      }
-     ]
-    }
-   ],
-   "image": null,
-   "source": "pp. 1, 23, 59, 61, 63"
-  },
-  {
-   "title": "Historiography: The Pejorative Origin of 'Gothic'",
-   "blocks": [
-    {
-     "type": "bullets",
-     "items": [
-      {
-       "text": "The term **'Gothic'** originated as a pejorative description applied during the later Renaissance by advocates of classical antiquity.",
-       "children": [
-        "Vasari attributed the architecture to the Goths to contrast medieval building with Renaissance classical rebirth."
-       ]
-      },
-      {
-       "text": "Italian writer **Giorgio Vasari** used 'barbarous German style' in 1550 to describe the architecture, blaming the Goths for destroying ancient Roman buildings.",
-       "children": []
-      },
-      {
-       "text": "Renaissance humanists viewed classical architecture as a sign of progress, framing Gothic style as a symbol of ignorance.",
-       "children": []
-      },
-      {
-       "text": "Alternative names were later proposed, such as **'Saracenic'** by Christopher Wren and **'Pointed'** by Victorian theorists.",
-       "children": []
-      }
-     ]
-    }
-   ],
-   "image": null,
-   "source": "pp. 1–2, 14–15"
-  },
-  {
-   "title": "Rediscovery, Restoration, and the Gothic Revival",
-   "blocks": [
-    {
-     "type": "bullets",
-     "items": [
-      {
-       "text": "Gothic architecture survived the early modern period and experienced a major revival beginning in mid-18th-century England.",
-       "children": [
-        "Horace Walpole's Twickenham villa Strawberry Hill (1749–1776) popularized whimsical 'Gothick' design."
-       ]
-      },
-      {
-       "text": "The 19th-century Gothic Revival was promoted by the Oxford Movement and Anglo-Catholic ideas as the preferred style for ecclesiastical and civic buildings.",
-       "children": [
-        "The 19th-century Gothic Revival established neo-Gothic as the national standard for civic, institutional, and church architecture."
-       ]
-      },
-      {
-       "text": "Architects like **Augustus Pugin**, Sir Charles Barry, and Sir George Gilbert Scott designed major landmarks including the Palace of Westminster.",
-       "children": []
-      },
-      {
-       "text": "The mid-19th century also marked extensive scholarly restorations of ancient monuments and the completion of Cologne Cathedral's nave.",
-       "children": []
-      }
-     ]
-    }
-   ],
-   "image": null,
-   "source": "pp. 1, 16–17"
-  },
-  {
-   "title": "Key Takeaways on Gothic Architecture",
-   "blocks": [
-    {
-     "type": "bullets",
-     "items": [
-      {
-       "text": "**Gothic architecture** developed in northern France from the late 12th to the 16th century, evolving directly from Romanesque building traditions.",
-       "children": [
-        "The Abbey of Saint-Denis is considered the first Gothic building, with its choir reconstructed between 1140 and 1144."
-       ]
-      },
-      {
-       "text": "Core structural innovations including pointed arches, **rib vaults**, and **flying buttresses** enabled a continual search for greater height, thinner walls, and more light.",
-       "children": [
-        "Architectural elements supported large, traceried stained glass windows driven by theological doctrines calling for more light."
+        "Promoted by figures like AWN Pugin and the Oxford Movement, it expanded across Britain and Europe into the 20th century."
        ]
       }
      ]
@@ -355,8 +429,8 @@
     {
      "type": "box",
      "style": "alert",
-     "title": "Enduring Legacy",
-     "text": "Originally known as opus Francigenum or 'French work', Gothic architecture ultimately spread across Catholic Europe, leaving many of its finest examples listed today as UNESCO World Heritage Sites."
+     "title": "Key Takeaway",
+     "text": "Gothic evolved from structural engineering innovations in France, diversified regionally across Europe, and experienced a major 19th-century revival."
     }
    ],
    "image": null,

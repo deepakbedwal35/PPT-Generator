@@ -97,5 +97,6 @@
  "deckTitle": "La Energía Solar Fotovoltaica en España",
  "pptxBytes": 777518,
  "analyseSeconds": 4.8,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

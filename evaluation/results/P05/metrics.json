@@ -4,26 +4,123 @@
  "requested": 12,
  "theme": "dark",
  "pacingWaitS": 6.0,
- "status": "error",
- "code": 502,
- "message": "Gemini returned an invalid deck plan. Try again.",
- "generateSeconds": 8.8,
+ "images": {
+  "requested": 0,
+  "pdfFigures": 0,
+  "diagrams": 0,
+  "web": 0,
+  "found": 0,
+  "credited": 0
+ },
+ "status": "ok",
+ "generateSeconds": 13.2,
  "calls": [
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 14864,
-   "output_tokens": 2724,
+   "prompt_tokens": 14987,
+   "output_tokens": 3205,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 2963,
+   "output_tokens": 294,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 8902,
+   "output_tokens": 1403,
+   "reason": null
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "status": "ok",
+   "prompt_tokens": 10119,
+   "output_tokens": 1480,
    "reason": null
   }
  ],
- "okCalls": 1,
- "promptTokens": 14864,
- "outputTokens": 2724,
+ "okCalls": 4,
+ "promptTokens": 36971,
+ "outputTokens": 6382,
  "modelsUsed": {
-  "gemini-3.5-flash-lite": 1
+  "gemini-3.5-flash-lite": 4
  },
  "rateLimitedEvents": 0,
- "verdict": "fail"
+ "compiles": true,
+ "pages": 12,
+ "pagesMatch": true,
+ "overfull": [],
+ "shrunkSlides": {},
+ "smallFontSlides": [
+  12
+ ],
+ "wordsPerSlide": [
+  55,
+  94,
+  110,
+  93,
+  87,
+  105,
+  91,
+  103,
+  100,
+  92,
+  114
+ ],
+ "avgWords": 94.9,
+ "sparseSlides": [],
+ "emptySlides": [],
+ "denseSlides": [],
+ "blockTypes": {
+  "numbered": 1,
+  "bullets": 10,
+  "box": 3
+ },
+ "math": {
+  "inline": 81,
+  "inlineFallback": 0,
+  "equations": 0,
+  "equationFallback": 0,
+  "failedSamples": []
+ },
+ "textbackslashInLatex": 0,
+ "droppedCharsInTitle": 0,
+ "droppedLetterRatio": 0.0,
+ "titlePage": {
+  "title": "shown",
+  "subtitle": "shown",
+  "basedOn": "shown"
+ },
+ "deckTitle": "Foundations of Probability: Law of Large Numbers and Central Limit Theorem",
+ "sources": {
+  "withFooter": 9,
+  "withoutFooter": [
+   2,
+   12
+  ],
+  "outOfRange": [],
+  "labels": [
+   "pp. 313, 318",
+   "pp. 314, 324",
+   "pp. 315, 324",
+   "pp. 269, 316",
+   "pp. 324, 328",
+   "pp. 333, 358",
+   "pp. 241, 338",
+   "pp. 269, 351",
+   "pp. 407, 410"
+  ]
+ },
+ "pptxBytes": 1241903,
+ "analyseSeconds": 6.0,
+ "verdict": "pass"
 }

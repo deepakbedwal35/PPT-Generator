@@ -102,5 +102,6 @@
  "deckTitle": "Storing the Sun and the Wind",
  "pptxBytes": 1027318,
  "analyseSeconds": 5.3,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

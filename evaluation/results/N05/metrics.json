@@ -5,50 +5,52 @@
  "theme": "crimson",
  "pacingWaitS": 0.0,
  "images": {
-  "requested": 1,
-  "pdfFigures": 1,
-  "web": 0,
-  "found": 1
+  "requested": 9,
+  "pdfFigures": 4,
+  "diagrams": 0,
+  "web": 5,
+  "found": 9,
+  "credited": 5
  },
  "status": "ok",
- "generateSeconds": 20.4,
+ "generateSeconds": 23.1,
  "calls": [
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 17281,
-   "output_tokens": 2937,
+   "prompt_tokens": 17404,
+   "output_tokens": 2936,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 2600,
-   "output_tokens": 446,
+   "prompt_tokens": 2799,
+   "output_tokens": 430,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 8543,
-   "output_tokens": 1242,
+   "prompt_tokens": 8624,
+   "output_tokens": 1091,
    "reason": null
   },
   {
    "provider": "gemini",
    "model": "gemini-3.5-flash-lite",
    "status": "ok",
-   "prompt_tokens": 8288,
-   "output_tokens": 1445,
+   "prompt_tokens": 8653,
+   "output_tokens": 1347,
    "reason": null
   }
  ],
  "okCalls": 4,
- "promptTokens": 36712,
- "outputTokens": 6070,
+ "promptTokens": 37480,
+ "outputTokens": 5804,
  "modelsUsed": {
   "gemini-3.5-flash-lite": 4
  },
@@ -56,33 +58,76 @@
  "compiles": true,
  "pages": 12,
  "pagesMatch": true,
- "overfull": [],
- "shrunkSlides": {},
+ "overfull": [
+  {
+   "kind": "hbox",
+   "pt": 9.6932,
+   "slide": 8
+  },
+  {
+   "kind": "hbox",
+   "pt": 9.6932,
+   "slide": 10
+  }
+ ],
+ "shrunkSlides": {
+  "7": {
+   "overflowPt": 20.4,
+   "approxScale": 0.91
+  },
+  "8": {
+   "overflowPt": 24.3,
+   "approxScale": 0.9
+  },
+  "9": {
+   "overflowPt": 48.9,
+   "approxScale": 0.82
+  },
+  "11": {
+   "overflowPt": 39.0,
+   "approxScale": 0.85
+  },
+  "12": {
+   "overflowPt": 29.7,
+   "approxScale": 0.88
+  }
+ },
  "smallFontSlides": [
+  3,
   4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
   12
  ],
  "wordsPerSlide": [
-  77,
-  99,
-  97,
-  96,
-  87,
+  67,
+  104,
+  70,
+  72,
+  90,
   102,
-  106,
+  90,
   103,
-  95,
-  110,
-  112
+  78,
+  109,
+  160
  ],
- "avgWords": 98.5,
+ "avgWords": 95.0,
  "sparseSlides": [],
  "emptySlides": [],
- "denseSlides": [],
+ "denseSlides": [
+  12
+ ],
  "blockTypes": {
-  "numbered": 1,
-  "bullets": 10,
-  "box": 3
+  "numbered": 2,
+  "bullets": 8,
+  "box": 9,
+  "table": 2
  },
  "math": {
   "inline": 0,
@@ -93,12 +138,13 @@
  },
  "textbackslashInLatex": 0,
  "droppedCharsInTitle": 0,
+ "droppedLetterRatio": 0.0,
  "titlePage": {
   "title": "shown",
   "subtitle": "shown",
   "basedOn": "shown"
  },
- "deckTitle": "Gothic Architecture: Evolution, Mechanics, and Regional Styles",
+ "deckTitle": "Gothic Architecture: Evolution, Engineering, and Regional Styles",
  "sources": {
   "withFooter": 9,
   "withoutFooter": [
@@ -107,18 +153,18 @@
   ],
   "outOfRange": [],
   "labels": [
-   "pp. 1–2, 7",
-   "pp. 2–3, 7",
-   "pp. 1, 31, 59",
-   "pp. 9, 19, 50",
-   "p. 20",
-   "pp. 24–25, 27, 29, 31",
-   "pp. 1, 23, 59, 61, 63",
-   "pp. 1–2, 14–15",
-   "pp. 1, 16–17"
+   "pp. 1–2",
+   "pp. 3, 7",
+   "p. 31",
+   "pp. 7, 9",
+   "pp. 9, 14, 50",
+   "pp. 19–20",
+   "pp. 27, 29, 31",
+   "pp. 21, 23–25",
+   "pp. 59, 61, 63"
   ]
  },
- "pptxBytes": 1765378,
- "analyseSeconds": 7.2,
+ "pptxBytes": 5645843,
+ "analyseSeconds": 8.8,
  "verdict": "pass"
 }

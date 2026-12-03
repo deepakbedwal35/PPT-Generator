@@ -105,5 +105,6 @@
  "deckTitle": "A Brief History of Human Civilization",
  "pptxBytes": 1226292,
  "analyseSeconds": 7.4,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

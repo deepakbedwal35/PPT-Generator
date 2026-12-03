@@ -60,10 +60,11 @@ class GeneratorTests(unittest.TestCase):
         for bad_brief in ("", "   ", None, 123, "a" * 4001):
             with self.assertRaises(AppError):
                 generator.validate_request(bad_brief, 5)
-        for bad_count in (2, 101, 0, "5", None, True):
+        for bad_count in (2, 101, 0, "5", True):
             with self.assertRaises(AppError):
                 generator.validate_request("Valid brief", bad_count)
         self.assertEqual(generator.validate_request("  topic ", 100), "topic")
+        self.assertEqual(generator.validate_request("  topic ", None), "topic")  # model picks the count
 
     def test_missing_api_key(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
@@ -124,6 +125,13 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual([s["title"] for s in deck.content["slides"]], ["Slide 2", "Slide 3", "Slide 4"])
         self.assertIn("\\textbf{Key} fact 2", deck.latex)
         self.assertIn("\\author[Ana]{Ana}", deck.latex)
+
+    def test_automatic_slide_count(self):
+        fake = FakeGemini([make_plan(7)])
+        with patch.object(generator, "call_gemini", side_effect=lambda s, u, **k: fake(s, u, **k)):
+            deck = generator.generate_deck("Machine learning", None)
+        self.assertIn("choose it yourself", fake.calls[0][1])
+        self.assertEqual(generator.count_frames(deck.latex), 8)
 
     def test_fit_frame(self):
         short = r"\begin{frame}[t]{Short}\begin{itemize}\item One point\end{itemize}\end{frame}"

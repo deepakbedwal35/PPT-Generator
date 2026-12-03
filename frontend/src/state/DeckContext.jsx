@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { base64ToBlob, fileToBase64, MAX_PDF, MB, postJson, PPTX_TYPE, request } from '../lib/api.js';
 import { applyTheme } from '../lib/applyTheme.js';
+import { nextImageName, usedImages } from '../lib/deckContent.js';
 import { defaultThemeId, getTheme } from '../lib/themes.js';
 
 const DeckContext = createContext(null);
@@ -83,9 +84,12 @@ export function DeckProvider({ children }) {
   }, [buildPowerPoint, report]);
 
   // Render content to LaTeX on the server, apply the theme and, when a compiler exists, build.
-  const renderAndBuild = useCallback(async (nextContent, nextImages) => {
+  const renderAndBuild = useCallback(async (nextContent, allImages) => {
     const result = await (await postJson('/api/render', { content: nextContent })).json();
     const themed = applyTheme(result.latex, getTheme(themeRef.current));
+    // Pictures that were replaced or removed are dropped, so they are not sent to the compiler again.
+    const nextImages = usedImages(result.content, allImages);
+    setImages(nextImages);
     setContent(result.content);
     setAppliedKey(JSON.stringify(result.content));
     setLatex(themed);
@@ -94,13 +98,12 @@ export function DeckProvider({ children }) {
     else report('Content updated. Install a LaTeX compiler on the server to see the slides here.');
   }, [compileSource, config, report]);
 
-  const generate = useCallback(({ brief, slideCount, includeImages, sourceFile, sourceText, titlePage }) => {
+  const generate = useCallback(({ brief, includeImages, sourceFile, sourceText, titlePage }) => {
     const from = sourceFile ? `Reading ${sourceFile.name}, finding the topic and planning`
       : sourceText ? 'Reading your text, finding the topic and planning'
         : 'Planning';
-    const extra = slideCount > 20 ? ' Large decks can take a few minutes.' : '';
-    return work(`${from} ${slideCount} slides, then writing the content${includeImages ? ' and finding images' : ''}...${extra}`, async () => {
-      const body = { brief, slideCount, includeImages, titlePage };
+    return work(`${from} the slides, then writing the content${includeImages ? ' and finding images' : ''}...`, async () => {
+      const body = { brief, includeImages, titlePage };
       if (sourceFile) {
         body.sourcePdf = await fileToBase64(sourceFile);
         body.sourceName = sourceFile.name;
@@ -159,6 +162,17 @@ export function DeckProvider({ children }) {
     [buildPowerPoint, work],
   );
 
+  // Put a picture (uploaded, found or drawn) on a slide. Each new picture gets a new name, so the
+  // slide's content changes and the editor knows the slides need updating.
+  const setSlideImage = useCallback((slideIndex, { image, ext, credit = '', query = '' }) => {
+    const name = nextImageName(content, images);
+    setImages(current => ({ ...current, [`${name}.${ext}`]: image }));
+    setContent(current => ({
+      ...current,
+      slides: current.slides.map((slide, i) => (i === slideIndex ? { ...slide, image: { name, query, credit } } : slide)),
+    }));
+  }, [content, images]);
+
   const dirty = content !== null && JSON.stringify(content) !== appliedKey;
   // A deck built from LaTeX is out of date once that LaTeX changes (for example a new theme).
   const outdated = deck.builtFrom !== null && deck.slides.length > 0 && deck.builtFrom !== latex;
@@ -166,9 +180,10 @@ export function DeckProvider({ children }) {
   const value = useMemo(() => ({
     config, configError, content, setContent, dirty, latex, latexMode, images, themeId, deck, busy, status,
     outdated, generate, applyContent, loadExample, chooseTheme, editLatex, discardLatexEdits, compile,
-    importPdf, report,
+    importPdf, report, setSlideImage,
   }), [config, configError, content, dirty, latex, latexMode, images, themeId, deck, busy, status, outdated,
-    generate, applyContent, loadExample, chooseTheme, editLatex, discardLatexEdits, compile, importPdf, report]);
+    generate, applyContent, loadExample, chooseTheme, editLatex, discardLatexEdits, compile, importPdf, report,
+    setSlideImage]);
 
   return <DeckContext.Provider value={value}>{children}</DeckContext.Provider>;
 }

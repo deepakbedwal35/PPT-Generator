@@ -1,0 +1,21 @@
+I01   running: 10 slides, source=none, images=True
+I01   pass pages 10/10 calls 3 tok 4296+3860 21.7s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+I02   running: 10 slides, source=none, images=True
+I02   pass pages 10/10 calls 5 tok 6372+4608 22.8s models {'gemini-3.5-flash-lite': 5} shrunk 0 overfull 0 mathFallback 0+0
+I03   running: 8 slides, source=pdf, images=True
+I03   pass pages 8/8 calls 3 tok 11991+3706 10.1s models {'gemini-3.5-flash-lite': 3} shrunk 0 overfull 0 mathFallback 0+0
+I04   running: 10 slides, source=pdf, images=True
+I04   pass pages 10/10 calls 3 tok 29425+4862 11.9s models {'gemini-3.5-flash-lite': 3} shrunk 1 overfull 1 mathFallback 0+0
+P05   running: 12 slides, source=pdf, images=False
+P05   pass pages 12/12 calls 4 tok 36971+6382 13.2s models {'gemini-3.5-flash-lite': 4} shrunk 0 overfull 0 mathFallback 0+0
+X01   running: 8 slides, source=pdf, images=False
+X01   pass error 422: The source material does not mention this topic. Check the topic or use different material.
+X02   running: 8 slides, source=pdf, images=False
+X02   pass error 422: The source material does not mention this topic. Check the topic or use different material.
+S05   running: 8 slides, source=text, images=False
+S05   pass error 422: The source material does not mention this topic. Check the topic or use different material.
+TP03  running: 6 slides, source=none, images=False
+TP03  pass pages 6/6 calls 2 tok 2689+2456 8.1s models {'gemini-3.5-flash-lite': 2} shrunk 1 overfull 0 mathFallback 0+0
+N05   running: 12 slides, source=pdf, images=True
+N05   pass pages 12/12 calls 4 tok 37480+5804 23.1s models {'gemini-3.5-flash-lite': 4} shrunk 5 overfull 2 mathFallback 0+0
+DONE

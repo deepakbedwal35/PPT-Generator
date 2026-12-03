@@ -194,5 +194,6 @@
  "deckTitle": "The Global Crucible: Understanding the Causes, Campaigns, Atrocities, and Consequences of World War II",
  "pptxBytes": 4776339,
  "analyseSeconds": 19.8,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }

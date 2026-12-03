@@ -359,7 +359,7 @@ class FigureDeckTests(unittest.TestCase):
         self.assertIn("FIGURES FROM THE DOCUMENT", calls[0][0])
         self.assertIn("[figure: fig1] (page 4, 400x300) Figure 1: Chloroplast", calls[0][1])
         self.assertIn("image: yes (Figure 1: Chloroplast)", calls[1][1])
-        self.assertEqual(deck.content["slides"][0]["image"], {"name": "img2", "query": "Figure 1: Chloroplast"})
+        self.assertEqual(deck.content["slides"][0]["image"], {"name": "img2", "query": "Figure 1: Chloroplast", "credit": ""})
         self.assertEqual(deck.images, {"img2.png": b"\x89PNG-fake"})
         self.assertIn("Source: pp. 3--4", deck.latex)  # text page 3 plus figure page 4
 
@@ -374,7 +374,7 @@ class FigureDeckTests(unittest.TestCase):
     def test_web_search_skips_slides_with_pdf_figures(self):
         latex = (r"\title{T}\begin{document}"
                  r"\begin{frame}{A}\includegraphics{img2}\end{frame}\begin{frame}{B}\includegraphics{img3}\end{frame}")
-        with patch("deck_maker.image_search._fetch_one", side_effect=lambda n, *a: (f"img{n}.jpg", b"web")) as fetch:
+        with patch("deck_maker.image_search._fetch_one", side_effect=lambda n, *a: (f"img{n}.jpg", b"web", "credit")) as fetch:
             images = fetch_slide_images(latex, skip={2})
         self.assertEqual(images, {"img3.jpg": b"web"})
         self.assertEqual([c.args[0] for c in fetch.call_args_list], [3])

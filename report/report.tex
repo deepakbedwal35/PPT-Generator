@@ -1,0 +1,794 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+\setstretch{1.2}
+\captionsetup{font=small,labelfont=bf}
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{{\parindent0pt\raggedright\Large\bfseries
+  \ifnum\c@secnumdepth>\m@ne\thechapter.\hspace{0.6em}\fi #1\par\nobreak\vspace{14pt}}}
+\renewcommand{\@makeschapterhead}[1]{{\parindent0pt\raggedright\Large\bfseries #1\par\nobreak\vspace{14pt}}}
+\makeatother
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\tikzset{
+  box/.style={rectangle, rounded corners=3pt, draw=#1!70!black, fill=#1!12, align=center,
+              font=\small, inner sep=5pt, minimum height=0.9cm},
+  box/.default=blue,
+  arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=black!70},
+  group/.style={rectangle, rounded corners=5pt, draw=black!40, dashed, inner sep=8pt},
+  lbl/.style={font=\scriptsize\itshape, text=black!70},
+}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Page 1: left blank for the cover page
+\thispagestyle{empty}
+\mbox{}
+\newpage
+
+% ---------------------------------------------------------------- Certificate
+\pagenumbering{roman}
+\setcounter{page}{2}
+\begin{center}
+{\Large\bfseries CERTIFICATE}
+\end{center}
+\vspace{1cm}
+
+This is to certify that the project report entitled \textbf{``Deck Maker: An AI-Powered Presentation
+Generator with Retrieval-Augmented Generation''} submitted by \underline{\hspace{6cm}} to the
+Department of Computer Engineering, National Institute of Technology Kurukshetra, is a record of
+bona fide work carried out under my supervision during the academic year 2026--27 (Odd Semester), as part of
+the B.Tech Project (CSPC401 / ITPC401).
+
+\vspace{3cm}
+\noindent
+\begin{tabular}{@{}l}
+\rule{6cm}{0.4pt}\\
+(Project Mentor)\\
+Department of Computer Engineering\\
+NIT Kurukshetra\\[4pt]
+Date: \rule{3cm}{0.4pt}
+\end{tabular}
+\newpage
+
+% ---------------------------------------------------------------- Declaration and acknowledgement
+\begin{center}{\Large\bfseries DECLARATION}\end{center}
+\vspace{0.4cm}
+We hereby declare that the work presented in this report is our own. It has been carried out as part
+of the B.Tech Project in the Department of Computer Engineering, NIT Kurukshetra. Wherever the work of
+others has been used, it has been properly acknowledged and cited. This work has not been submitted
+elsewhere for any other degree.
+
+\vspace{1.5cm}
+\noindent\rule{5cm}{0.4pt}\hfill\rule{5cm}{0.4pt}\\
+(Student signature)\hfill(Student signature)
+
+\vspace{1.5cm}
+\begin{center}{\Large\bfseries ACKNOWLEDGEMENT}\end{center}
+\vspace{0.4cm}
+We are grateful to our project mentor for guidance and feedback throughout this project. We also
+thank the project coordinators and the Department of Computer Engineering, NIT Kurukshetra, for
+providing the facilities and the opportunity to work on this project. Finally, we thank the
+open-source communities behind \LaTeX{}, Beamer, Poppler, React and Python, whose tools made this work possible.
+\newpage
+
+% ---------------------------------------------------------------- Abstract
+\begin{center}{\Large\bfseries ABSTRACT}\end{center}
+\vspace{0.4cm}
+Making a good slide deck takes hours: the content has to be researched, summarised, ordered and then
+laid out slide by slide. General AI chatbots can write slide text, but they often invent facts,
+cannot reliably use a long document that the user provides, and do not produce a finished,
+well-formatted file.
+
+This project presents \textbf{Deck Maker}, a web application that turns a short topic, a PDF document
+or pasted notes into a complete, editable presentation. The system uses a large language model
+(LLM) in two stages: a \emph{planner} that designs the outline and a \emph{writer} that fills each
+slide, with slides written in parallel batches. The model writes only structured JSON content; our
+own code converts it into \LaTeX{} Beamer source, which is compiled into a PDF and also exported as
+a PowerPoint file. When the user supplies a document, a \emph{Retrieval-Augmented Generation} (RAG)
+pipeline (page-aware chunking, BM25 keyword search, optional embedding search and Reciprocal Rank
+Fusion) makes sure that every slide is written only from the document, and each slide shows the page
+numbers it came from. The system also adds licensed pictures from Wikimedia Commons and Openverse,
+reuses figures from the user's PDF, and draws simple diagrams with TikZ under a safety allow-list.
+A fallback chain across Gemini and Groq models keeps the service working when one provider is rate limited.
+
+In an evaluation of 41 test cases (topics, mathematics, images, PDFs of up to 518 pages, pasted text,
+title pages and deck sizes from 3 to 40 slides), 40 cases passed. All decks expected to build
+compiled with the exact slide count, and none of the 828 formulas had to fall back to plain text.
+A typical 10-slide deck needs only 3--4 model calls and is ready in 7--23 seconds.
+
+\vspace{0.4cm}
+\noindent\textbf{Keywords:} Large Language Models, Retrieval-Augmented Generation, BM25,
+Presentation Generation, \LaTeX{} Beamer, React.
+\newpage
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\begingroup
+\let\clearpage\relax
+\listoffigures
+\vspace{1cm}
+\listoftables
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+\chapter{Problem Identification and Objectives}
+
+\section{Background}
+Presentations are used everywhere: in classrooms, project reviews, seminars and meetings. Students
+and teachers spend a lot of time making slides. The work has three parts: (1) deciding \emph{what}
+to say and in which order, (2) writing short, clear points for each slide, and (3) formatting the
+slides so that they look neat. Much of this effort is repeated for every new topic.
+
+Large Language Models (LLMs) such as Gemini, GPT and Claude can now write fluent text on almost any
+topic. It is therefore natural to ask an AI chatbot to ``make slides''. In practice, however, this
+approach has clear problems, which we list below.
+
+\section{Problem Statement}
+\begin{enumerate}
+  \item \textbf{Invented facts (hallucination).} A chatbot may produce confident but wrong statements,
+        numbers or references. For academic slides this is not acceptable.
+  \item \textbf{No grounding in the user's own material.} Students often must present \emph{a specific}
+        chapter, paper or set of notes. A chatbot either cannot read a long PDF completely (context
+        limit) or mixes the document with outside knowledge, and it does not say which page a point came from.
+  \item \textbf{No finished, editable file.} The chatbot gives text that must be copied, pasted and
+        formatted by hand. Formulas, tables and pictures are especially painful.
+  \item \textbf{Broken output for long decks.} Asking for 30 or 40 slides in one answer often fails
+        because the answer is cut off or slides are repeated.
+  \item \textbf{Unreliable service.} Free AI APIs are rate limited. When the limit is hit, the user simply gets an error.
+\end{enumerate}
+
+\noindent In short: \emph{there is a need for a tool that produces a correct, well-formatted and
+editable presentation, based on the user's own material when given, in a reliable way.}
+
+\section{Objectives}
+The objectives of this project are:
+\begin{enumerate}
+  \item To build a web application that generates a complete slide deck from a short topic, a PDF or pasted text.
+  \item To keep slides \textbf{faithful to the source}: when a document is given, every slide must be
+        based only on that document and must show the page numbers it used.
+  \item To produce \textbf{professional output}: \LaTeX{} Beamer slides (with correct mathematics), downloadable as PDF and PowerPoint, and openable in Overleaf.
+  \item To let the user \textbf{edit} the words, pictures, theme and title slide without knowing \LaTeX{}.
+  \item To add \textbf{relevant pictures} with proper credit lines, figures from the user's PDF, and simple diagrams.
+  \item To make the system \textbf{reliable and safe}: handle rate limits with fallback models, never run unsafe \LaTeX{}, and give clear error messages.
+  \item To \textbf{evaluate} the system on a fixed set of test cases and measure its accuracy, speed and cost.
+\end{enumerate}
+
+\section{Scope}
+The system targets academic and technical presentations in English and other Latin-script languages.
+It runs as a single Python server with a React front end and can be deployed in a Docker container.
+Scanned (image-only) PDFs and non-Latin scripts such as Devanagari are outside the current scope (see Chapter~\ref{ch:conclusion}).
+
+% =====================================================================
+\chapter{Literature Review}
+
+\section{Large Language Models}
+Modern LLMs are based on the Transformer architecture \cite{vaswani2017}, which uses self-attention
+to model long text. Models trained on very large text collections can perform new tasks from
+instructions alone, without task-specific training \cite{brown2020}. This makes them a good
+general ``writing engine'' for slides. However, LLMs are known to \emph{hallucinate}: they may
+generate text that sounds right but is not supported by any source \cite{ji2023}. This is the main
+risk when using them for educational content.
+
+\section{Retrieval-Augmented Generation (RAG)}
+Lewis et al.\ \cite{lewis2020} proposed Retrieval-Augmented Generation: before the model answers, a
+retriever finds relevant passages from a document collection and gives them to the model as
+context. The answer is then based on real text, which reduces hallucination and allows the model to
+use documents much larger than its context window. A recent survey \cite{gao2023} describes RAG
+pipelines in detail: splitting documents into chunks, indexing, retrieval and generation.
+
+\paragraph{Keyword (sparse) retrieval.} BM25 \cite{robertson2009} is a classic ranking function used
+by search engines. It scores a passage higher when it contains the query words often, when those
+words are rare in the whole collection, and it normalises for passage length. It is fast, needs no
+training and works well when the query and the passage use the same words.
+
+\paragraph{Dense retrieval.} Dense retrieval \cite{karpukhin2020} converts passages and queries
+into vectors (embeddings) and finds the passages whose vectors are closest to the query. It can
+match meaning even when different words are used.
+
+\paragraph{Rank fusion.} Reciprocal Rank Fusion (RRF) \cite{cormack2009} combines several ranked
+lists by giving each passage the score $\sum_i 1/(k + \text{rank}_i)$, with $k = 60$. It is
+simple and was shown to beat more complex fusion methods. We use it to combine BM25 and dense results.
+
+\section{Automatic Slide Generation}
+\begin{itemize}
+  \item \textbf{PPSGen} \cite{hu2015} generated slides for academic papers by learning sentence
+        importance with regression and selecting sentences with integer linear programming. It was
+        extractive: it copied sentences, so slides were often long.
+  \item \textbf{D2S} \cite{sun2021} treated document-to-slide generation as query-based
+        summarisation: slide titles are used as queries to retrieve text, which is then summarised
+        into bullet points. It also introduced the SciDuet dataset.
+  \item \textbf{DOC2PPT} \cite{fu2022} used an end-to-end hierarchical sequence-to-sequence model
+        with modules for paraphrasing and layout prediction, trained on about 6,000 document--slide pairs.
+  \item \textbf{PPTAgent} \cite{zheng2025} used LLM agents that first analyse reference
+        presentations and then edit slides step by step, and proposed an evaluation framework that
+        judges content, design and coherence.
+\end{itemize}
+
+\section{Slide Formatting with \LaTeX{} Beamer}
+Beamer \cite{beamer} is the standard \LaTeX{} class for presentations in universities. It
+produces consistent, professional slides, typesets mathematics very well and supports many
+themes. Its main drawback is that users must know \LaTeX{} syntax, and a single mistake can stop
+compilation. This is why most users prefer PowerPoint even for technical topics.
+
+\section{Summary of Existing Approaches}
+\begin{table}[H]
+\centering
+\small
+\caption{Comparison of existing approaches with this project}
+\label{tab:lit}
+\begin{tabularx}{\textwidth}{@{}l L L L@{}}
+\toprule
+\textbf{Approach} & \textbf{Method} & \textbf{Strength} & \textbf{Limitation} \\
+\midrule
+PPSGen \cite{hu2015} & Sentence scoring + ILP & Uses the paper's own text & Extractive, long slides, papers only \\
+D2S \cite{sun2021} & Title-based retrieval + QA & Grounded in the document & Needs training data; no final file \\
+DOC2PPT \cite{fu2022} & Hierarchical seq2seq & End-to-end, handles figures & Needs large training set; research prototype \\
+PPTAgent \cite{zheng2025} & LLM agents edit slides & Good design quality & Needs reference decks; many LLM calls \\
+Chatbots (Gemini, ChatGPT) & Single prompt & Easy, any topic & Hallucination, no page citations, no file \\
+\textbf{Deck Maker (ours)} & Plan + write + RAG + Beamer & Grounded, cited, editable, PDF/PPTX & Latin scripts only; one server \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\chapter{Research Gaps}
+
+From the literature and from testing popular chatbots, we found the following gaps.
+
+\begin{enumerate}
+  \item \textbf{Grounding without page-level citations.} Research systems such as D2S retrieve
+        from the document, and chatbots can read uploaded files, but neither shows the user
+        \emph{which page} each slide came from, and the model is free to add outside facts. The user cannot
+        easily check the slides.
+  \item \textbf{Free-form output that breaks.} When an LLM writes slides or \LaTeX{} directly, a single
+        unescaped character (such as \texttt{\&} or \texttt{\%}) or an unknown command can stop the
+        whole document from compiling. Existing tools do not separate \emph{content} from \emph{formatting}.
+  \item \textbf{No reliable long decks.} One-shot generation of 30--40 slides frequently runs out of
+        output tokens, repeats content or returns the wrong number of slides.
+  \item \textbf{Weak handling of mathematics, figures and pictures.} Chatbots rarely produce correctly
+        typeset formulas, rarely reuse the figures inside the user's PDF, and may suggest images
+        without a licence or credit.
+  \item \textbf{No editing loop.} Most generators are ``one shot''. Changing one bullet means
+        generating again or editing raw code.
+  \item \textbf{No resilience to API limits.} Free-tier AI APIs return HTTP 429 (``too many requests'')
+        often. Most simple tools fail at that point.
+  \item \textbf{Heavy dependencies.} Research RAG systems typically need a vector database, GPU
+        models and many Python packages, which makes them hard for a student or small college to deploy.
+\end{enumerate}
+
+\noindent Deck Maker is designed to close these gaps: it cites pages, keeps the model away from
+\LaTeX{}, plans long decks in stages, handles mathematics and pictures, offers an editor, falls back
+across providers, and runs with the Python standard library only.
+
+% =====================================================================
+\chapter{Methodology / Proposed Approach}
+
+\section{Overall Idea}
+The key idea is to divide the work between the AI model and ordinary code:
+\begin{itemize}
+  \item The \textbf{AI model} does what it is good at: understanding the topic, deciding the outline
+        and writing clear sentences.
+  \item \textbf{Our code} does everything that must be exact: searching the document, checking
+        citations, escaping special characters, producing \LaTeX{}, compiling, finding pictures and
+        building the PowerPoint file.
+\end{itemize}
+The model never writes the final \LaTeX{}. It returns structured JSON, which our code checks and converts.
+
+\section{System Architecture}
+Figure~\ref{fig:arch} shows the architecture. It has three layers: the React front end in the
+browser, the Python server with its modules, and the external tools and services.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[mod/.style={box=#1, text width=2.5cm, minimum height=1.1cm, font=\footnotesize}]
+  % Front end pages
+  \foreach \x/\name/\pagename in {0/fe1/Create, 3.1/fe2/Edit, 6.2/fe3/Beamer source, 9.3/fe4/Slides, 12.4/fe5/Import PDF}
+    \node[mod=teal] (\name) at (\x,0) {\pagename\\page};
+  \node[group, fit=(fe1)(fe5), label={[font=\small\bfseries]above:Front end in the browser (React + Vite + Tailwind CSS)}] (fe) {};
+  % Server
+  \node[box=orange, text width=14.6cm, font=\footnotesize] (api) at (6.2,-2.0)
+     {\textbf{Python HTTP server} (\texttt{server.py}) \quad routes: \texttt{/api/latex}, \texttt{/api/render}, \texttt{/api/compile},
+      \texttt{/api/pptx}, \texttt{/api/images/search}, \texttt{/api/images/diagram}};
+  \draw[arrow, <->] (fe.south) -- node[right, lbl] {JSON over HTTP} (api.north);
+  % Modules
+  \node[mod=blue] (gen)  at (0,-4.4)    {\textbf{Generator}\\planner + writer};
+  \node[mod=blue] (rag)  at (3.1,-4.4)  {\textbf{RAG}\\chunks, BM25, RRF};
+  \node[mod=blue] (cont) at (6.2,-4.4)  {\textbf{Content}\\JSON $\rightarrow$ \LaTeX{}};
+  \node[mod=blue] (img)  at (9.3,-4.4)  {\textbf{Images}\\and diagrams};
+  \node[mod=blue] (comp) at (12.4,-4.4) {\textbf{Compiler}\\and PPTX builder};
+  \node[group, fit=(gen)(comp)] (be) {};
+  \node[font=\small\bfseries, anchor=south west, inner sep=2pt] at (be.north west) {Back-end modules (Python)};
+  \draw[arrow] (api.south) -- (be.north);
+  % External services
+  \node[mod=red] (llm)  at (0,-7.7)    {Gemini / Groq\\LLM APIs};
+  \node[mod=red] (emb)  at (3.1,-7.7)  {Gemini\\embeddings};
+  \node[mod=red] (wiki) at (9.3,-7.7)  {Wikimedia Commons,\\Openverse};
+  \node[mod=red] (tex)  at (12.4,-7.7) {pdflatex,\\Poppler tools};
+  \node[group, fit=(llm)(tex), label={[font=\small\bfseries]below:External services and tools}] (ext) {};
+  \foreach \a/\b in {gen/llm, rag/emb, img/wiki, comp/tex} \draw[arrow] (\a.south) -- (\b.north);
+  \node[box=gray, font=\footnotesize, text width=6cm] (out) at (6.2,-10.1) {\textbf{Output to the user}: PDF, PowerPoint (.pptx), .tex source, Overleaf project};
+  \draw[arrow] (tex.south) |- (out.east);
+\end{tikzpicture}
+\caption{System architecture of Deck Maker}
+\label{fig:arch}
+\end{figure}
+
+\noindent The main parts are:
+\begin{itemize}
+  \item \textbf{Front end:} a single-page React application with five pages: \emph{Create} (topic,
+        source material, pictures, theme, title slide details), \emph{Edit} (slide editor with live
+        preview), \emph{Beamer source} (view or edit the \LaTeX{}, open in Overleaf),
+        \emph{Slides} (view and download) and \emph{Import PDF} (convert any PDF to PowerPoint).
+  \item \textbf{Back end:} a Python server built on \texttt{http.server}. Each feature is a separate
+        module: \texttt{generator}, \texttt{rag}, \texttt{content}, \texttt{image\_search},
+        \texttt{diagram}, \texttt{compiler}, \texttt{converter} and \texttt{pptx\_builder}.
+  \item \textbf{External tools:} LLM APIs (Gemini, with Groq as a fallback), the Gemini embedding API,
+        free image libraries, the \texttt{pdflatex} compiler and the Poppler PDF tools.
+\end{itemize}
+
+\section{Generation Pipeline}
+Figure~\ref{fig:pipeline} shows what happens when the user clicks \emph{Generate deck}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[st/.style={box=#1, text width=2.6cm, minimum height=1.2cm, font=\footnotesize}]
+  \node[st=teal]   (in)    at (0,0)     {Topic, PDF or\\pasted text};
+  \node[st=blue]   (plan)  at (3.7,0)   {\textbf{Stage 1: Planner}\\outline (1 call)};
+  \node[st=blue]   (write) at (7.4,0)   {\textbf{Stage 2: Writer}\\batches of 5,\\4 in parallel};
+  \node[st=orange] (json)  at (11.1,0)  {Slide content\\(JSON)};
+  \node[st=violet] (pics)  at (7.4,2.2) {Pictures: PDF figures,\\web images, diagrams};
+  \node[st=teal]   (edit)  at (11.1,2.2) {Editor in the\\browser};
+  \node[st=orange] (tex)   at (11.1,-2.4) {Beamer \LaTeX{}\\(our code)};
+  \node[st=red]    (pdf)   at (7.4,-2.4)  {pdflatex\\$\rightarrow$ PDF};
+  \node[st=red]    (png)   at (3.7,-2.4)  {pdftoppm\\$\rightarrow$ slide images};
+  \node[st=gray]   (pptx)  at (0,-2.4)    {PowerPoint\\(.pptx)};
+  \draw[arrow] (in) -- (plan);
+  \draw[arrow] (plan) -- (write);
+  \draw[arrow] (write) -- (json);
+  \draw[arrow] (plan.north) |- node[pos=0.25, left, lbl] {image ideas} (pics.west);
+  \draw[arrow] (pics.south east) -- (json.north west);
+  \draw[arrow, <->] (edit) -- node[right, lbl] {user edits} (json);
+  \draw[arrow] (json) -- (tex);
+  \draw[arrow] (tex) -- (pdf);
+  \draw[arrow] (pdf) -- (png);
+  \draw[arrow] (png) -- (pptx);
+\end{tikzpicture}
+\caption{Generation pipeline: plan, write, render, compile and export}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Stage 1: Planning}
+The planner receives the user's topic (and, if given, passages from the document). It is asked to
+think like a subject expert: identify the audience and purpose, then return a JSON plan containing
+the deck title, subtitle, audience, objective and a list of slides. Each planned slide has a title,
+a layout type (agenda, concept, process, comparison, example, data, timeline, case study or summary),
+4--6 specific key points, and optionally an image search phrase or a diagram description. The model
+also chooses the number of slides (6--20 content slides) to suit how much the topic supports. Decks of
+six or more slides begin with an agenda, and every deck ends with a ``Key Takeaways'' slide.
+
+\subsection{Stage 2: Writing in Parallel Batches}
+The planned slides are split into batches of five. Each batch is sent to the writer together with
+the full outline (so all slides stay consistent), and up to four batches are written at the same
+time using a thread pool. This has two benefits: no single answer becomes too long, and a 10-slide deck
+needs only three model calls in total. The writer returns, for each slide, a list of \emph{blocks}:
+bullet lists, numbered steps, short paragraphs, definition/example/alert boxes, tables and equations.
+If a batch comes back incomplete, it is requested once more.
+
+\subsection{Rendering: from JSON to \LaTeX{}}
+The module \texttt{content.py} is the only place where \LaTeX{} is produced. It
+\begin{itemize}
+  \item escapes all special characters (\verb|& % $ # _ { } ~ ^ \|) in normal text,
+  \item converts \texttt{**bold**} markers and \texttt{\$...\$} maths into \LaTeX{},
+  \item checks every formula against an allow-list of standard \texttt{amsmath} commands; a formula that
+        uses anything else is shown as plain text instead of breaking the document,
+  \item measures how many words a slide has and shrinks the font for dense slides, so nothing runs off the slide, and
+  \item adds the title slide from the user's own details (names, roll numbers, guide, department), which are never sent to the AI model.
+\end{itemize}
+
+\subsection{Compilation and Export}
+\texttt{pdflatex} is run twice in a fresh temporary folder with shell escape disabled, so a
+\LaTeX{} file can never run system commands. The resulting PDF is converted to one image per slide
+with Poppler's \texttt{pdftoppm}. These images are used for the preview in the browser and to build
+the PowerPoint file. A \texttt{.pptx} file is a ZIP archive of XML files; our \texttt{pptx\_builder}
+writes this archive directly with Python's \texttt{zipfile} module, so no extra library is needed.
+The user can also open the project in Overleaf: the browser packs \texttt{main.tex} and all images
+into a ZIP file and sends it to Overleaf, so the pictures appear there as well.
+
+\section{Retrieval-Augmented Generation over the User's Document}
+When the user attaches a PDF or pastes long text, the deck must be based only on that material.
+Figure~\ref{fig:rag} shows the RAG pipeline.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[st/.style={box=#1, text width=2.5cm, minimum height=1.1cm, font=\footnotesize}]
+  \node[st=teal]   (pdf)   at (0,0)      {User's PDF\\or long text};
+  \node[st=blue]   (ext)   at (3.1,0)    {pdftotext,\\page by page};
+  \node[st=blue]   (chunk) at (6.2,0)    {Chunks of 1,200\\characters, ids\\like \texttt{p12\_c3}};
+  \node[st=orange] (bm25)  at (9.3,0.9)  {BM25\\keyword search};
+  \node[st=orange] (dense) at (9.3,-0.9) {Embedding search\\(optional)};
+  \node[st=orange] (rrf)   at (12.4,0)   {Reciprocal\\Rank Fusion};
+  \node[st=blue]   (llm)   at (12.4,-3.0) {Planner and writer\\use only these\\passages};
+  \node[st=red]    (check) at (8.0,-3.0)  {Code removes\\invented chunk ids};
+  \node[st=gray]   (slide) at (3.6,-3.0)  {Slide with\\``Source: pp.~5--6''};
+  \draw[arrow] (pdf) -- (ext);
+  \draw[arrow] (ext) -- (chunk);
+  \draw[arrow] (chunk.east) -- (bm25.west);
+  \draw[arrow] (chunk.east) -- (dense.west);
+  \draw[arrow] (bm25.east) -- (rrf.west);
+  \draw[arrow] (dense.east) -- (rrf.west);
+  \draw[arrow] (rrf) -- node[right, lbl] {top passages} (llm);
+  \draw[arrow] (llm) -- node[above, lbl] {cited ids} (check);
+  \draw[arrow] (check) -- (slide);
+\end{tikzpicture}
+\caption{RAG pipeline used for decks built from the user's document}
+\label{fig:rag}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Extract:} Poppler's \texttt{pdftotext} reads each page separately, so every piece of text knows its page number.
+  \item \textbf{Chunk:} the text is split into chunks of about 1,200 characters with 200 characters of
+        overlap, breaking at paragraphs, then lines, then sentences. Chunks never cross pages. Each chunk
+        gets an id such as \texttt{p12\_c3} (page 12, third chunk).
+  \item \textbf{Index:} a BM25 index (written in pure Python) is built over the chunks. Optionally, each
+        chunk is also converted into a 768-dimensional embedding with the Gemini embedding API.
+  \item \textbf{Search and fuse:} for the topic, both indexes are searched and the two ranked lists are
+        combined with Reciprocal Rank Fusion ($k = 60$).
+  \item \textbf{Plan with citations:} the planner sees only the retrieved passages and must list, for
+        each slide, the chunk ids it used. Our code removes any id the model did not actually receive,
+        so citations cannot be invented.
+  \item \textbf{Write from excerpts:} each slide gets a fresh search on its own title and key points,
+        and the writer may use only those excerpts. Code adds a ``Source: pp.~\dots'' footer to the slide.
+  \item \textbf{Off-topic guard:} before any model call, the code checks whether at least half of the
+        distinctive words in the topic appear in the document. If not, the user gets a clear message
+        (``The source material does not mention this topic'') instead of an invented deck.
+\end{enumerate}
+
+\section{Pictures and Diagrams}
+When pictures are turned on, each slide that the planner marked with an image idea receives one picture:
+\begin{itemize}
+  \item \textbf{Figures from the user's PDF} are used first. They are extracted with Poppler's
+        \texttt{pdfimages}; small icons, thin banners and logos repeated on many pages are skipped,
+        and each figure is matched with its caption (``Figure 2.1: \dots'').
+  \item \textbf{Web images} come from Wikimedia Commons and Openverse, which provide openly licensed
+        images. A result is accepted only if its description matches the slide's subject words, and an
+        unsafe-content filter removes inappropriate images. The author and licence are printed under the picture.
+  \item \textbf{Diagrams}: for slides that describe a process or cycle, the model writes TikZ drawing
+        code. Before compiling, every command is checked against an allow-list (drawing and text
+        commands only); commands that could read files or redefine \LaTeX{} are rejected. The diagram is
+        compiled separately and turned into a PNG image.
+\end{itemize}
+
+\section{Reliability: the LLM Fallback Chain}
+Free AI APIs limit how many requests can be made per minute. Each model call therefore goes
+through a chain of providers (Figure~\ref{fig:fallback}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.5cm and 0.6cm]
+  \node[box=blue] (a) {Gemini\\3.5 Flash-Lite};
+  \node[box=orange, right=of a] (b) {Groq\\gpt-oss-120b};
+  \node[box=blue, right=of b] (c) {Gemini\\3.1 Flash-Lite};
+  \node[box=blue, right=of c] (d) {Gemini\\2.5 Flash-Lite};
+  \draw[arrow] (a) -- node[above, lbl] {429} (b);
+  \draw[arrow] (b) -- node[above, lbl] {429} (c);
+  \draw[arrow] (c) -- node[above, lbl] {429} (d);
+\end{tikzpicture}
+\caption{LLM fallback chain: on a rate-limit error the next model is tried}
+\label{fig:fallback}
+\end{figure}
+
+\noindent When a model answers with HTTP 429 (rate limited), it is put on a \emph{cooldown} for as long as the
+provider asks, and the next model is tried. Other calls of the same deck then skip it directly.
+Temporary server errors (HTTP 500--504) are retried with exponential back-off (2\,s, then 4\,s).
+Real errors, such as a wrong API key, are reported to the user immediately.
+
+\section{Safety Measures}
+\begin{itemize}
+  \item \LaTeX{} is compiled with \texttt{-no-shell-escape}, in a temporary folder, with a time limit.
+  \item The model's text is always escaped; mathematics and TikZ are checked against allow-lists.
+  \item Upload size limits: reference PDF up to 30\,MB, pasted text up to 1,000,000 characters.
+  \item The server rejects requests from other websites and sends security headers.
+  \item API keys stay on the server in a \texttt{.env} file and are never sent to the browser.
+  \item Heavy jobs such as compilation, PDF indexing and diagrams are limited by locks, so the server is never overloaded.
+\end{itemize}
+
+\section{Technology Stack}
+\begin{table}[H]
+\centering
+\small
+\caption{Technology stack}
+\label{tab:stack}
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
+\midrule
+Front end & React 19, React Router & Single-page web application with five pages \\
+Build and styling & Vite, Tailwind CSS & Fast development server and production build; styling \\
+Back end & Python 3 (standard library only) & HTTP server, generation pipeline, RAG, PPTX builder \\
+AI models & Google Gemini, Groq (gpt-oss-120b) & Planning and writing slides; fallback on rate limits \\
+Embeddings & Gemini \texttt{gemini-embedding-001} & Optional meaning-based search over documents \\
+Slide format & \LaTeX{} Beamer, pdflatex, TikZ & Typesetting slides, formulas and diagrams \\
+PDF tools & Poppler (pdftotext, pdftoppm, pdfimages) & Read text, render slides to images, extract figures \\
+Images & Wikimedia Commons, Openverse APIs & Free, openly licensed pictures with credits \\
+Testing & unittest/pytest, Vitest & 107 back-end tests and 21 front-end tests \\
+Deployment & Docker, Render & One container with Python, TeX Live and Poppler \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\chapter{Implementation and Results}
+
+\section{Implementation Overview}
+The back end is a Python package named \texttt{deck\_maker} of about 3,800 lines, and the front end
+has about 2,100 lines of React code. Table~\ref{tab:modules} lists the main modules.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Main modules of the back end}
+\label{tab:modules}
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+\textbf{Module} & \textbf{Responsibility} \\
+\midrule
+\texttt{server.py} & HTTP routes, request size checks, security headers, concurrency limits \\
+\texttt{generator.py} & Provider chain and fallback, planner and writer prompts, parallel batches, off-topic guard \\
+\texttt{rag/} & PDF text extraction, chunking, BM25, embeddings, hybrid search with RRF, citation checks, figure extraction \\
+\texttt{content.py} & Cleans slide JSON, escapes text, checks maths, renders Beamer \LaTeX{} \\
+\texttt{image\_search.py} & Searches Wikimedia Commons and Openverse, filters unsafe or irrelevant results, adds credits \\
+\texttt{diagram.py} & Asks the model for TikZ, checks it against an allow-list, compiles it to PNG \\
+\texttt{compiler.py} & Validates Beamer source and runs pdflatex safely (or a private Overleaf CLSI server) \\
+\texttt{converter.py}, \texttt{pptx\_builder.py} & Converts PDF pages to PNG and assembles the PowerPoint file \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{User Interface}
+Figure~\ref{fig:create} shows the Create page. The user types a topic, optionally chooses a PDF or
+pasted text, turns pictures on or off and picks one of six themes (Classic, Teal, Crimson, Academic,
+Minimal, Dark). Title slide details are optional and are never sent to the AI model.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/ui-create.png}
+\caption{Create page: topic, source material, pictures and theme}
+\label{fig:create}
+\end{figure}
+
+Figure~\ref{fig:edit} shows the Edit page. On the left is the list of slides, in the middle the
+editor for the selected slide (here, the title slide), and on the right a live preview. Users edit
+only words, lists, boxes, tables, equations and pictures; they never see \LaTeX{}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/ui-edit.png}
+\caption{Edit page: slide list, content editor and live preview}
+\label{fig:edit}
+\end{figure}
+
+\section{Sample Output}
+Figure~\ref{fig:samples} shows four slides generated during evaluation: a slide with a credited
+Wikimedia picture, a slide with a diagram drawn by the model in TikZ, a slide built from a textbook
+chapter with its source pages, and a mathematics slide.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.3cm}}c@{}}
+\includegraphics[width=0.48\textwidth]{figures/slide-images.png} &
+\includegraphics[width=0.48\textwidth]{figures/slide-diagram.png} \\
+\small (a) Web picture with credit line & \small (b) Diagram drawn with TikZ \\[6pt]
+\includegraphics[width=0.48\textwidth]{figures/slide-source.png} &
+\includegraphics[width=0.48\textwidth]{figures/slide-math.png} \\
+\small (c) From a PDF, with ``Source: pp.~5--6'' & \small (d) Mathematics slide \\
+\end{tabular}
+\caption{Slides generated by Deck Maker (different themes)}
+\label{fig:samples}
+\end{figure}
+
+\section{Evaluation Method}
+We built a test set of \textbf{41 cases} in nine groups. Each case runs through the same code as the
+web application: generation, pictures, theme, pdflatex (two passes), Poppler and PowerPoint export.
+For every case the script saves the \LaTeX{}, the content, the PDF, slide images and a
+\texttt{metrics.json} file with the number of model calls, tokens, time, slide count and checks such as
+formulas that fell back to plain text. Four cases test \emph{rejection}: a topic that is not in the
+document (short and long PDF), a topic not in pasted text, and a scanned PDF with no text.
+
+\section{Results}
+\begin{table}[H]
+\centering
+\small
+\caption{Overall evaluation results}
+\label{tab:summary}
+\begin{tabularx}{\textwidth}{@{}L r@{}}
+\toprule
+\textbf{Measure} & \textbf{Result} \\
+\midrule
+Test cases passed & \textbf{40 / 41} \\
+Decks that compiled with the exact requested slide count & 37 / 37 \\
+Invalid inputs correctly rejected (HTTP 422) & 4 / 4 \\
+Formulas that fell back to plain text & 0 of 828 \\
+PowerPoint files produced & 37 / 37 \\
+Slides from a PDF with a page number outside the document & 0 \\
+Typical deck (8--12 slides): model calls / tokens / time & 3--4 calls / 7--15K tokens / 7--23\,s \\
+All 41 cases together & 129 calls, 740K tokens, 10.8 minutes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Results by test group}
+\label{tab:groups}
+\begin{tabularx}{\textwidth}{@{}l L r@{}}
+\toprule
+\textbf{Group} & \textbf{What is tested} & \textbf{Passed} \\
+\midrule
+Topic & Short, detailed, broad and niche topics; Spanish; special characters & 6 / 7 \\
+Math & Integrals, vector calculus, matrices, statistics & 4 / 4 \\
+Images & Web pictures, diagrams, figures from PDFs & 4 / 4 \\
+PDF match & Textbook chapter, research paper, 166- and 518-page PDFs & 6 / 6 \\
+PDF mismatch & Topic not present in the PDF (must be refused) & 2 / 2 \\
+Hard PDF & Scanned, two-column, table-heavy and formula-heavy PDFs & 5 / 5 \\
+Pasted text & From 420 characters to 264,000 characters & 5 / 5 \\
+Title page & All fields, five presenters, non-English names & 3 / 3 \\
+Slide count & 3, 12, 30 and 40 slides & 5 / 5 \\
+\midrule
+\textbf{Total} & & \textbf{40 / 41} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Scaling with deck size}
+\label{tab:scale}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Case} & \textbf{Slides} & \textbf{Model calls} & \textbf{Tokens} & \textbf{Time (s)} \\
+\midrule
+N01 (minimum) & 3 & 2 & 3.4K & 4.6 \\
+T02 (detailed brief) & 10 & 3 & 8.4K & 13.0 \\
+N05 (PDF with figures) & 12 & 4 & 43.3K & 23.1 \\
+N02 (large) & 30 & 7 & 24.2K & 153.6* \\
+N03 (large) & 40 & 10 & 44.6K & 74.5 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize *N02 hit rate limits five times and finished by falling back to Groq and a smaller Gemini model.}
+\end{table}
+
+\section{Discussion of Results}
+\begin{itemize}
+  \item \textbf{Grounding works:} every content slide built from a PDF carried a source footer, and no
+        page number was outside the document. Topics missing from the material were refused before
+        any model call (0 tokens used).
+  \item \textbf{Robust formatting:} special characters such as \verb|& % # $ ~| never broke
+        compilation, and all 828 formulas were typeset.
+  \item \textbf{Large inputs:} a 518-page book and 264,000 characters of pasted text worked because only
+        the retrieved passages are sent to the model.
+  \item \textbf{Fallback works:} in case N02 the main model was rate limited five times, and the deck
+        was still completed by the fallback models.
+  \item \textbf{The one failure (T06):} a Hindi (Devanagari) topic. The model correctly wrote Hindi, but
+        \texttt{pdflatex} with standard fonts cannot print Devanagari, so the slides came out blank.
+  \item \textbf{Other observations:} slides that share space with a picture were sometimes too wordy and
+        needed shrinking, and one table taken from a PDF had a value shifted by one row. Grounding reduces
+        errors but does not remove them completely, so users should still check the facts.
+\end{itemize}
+
+\section{Testing}
+Besides the evaluation, the code has automated tests: 107 back-end tests (content escaping, maths
+checks, RAG, citation checks, fallback chain, compiler, PowerPoint structure, server security) and
+21 front-end tests (themes and slide content helpers). AI responses are simulated in the tests, so
+they run in a few seconds without any API key.
+
+% =====================================================================
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Conclusion}
+We designed and built Deck Maker, a web application that produces complete, editable presentations
+from a topic, a PDF or pasted notes. The project shows that the weaknesses of using an LLM directly
+can be removed by good engineering around the model:
+\begin{itemize}
+  \item a \textbf{two-stage plan-and-write pipeline} with parallel batches gives coherent decks of any
+        size from 3 to 40 slides at low cost (3 calls for a 10-slide deck);
+  \item \textbf{RAG with page-level citations} keeps slides faithful to the user's document and lets
+        the user check every slide;
+  \item \textbf{separating content from formatting} (the model writes JSON, our code writes \LaTeX{})
+        means decks always compile, with correct mathematics;
+  \item a \textbf{fallback chain} across AI providers keeps the service working under rate limits.
+\end{itemize}
+The evaluation on 41 cases (40 passed) confirms that the system is accurate, fast and reliable for
+academic use.
+
+\section{Limitations}
+\begin{itemize}
+  \item \textbf{Non-Latin scripts:} Devanagari and Chinese/Japanese/Korean text cannot be printed by \texttt{pdflatex} with standard fonts.
+  \item \textbf{Scanned PDFs:} PDFs without selectable text are refused, because there is no OCR step.
+  \item \textbf{Many users at once:} the server compiles one deck at a time and relies on free API limits,
+        so two or three users generating at the same time may be asked to try again.
+  \item \textbf{Very large decks:} planning around 100 slides in a single call can exceed the model's output limit.
+  \item \textbf{Facts:} AI-written content can still contain mistakes and should be checked before presenting.
+\end{itemize}
+
+\section{Future Work}
+\begin{enumerate}
+  \item Add a XeLaTeX/LuaLaTeX build with Unicode fonts (e.g.\ Noto) for Hindi and other scripts.
+  \item Add OCR (for example Tesseract) to read scanned PDFs.
+  \item Use a background job queue (e.g.\ Redis with a worker) with a progress bar, so many users can
+        generate at once without errors and long jobs never time out.
+  \item Plan very large decks in two levels (first sections, then slides of each section) to support 100 or more slides.
+  \item Use a local embedding model to remove embedding API calls, and cache decks for repeated topics.
+  \item Add a ``rewrite this slide'' button and automatic fact-checking of numbers against the source passages.
+  \item Add speaker notes and an option to export editable (text-based) PowerPoint slides.
+\end{enumerate}
+
+% =====================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{References}
+
+\bibitem{vaswani2017} A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, {\L}. Kaiser and I. Polosukhin,
+``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2017.
+
+\bibitem{brown2020} T. Brown \emph{et al.}, ``Language models are few-shot learners,''
+in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+\bibitem{ji2023} Z. Ji \emph{et al.}, ``Survey of hallucination in natural language generation,''
+\emph{ACM Computing Surveys}, vol.~55, no.~12, 2023.
+
+\bibitem{lewis2020} P. Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,''
+in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+\bibitem{gao2023} Y. Gao \emph{et al.}, ``Retrieval-augmented generation for large language models: A survey,''
+arXiv:2312.10997, 2023.
+
+\bibitem{robertson2009} S. Robertson and H. Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,''
+\emph{Foundations and Trends in Information Retrieval}, vol.~3, no.~4, pp.~333--389, 2009.
+
+\bibitem{karpukhin2020} V. Karpukhin \emph{et al.}, ``Dense passage retrieval for open-domain question answering,''
+in \emph{Proc. EMNLP}, 2020.
+
+\bibitem{cormack2009} G. V. Cormack, C. L. A. Clarke and S. B\"uttcher, ``Reciprocal rank fusion outperforms
+Condorcet and individual rank learning methods,'' in \emph{Proc. ACM SIGIR}, 2009.
+
+\bibitem{hu2015} Y. Hu and X. Wan, ``PPSGen: Learning-based presentation slides generation for academic papers,''
+\emph{IEEE Transactions on Knowledge and Data Engineering}, 2015.
+
+\bibitem{sun2021} E. Sun, Y. Hou, D. Wang, Y. Zhang and N. X. R. Wang, ``D2S: Document-to-slide generation via
+query-based text summarization,'' in \emph{Proc. NAACL-HLT}, pp.~1405--1418, 2021.
+
+\bibitem{fu2022} T.-J. Fu, W. Y. Wang, D. McDuff and Y. Song, ``DOC2PPT: Automatic presentation slides generation
+from scientific documents,'' in \emph{Proc. AAAI Conference on Artificial Intelligence}, vol.~36, pp.~634--642, 2022.
+
+\bibitem{zheng2025} H. Zheng \emph{et al.}, ``PPTAgent: Generating and evaluating presentations beyond
+text-to-slides,'' in \emph{Proc. EMNLP}, pp.~14402--14418, 2025.
+
+\bibitem{beamer} T. Tantau, J. Wright and V. Mileti\'c, \emph{The Beamer Class: User Guide}, CTAN.
+\url{https://ctan.org/pkg/beamer}
+
+\end{thebibliography}
+
+\end{document}

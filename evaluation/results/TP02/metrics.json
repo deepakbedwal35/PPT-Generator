@@ -114,5 +114,6 @@
  "deckTitle": "Smart Irrigation System Architecture and IoT Integration",
  "pptxBytes": 1059381,
  "analyseSeconds": 5.5,
- "verdict": "pass"
+ "verdict": "pass",
+ "droppedLetterRatio": 0.0
 }
