@@ -1,12 +1,37 @@
 export const PPTX_TYPE = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 
+const GATEWAY = [502, 503, 504];
+const RETRY_DELAYS = [2000, 5000]; // ms before the second and third try
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+// A 502/503/504 that is not our server's own JSON error comes from the hosting proxy: the server was
+// restarting, overloaded or dropped the connection. Those, and network failures, are retried.
 export async function request(path, options) {
-  const response = await fetch(path, options);
-  if (!response.ok) {
-    const problem = await response.json().catch(() => ({}));
-    throw new Error(problem.error || `Request failed (${response.status}).`);
+  for (let attempt = 0; ; attempt += 1) {
+    let response;
+    try {
+      response = await fetch(path, options);
+    } catch (error) {
+      if (attempt < RETRY_DELAYS.length) {
+        await wait(RETRY_DELAYS[attempt]);
+        continue;
+      }
+      throw new Error('Could not reach the server. Check your connection and try again.');
+    }
+    if (response.ok) return response;
+    const fromApp = (response.headers.get('Content-Type') || '').includes('application/json');
+    const problem = fromApp ? await response.json().catch(() => ({})) : {};
+    if (!fromApp && GATEWAY.includes(response.status) && attempt < RETRY_DELAYS.length) {
+      await wait(RETRY_DELAYS[attempt]);
+      continue;
+    }
+    const error = new Error(problem.error || (GATEWAY.includes(response.status)
+      ? `The server is busy or restarting (${response.status}). Wait a minute and try again.`
+      : `Request failed (${response.status}).`));
+    error.status = response.status;
+    error.code = problem.code || '';
+    throw error;
   }
-  return response;
 }
 
 export function postJson(path, body) {

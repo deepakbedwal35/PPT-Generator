@@ -7,8 +7,8 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy policy">
       <p>
         This policy explains what happens to the information you give {site.name}, which is run by {operatorName}.
-        {site.name} has no accounts, sets no cookies, stores nothing in your browser and loads no analytics,
-        advertising or third-party scripts.
+        {site.name} has no accounts, sets no cookies and loads no analytics, advertising or third-party scripts.
+        Your current deck is saved in your own browser (see below), not on our server.
       </p>
 
       <Section title="What you send">
@@ -64,8 +64,10 @@ export default function PrivacyPage() {
             the server restarts. They are never written to disk.
           </li>
           <li>
-            Generated slides, source and downloads exist only in your browser tab and are gone when you close or
-            reload it.
+            Your current deck (slide content, pictures, previews and the built PDF and PowerPoint files) and the
+            New deck form are saved in your browser&apos;s storage on this device, so a page refresh does not lose
+            them. They are never sent anywhere by this. Start over on the Edit page, or clearing your browser&apos;s
+            site data, deletes them.
           </li>
           <li>
             The server prints a log line for each request, containing your IP address, the time and the address

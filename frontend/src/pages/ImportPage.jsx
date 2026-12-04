@@ -19,9 +19,7 @@ export default function ImportPage() {
 
   return (
     <>
-      <PageHeader title="Convert a PDF to PowerPoint">
-        Upload a slide PDF, for example one compiled in Overleaf. Each page becomes one PowerPoint slide.
-      </PageHeader>
+      <PageHeader title="PDF to PowerPoint">Each page of the PDF becomes one slide.</PageHeader>
       <section className={`${panel} max-w-2xl`}>
         <label htmlFor={id} className={label}>PDF file</label>
         <input
@@ -30,12 +28,12 @@ export default function ImportPage() {
           accept="application/pdf,.pdf"
           onChange={pick}
           disabled={busy || config?.render === false}
-          className="mt-2 block w-full text-sm text-muted file:mr-3 file:rounded-md file:border file:border-accent file:bg-accent file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-white hover:file:bg-accent-strong"
+          className="mt-2 block w-full text-sm text-muted file:mr-3 file:rounded file:border file:border-ink file:bg-ink file:px-3 file:py-1.5 file:text-sm file:text-white hover:file:bg-black"
         />
         <p className={hint}>
           {config?.render === false
-            ? 'Install Poppler on the server to convert PDFs.'
-            : `Up to ${MAX_PDF / MB} MB and ${maxPages} pages. Password-protected PDFs are not supported.`}
+            ? 'Poppler is not installed on the server.'
+            : `Up to ${MAX_PDF / MB} MB and ${maxPages} pages.`}
         </p>
       </section>
     </>

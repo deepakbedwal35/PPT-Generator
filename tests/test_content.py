@@ -167,7 +167,7 @@ class PastedTextTests(unittest.TestCase):
         self.assertIn("(pasted text)", calls[1][1])
         self.assertEqual(result.content["titlePage"]["basedOn"], "pasted text")
         self.assertNotIn("Source:", result.latex)  # pasted text has no page numbers to cite
-        self.assertEqual(generator.count_frames(result.latex), 4)
+        self.assertEqual(generator.count_frames(result.latex), 5)  # plus the References slide
 
     def test_decode_source_text(self):
         self.assertIsNone(decode_source_text({}))

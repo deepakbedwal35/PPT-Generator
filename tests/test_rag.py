@@ -196,12 +196,38 @@ class GroundedGenerationTests(unittest.TestCase):
         self.assertIn("Calvin cycle", writer_user)
         self.assertEqual(latex.count("Source: p. 3"), 2)  # content slides; the summary has no footer
         self.assertIn(r"\institute[]{Based on: bio\_notes.pdf}", latex)
-        self.assertEqual(generator.count_frames(latex), 4)
+        self.assertEqual(generator.count_frames(latex), 5)  # plus the References slide
+        self.assertIn("{References}", latex)
+        self.assertIn("bio\\_notes.pdf", latex.split("{References}")[1])
 
     def test_topic_not_in_document(self):
         with self.assertRaises(AppError) as ctx:
             self.run_generation(grounded_plan(3, covered=False))
         self.assertEqual(ctx.exception.status, 422)
+        self.assertEqual(ctx.exception.code, "off_topic")
+
+    def test_off_topic_allowed_uses_general_knowledge(self):
+        calls = []
+
+        def fake(system, user, **kwargs):
+            calls.append(system)
+            if not is_planner(system):
+                return frames_for(user)
+            grounded = "SOURCE DOCUMENT MODE" in system
+            plan = json.loads(grounded_plan(3, covered=not grounded))
+            plan["references"] = ["Campbell, Biology (Pearson)"]
+            return json.dumps(plan)
+
+        with patch.object(generator, "call_gemini", side_effect=lambda s, u, **k: fake(s, u, **k)):
+            deck = generator.generate_deck("Photosynthesis", 4, index=make_index(), source_name="bio_notes.pdf",
+                                           allow_off_topic=True)
+        planners = [system for system in calls if is_planner(system)]
+        self.assertEqual(len(planners), 2)  # the grounded plan said "not covered", then a general one
+        self.assertNotIn("SOURCE DOCUMENT MODE", planners[1])
+        self.assertIn("general knowledge", deck.warning)
+        self.assertEqual(deck.content["titlePage"]["basedOn"], "")
+        self.assertEqual(deck.content["slides"][-1]["title"], "References")
+        self.assertNotIn("bio\\_notes", deck.latex)
 
     def test_no_matching_passages(self):
         index = make_index(embed=lambda texts, task: None)
@@ -211,6 +237,7 @@ class GroundedGenerationTests(unittest.TestCase):
                 generator.generate_latex("Zebra migration", 4, index=index)
         gemini.assert_not_called()
         self.assertEqual(ctx.exception.status, 422)
+        self.assertEqual(ctx.exception.code, "off_topic")
 
     def test_invented_sources_are_dropped(self):
         context = make_index().chunks

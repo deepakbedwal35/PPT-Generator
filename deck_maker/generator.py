@@ -40,7 +40,8 @@ from deck_maker.content import (  # noqa: F401  (fit_frame, latex_escape and sho
 )
 from deck_maker.config import DEFAULT_MODEL, MAX_SLIDES, MIN_SLIDES
 from deck_maker import diagram as diagrams
-from deck_maker.exceptions import AppError
+from deck_maker.exceptions import AppError, RateLimitError
+from deck_maker.trace import Trace
 
 BATCH_SIZE = 5
 MAX_PARALLEL_CALLS = 4
@@ -84,6 +85,7 @@ TRANSIENT = (500, 502, 503, 504)
 
 _cooldowns: dict[str, float] = {}
 _cooldown_lock = threading.Lock()
+_answered = threading.local()  # provider and model of this thread's last successful call
 # Callables that receive one dict per provider attempt: provider, model, status ("ok",
 # "rate_limited", "failed"), prompt_tokens, output_tokens. Used by evaluation scripts.
 USAGE_HOOKS: list[Callable[[dict], None]] = []
@@ -236,11 +238,25 @@ def _call_provider(p: dict, system: str, user: str, json_output: bool, max_token
                 sleep(2 ** (attempt + 1))
                 continue
             raise _RateLimited(f"Could not reach {name}") from None
-    text, usage = parse(result)
+    try:
+        text, usage = parse(result)
+    except AppError as error:  # cut off (token limit, safety stop): another model may finish it
+        raise _RateLimited(f"{name} {p['model']}: {error.message}") from None
     if not text.strip():
-        raise AppError(HTTPStatus.BAD_GATEWAY, f"{name} returned an empty response. Try again.")
+        raise _RateLimited(f"{name} {p['model']}: empty response")
     _report(provider=p["provider"], model=p["model"], status="ok", **usage)
+    _answered.value = (p["provider"], p["model"])
     return text
+
+
+def last_model() -> tuple[str, str]:
+    """(provider, model) that answered this thread's most recent call_gemini."""
+    return getattr(_answered, "value", ("", ""))
+
+
+def skipped_models() -> list[str]:
+    """Models this thread's most recent call_gemini passed over (rate limited or failing)."""
+    return list(getattr(_answered, "skipped", []))
 
 
 def call_gemini(
@@ -263,6 +279,7 @@ def call_gemini(
         raise AppError(HTTPStatus.SERVICE_UNAVAILABLE, "Set GEMINI_API_KEY (or GROQ_API_KEY) in .env to generate decks.")
 
     failures = []
+    _answered.value, _answered.skipped = ("", ""), failures
     for p in providers:
         key = p["provider"] + ":" + p["model"]
         with _cooldown_lock:
@@ -274,8 +291,8 @@ def call_gemini(
         except _RateLimited as reason:
             _report(provider=p["provider"], model=p["model"], status="rate_limited", reason=str(reason))
             failures.append(str(reason))
-    raise AppError(
-        HTTPStatus.BAD_GATEWAY,
+    raise RateLimitError(
+        HTTPStatus.TOO_MANY_REQUESTS,
         "Every AI model is rate limited or unavailable right now (" + "; ".join(failures) + "). "
         "Wait a minute and try again, or check your API quotas.",
     )
@@ -312,7 +329,8 @@ STEP 2 - Produce the plan as JSON with exactly this shape:
       "image": "2-4 word encyclopedia-style image search phrase naming the slide's concrete subject, or empty string",
       "diagram": "One sentence describing a simple labelled boxes-and-arrows diagram of this slide, or empty string"
     }
-  ]
+  ],
+  "references": ["3 to 6 real sources for further reading, e.g. 'Author, Title (Publisher, Year)'"]
 }
 
 RULES FOR THE SLIDES ARRAY:
@@ -338,6 +356,12 @@ architecture or cause-and-effect chain that a simple labelled diagram shows bett
 boxes and arrows, e.g. "Cycle: light reactions -> ATP and NADPH -> Calvin cycle -> glucose". Use it on at \
 most 3 slides. When "diagram" is set, "image" is "". Agenda and summary slides always use "".
 - Plain text only in JSON (no LaTeX, no Markdown).
+
+RULES FOR "references" (shown on a References slide after Key Takeaways):
+- List only real, well-known sources you are certain exist: standard textbooks with their authors,
+  seminal papers, official documentation, standards bodies or major encyclopedias. Give author(s),
+  title and year or publisher where known. Never invent a source, author, year or URL; list fewer
+  (or none) rather than guess.
 """
 
 
@@ -354,6 +378,8 @@ SOURCE DOCUMENT MODE (overrides the rules above where they conflict):
 - If the passages are thin for the requested slide count, go deeper on what they do contain
   (definitions, steps, examples, comparisons found in the text) instead of inventing material.
 - "image" phrases may still name the literal subject of a slide.
+- "references": list only works the document itself cites (its own bibliography or named sources) that
+  the slides draw on, copied as written in the passages; otherwise []. The document is cited automatically.
 """
 
 
@@ -402,11 +428,16 @@ def _parse_plan(text: str) -> dict:
         )
     plan["slides"] = slides
     plan["covered"] = plan.get("covered") is not False
+    refs = plan.get("references")
+    plan["references"] = [
+        " ".join(str(r).split())[:200] for r in refs if isinstance(r, (str, int, float)) and str(r).strip()
+    ][:MAX_REFERENCES] if isinstance(refs, list) else []
     for key in ("title", "subtitle", "audience", "objective", "refined_brief"):
         plan[key] = str(plan.get(key, "") or "").strip()
     return plan
 
 
+MAX_REFERENCES = 6
 AUTO_CONTENT_SLIDES = (6, 20)  # range the planner picks from when no slide count is given
 AUTO_PLANNING_ESTIMATE = 12  # content slides assumed when sizing retrieval for an automatic count
 
@@ -440,11 +471,17 @@ def plan_deck(
     if figures:
         user += f"\n\nFIGURES IN THE USER'S DOCUMENT:\n{rag.format_figures(figures)}"
     tokens = min(60000, 2000 + (content_slides or AUTO_CONTENT_SLIDES[1]) * 450)
-    plan = _parse_plan(call(system, user, json_output=True, max_tokens=tokens))
+    try:
+        plan = _parse_plan(call(system, user, json_output=True, max_tokens=tokens))
+    except AppError as error:
+        if error.status != HTTPStatus.BAD_GATEWAY:
+            raise
+        plan = _parse_plan(call(system, user, json_output=True, max_tokens=tokens))  # one more try
     if context is not None and not plan["covered"]:
         raise AppError(
             HTTPStatus.UNPROCESSABLE_ENTITY,
             "The uploaded PDF does not seem to cover this topic. Check the topic or upload a different document.",
+            code=OFF_TOPIC,
         )
     if content_slides is None:
         low, high = AUTO_CONTENT_SLIDES
@@ -708,6 +745,9 @@ class Deck:
     content: dict  # editable slide content; see deck_maker.content
     images: dict[str, bytes] = field(default_factory=dict)  # e.g. {"img4.png": <figure from the PDF>}
     diagrams: list[str] = field(default_factory=list)  # image names of model-drawn diagrams, e.g. ["img3"]
+    warning: str = ""  # set when the deck is incomplete (the AI rate limit was hit while writing)
+    partial: bool = False
+    trace: Trace | None = None  # step-by-step log of this generation
 
 
 def generate_latex(*args, **kwargs) -> str:
@@ -736,6 +776,8 @@ def generate_deck(
     index: rag.DocumentIndex | None = None,
     source_text: str | None = None,
     title_page: dict | None = None,
+    trace: Trace | None = None,
+    allow_off_topic: bool = False,
 ) -> Deck:
     """Generate an editable deck with exactly `slide_count` slides (title slide included).
     With `slide_count=None` the planner chooses how many slides the topic needs.
@@ -745,53 +787,285 @@ def generate_deck(
     from a PDF show the pages they came from. Pasted text longer than the planner's budget is
     searched the same way, so it never has to fit in one prompt. With images on, a PDF's own
     figures are placed on matching slides and returned in `Deck.images`; other image slides keep
-    an image query for web search. `title_page` fills the title slide (presenters, course, ...)."""
-    brief = validate_request(brief, slide_count)
+    an image query for web search. `title_page` fills the title slide (presenters, course, ...).
+
+    When the topic is not in the source material an AppError with code "off_topic" is raised, so the
+    user can be asked; with `allow_off_topic` the deck is written from general knowledge instead.
+    A References slide follows the closing slide when there is a source or the planner cited works.
+
+    If every AI model becomes rate limited while slides are being written, the slides already
+    written are kept and the deck ends with a Key Takeaways slide built from them (`Deck.partial`
+    and `Deck.warning` say so). Each step is logged to `trace`; when no trace is passed in, one is
+    made and saved to TRACE_DIR before returning (the caller saves a trace it passed in)."""
+    own_trace = trace is None
+    trace = trace or Trace(topic=brief if isinstance(brief, str) else "")
+    try:
+        deck = _generate_deck(
+            brief, slide_count, include_images, urlopen_fn, sleep_fn, source_pdf, source_name, index,
+            source_text, title_page, trace, allow_off_topic,
+        )
+    except AppError as error:
+        trace.status = "failed"
+        trace.note((99, 0), "Result", f"Generation stopped with an error:\n\n> {error.message}")
+        if own_trace:
+            trace.save()
+        error.trace = trace
+        raise
+    trace.status = "partial (rate limited)" if deck.partial else "complete"
+    trace.warning = deck.warning
+    if own_trace:
+        trace.save()
+    return deck
+
+
+def _traced_call(trace: Trace, step: tuple, label: str, urlopen_fn, sleep_fn) -> Callable[..., str]:
+    """An LLM call function that logs its prompt, answer and model to the trace."""
 
     def call(system: str, user: str, **kwargs) -> str:
-        return call_gemini(system, user, urlopen_fn=urlopen_fn, sleep_fn=sleep_fn, **kwargs)
+        entry = trace.begin_call(step, label, system, user, bool(kwargs.get("json_output")))
+        try:
+            answer = call_gemini(system, user, urlopen_fn=urlopen_fn, sleep_fn=sleep_fn, **kwargs)
+        except AppError as error:
+            trace.end_call(entry, error=error.message)
+            raise
+        provider, model = last_model()
+        skipped = skipped_models()
+        if skipped:
+            model += f" (after skipping: {'; '.join(skipped)})"
+        trace.end_call(entry, response=answer, provider=provider, model=model)
+        return answer
+
+    return call
+
+
+def _plan_markdown(plan: dict) -> str:
+    lines = [
+        f"- **Title:** {plan['title']}",
+        f"- **Subtitle:** {plan['subtitle']}",
+        f"- **Audience:** {plan['audience']}",
+        f"- **Objective:** {plan['objective']}",
+        f"- **Refined brief:** {plan['refined_brief']}",
+        "",
+        "| # | Slide | Layout | Key points | Picture / diagram |",
+        "|---|---|---|---|---|",
+    ]
+    cell = lambda text: str(text).replace("|", "\\|").replace("\n", " ")  # noqa: E731
+    for number, slide in enumerate(plan["slides"], 2):
+        visual = slide["figure"] and f"figure {slide['figure']}" or slide["diagram"] and f"diagram: {slide['diagram']}" or slide["image"]
+        lines.append(
+            f"| {number} | {cell(slide['title'])} | {slide['layout']} | "
+            f"{'<br>'.join(cell(p) for p in slide['key_points'])} | {cell(visual)} |"
+        )
+    return "\n".join(lines)
+
+
+def _slides_markdown(content: dict) -> str:
+    lines = [f"**{content['title']}**" + (f": {content['subtitle']}" if content.get("subtitle") else ""), ""]
+    for number, slide in enumerate(content["slides"], 2):
+        lines.append(f"{number}. **{slide['title']}**")
+        for block in slide["blocks"]:
+            kind = block.get("type")
+            if kind in ("bullets", "numbered"):
+                lines += [f"    - {item.get('text', '')}" for item in block.get("items", [])]
+            elif kind == "table":
+                lines.append(f"    - table: {' / '.join(block.get('header', []))} ({len(block.get('rows', []))} rows)")
+            elif kind == "equation":
+                lines.append(f"    - equation: ${block.get('latex', '')}$")
+            else:
+                title = f"{block.get('title')}: " if block.get("title") else ""
+                lines.append(f"    - {kind}: {title}{block.get('text', '')}")
+        if slide.get("image"):
+            lines.append(f"    - image: {slide['image'].get('query', '')}")
+    return "\n".join(lines)
+
+
+def takeaways_slide(written: list[dict], title: str = "Key Takeaways") -> dict:
+    """A closing summary built from the slides that were written, without calling the model:
+    one takeaway per slide (its first bullet or sentence), at most five, spread over the deck."""
+    points = []
+    for slide in written:
+        first = ""
+        for block in slide["blocks"]:
+            if block.get("type") in ("bullets", "numbered") and block.get("items"):
+                first = block["items"][0].get("text", "")
+            elif block.get("type") in ("text", "box"):
+                first = block.get("text", "")
+            if first:
+                break
+        if first:
+            first = re.split(r"(?<=[.!?])\s+", first.strip())[0]
+            heading = re.sub(r"\*\*", "", slide["title"]).strip()
+            points.append(first if first.startswith("**") else f"**{heading}:** {first}")
+    if len(points) > 5:
+        step = len(points) / 5
+        points = [points[int(i * step)] for i in range(5)]
+    if not points:
+        points = ["Review the slides above for the main ideas of this topic."]
+    return normalize_slide({"title": title, "blocks": [{"type": "bullets", "items": [{"text": p} for p in points]}]})
+
+
+def references_slide(references: list[str], source: str = "", pages: list[int] | None = None,
+                     web_images: bool = False) -> dict | None:
+    """The closing References slide: the source document (with the pages the slides used), works the
+    planner cited, and where web pictures came from. None when there is nothing to list."""
+    items = []
+    if source:
+        label = rag.page_label(pages) if pages else ""
+        items.append(f"**{source}**" + (f" ({label})" if label else "") + ": the material this deck is built from.")
+    items += references
+    if not items:
+        return None
+    if web_images:
+        items.append("Pictures: Wikimedia Commons and other open-licence sources, credited on each slide.")
+    return normalize_slide({"title": "References", "blocks": [{"type": "numbered", "items": [{"text": t} for t in items]}]})
+
+
+OFF_TOPIC = "off_topic"
+OFF_TOPIC_WARNING = (
+    "The topic is not in your source material, so this deck was written from general knowledge "
+    "and is not grounded in your document."
+)
+
+
+def _generate_deck(
+    brief, slide_count, include_images, urlopen_fn, sleep_fn, source_pdf, source_name, index, source_text,
+    title_page, trace: Trace, allow_off_topic: bool = False,
+) -> Deck:
+    brief = validate_request(brief, slide_count)
+    trace.topic = brief
+    request_lines = [
+        "**Topic typed by the user:**", "", f"> {brief}".replace("\n", "\n> "), "",
+        f"- **Slides requested:** {slide_count if slide_count is not None else 'automatic (the planner chooses)'}",
+        f"- **Pictures:** {'on' if include_images else 'off'}",
+        f"- **Source material:** " + (
+            f"PDF `{source_name or 'uploaded document'}` ({len(source_pdf):,} bytes)" if source_pdf
+            else f"pasted text ({len(source_text):,} characters)" if source_text
+            else "prebuilt index" if index else "none (general knowledge)"
+        ),
+        f"- **Provider chain:** {', '.join(p['provider'] + ' / ' + p['model'] for p in llm_providers()) or 'none'}",
+    ]
+    trace.note((1, 0), "1. Request", "\n".join(request_lines))
+
+    def call_for(step: tuple, label: str) -> Callable[..., str]:
+        return _traced_call(trace, step, label, urlopen_fn, sleep_fn)
 
     if index is None and source_pdf:
         index = rag.build_index(source_pdf)
     elif index is None and source_text:
         index = rag.build_text_index(source_text)
 
+    outside = False  # the topic is not in the source and the user chose to go on without it
+
+    def leave_source(reason: str) -> None:
+        nonlocal index, context, outside
+        if not allow_off_topic:
+            raise AppError(HTTPStatus.UNPROCESSABLE_ENTITY, reason, code=OFF_TOPIC)
+        trace.note((2, 1), "### Topic not in the source", f"> {reason}\n\nThe user chose to continue, "
+                   "so the deck is written from general knowledge.")
+        index, context, outside = None, None, True
+
+    context = None
     if index and off_topic(brief, index):
-        raise AppError(
-            HTTPStatus.UNPROCESSABLE_ENTITY,
-            "The source material does not mention this topic. Check the topic or use different material.",
-        )
-    context = planning_context(index, brief, (slide_count or AUTO_PLANNING_ESTIMATE + 1) - 1) if index else None
-    if context is not None and not context:
-        raise AppError(
-            HTTPStatus.UNPROCESSABLE_ENTITY,
-            "Nothing in the source material matches this topic. Check the topic or use different material.",
-        )
+        leave_source("Your source material does not mention this topic.")
+    if index:
+        context = planning_context(index, brief, (slide_count or AUTO_PLANNING_ESTIMATE + 1) - 1)
+        if not context:
+            leave_source("Nothing in your source material matches this topic.")
     figures = index.figures() if index and include_images else []
-    plan = plan_deck(brief, slide_count - 1 if slide_count is not None else None, call, context, figures)
+    if index:
+        trace.note((2, 0), "2. Source retrieval", "\n".join([
+            f"- **Passages in the document index:** {len(index.chunks)}",
+            f"- **Passages given to the planner:** {len(context)} "
+            f"({', '.join(c.chunk_id for c in context[:40])}{', ...' if len(context) > 40 else ''})",
+            f"- **Figures found in the PDF:** {len(figures)}",
+        ]))
+
+    trace.note((3, 0), "3. Planning", "The topic is expanded into a refined brief and a slide-by-slide outline.")
+    try:
+        plan = plan_deck(brief, slide_count - 1 if slide_count is not None else None, call_for((3, 0), "Planning"),
+                         context, figures)
+    except AppError as error:
+        if error.code != OFF_TOPIC:
+            raise
+        leave_source(error.message)
+        figures = []
+        plan = plan_deck(brief, slide_count - 1 if slide_count is not None else None,
+                         call_for((3, 2), "Planning (general knowledge)"), None, [])
+    trace.note((3, 1), "### Plan (parsed and checked)", _plan_markdown(plan))
     slide_count = len(plan["slides"]) + 1
     numbered = list(enumerate(plan["slides"], 2))
     figure_by_id = {f.figure_id: f for f in figures}
     slide_figures = {n: figure_by_id[s["figure"]] for n, s in numbered if s["figure"] in figure_by_id}
     excerpts = slide_excerpts(index, numbered) if index else None
     batches = [numbered[i : i + BATCH_SIZE] for i in range(0, len(numbered), BATCH_SIZE)]
+    trace.note((4, 0), "4. Writing", f"{len(numbered)} slides are written in {len(batches)} batch(es) of up to "
+               f"{BATCH_SIZE}, up to {MAX_PARALLEL_CALLS} at a time.")
+
+    def write(batch: list[tuple[int, dict]]) -> list[dict] | RateLimitError:
+        label = f"Writing slides {batch[0][0]}-{batch[-1][0]}"
+        try:
+            return write_batch(plan, batch, include_images, call_for((4, batch[0][0]), label), excerpts)
+        except RateLimitError as error:
+            return error  # keep what the other batches wrote
+
     with ThreadPoolExecutor(max_workers=min(MAX_PARALLEL_CALLS, len(batches))) as pool:
-        results = list(pool.map(lambda batch: write_batch(plan, batch, include_images, call, excerpts), batches))
-    written = [slide for batch_slides in results for slide in batch_slides]
+        results = list(pool.map(write, batches))
+
+    kept = [  # (frame number, planned slide, written slide)
+        (number, planned, slide)
+        for batch, result in zip(batches, results) if not isinstance(result, RateLimitError)
+        for (number, planned), slide in zip(batch, result)
+    ]
+    limited = [result for result in results if isinstance(result, RateLimitError)]
+    warning = ""
+    if limited:
+        if not any(planned["layout"] != "agenda" for _, planned, _ in kept):
+            raise limited[0]  # nothing worth showing was written
+        summary_written = kept[-1][0] == numbered[-1][0]
+        if not summary_written:
+            content_slides = [slide for _, planned, slide in kept if planned["layout"] != "agenda"]
+            closing = numbered[-1][1]
+            title = closing["title"] if closing["layout"] == "summary" else "Key Takeaways"
+            kept.append((numbered[-1][0], {**closing, "image": "", "diagram": "", "figure": "", "layout": "summary"},
+                         takeaways_slide(content_slides, title)))
+        agenda = [(n, p, s) for n, p, s in kept if p["layout"] == "agenda"]
+        for _, _, slide in agenda:  # the agenda lists only the slides that exist
+            items = [{"text": s["title"]} for _, p, s in kept if p["layout"] != "agenda"]
+            slide["blocks"] = normalize_slide({"title": slide["title"], "blocks": [{"type": "numbered", "items": items}]})["blocks"]
+        missing = len(numbered) - len(kept)
+        warning = (
+            f"The AI models hit their rate limit while writing, so {len(kept) + 1} of {slide_count} planned slides "
+            f"were made ({missing} skipped). The deck ends with Key Takeaways from the slides that were written. "
+            "Generate again later for the full deck."
+        )
+        trace.note((4, 9999), "### Writing stopped early (rate limit)", "\n".join([
+            f"> {limited[0].message}", "",
+            f"- **Slides written:** {', '.join(str(n) for n, _, _ in kept[: len(kept) - (not summary_written)])}",
+            f"- **Slides skipped:** {', '.join(str(n) for n, _ in numbered if n not in {k[0] for k in kept})}",
+            "- " + ("The planned summary slide was written." if summary_written
+                    else "A Key Takeaways slide was built from the written slides (no model call)."),
+        ]))
+        slide_count = len(kept) + 1
 
     drawn = {}
-    if include_images and diagrams.diagrams_available():
-        wanted = [(n, s) for n, s in numbered if s["diagram"] and n not in slide_figures][:MAX_DIAGRAMS]
-        drawn = _draw_diagrams(wanted, dict(zip((n for n, _ in numbered), written)), plan["title"], call)
+    if include_images and not limited and diagrams.diagrams_available():
+        written_by_number = {n: s for n, _, s in kept}
+        wanted = [(n, p) for n, p, _ in kept if p["diagram"] and n not in slide_figures][:MAX_DIAGRAMS]
+        if wanted:
+            trace.note((5, 0), "5. Diagrams", f"Drawing {len(wanted)} diagram(s) as TikZ, compiled to PNG.")
+        drawn = _draw_diagrams(wanted, written_by_number, plan["title"],
+                               lambda n: call_for((5, n), f"Diagram for slide {n}"), trace)
 
+    # Image names follow the frame each slide ends up on (image search reads titles by frame).
+    frame_of = {number: frame for frame, (number, _, _) in enumerate(kept, 2)}
     slides = []
-    for (number, planned), slide in zip(numbered, written):
+    for number, planned, slide in kept:
         image = None
         if include_images and number in drawn:
-            image = {"name": f"img{number}", "query": planned["diagram"]}
+            image = {"name": f"img{frame_of[number]}", "query": planned["diagram"]}
         elif include_images and (planned["image"] or planned["diagram"]):
             # A diagram that could not be drawn falls back to a picture search on the slide title.
-            image = {"name": f"img{number}", "query": planned["image"] or planned["title"]}
+            image = {"name": f"img{frame_of[number]}", "query": planned["image"] or planned["title"]}
         slide.update(
             title=slide["title"] or planned["title"],
             image=image,
@@ -799,12 +1073,25 @@ def generate_deck(
         )
         slides.append(slide)
 
-    if source_text and not source_pdf:
+    if outside:
+        based_on = ""
+    elif source_text and not source_pdf:
         based_on = "pasted text"
     elif index:
         based_on = source_name or "uploaded document"
     else:
         based_on = ""
+    used_pages = sorted({
+        chunk.page for _, planned, _ in kept for cid in planned["sources"]
+        if index and (chunk := index.by_id.get(cid)) and chunk.page
+    }) if source_pdf and index else []
+    web_images = include_images and any(s["image"] for s in slides)
+    closing = references_slide(plan["references"], based_on, used_pages, web_images)
+    if closing and len(slides) < MAX_SLIDES - 1:
+        slides.append(closing)
+        slide_count += 1
+    if outside:
+        warning = " ".join(filter(None, [OFF_TOPIC_WARNING, warning]))
     content = normalize_content({**_title_content(plan, title_page, based_on), "slides": slides})
     latex = beamer_source(render_deck(content))
     if count_frames(latex) != slide_count:
@@ -812,13 +1099,24 @@ def generate_deck(
             HTTPStatus.BAD_GATEWAY,
             f"The deck has {count_frames(latex)} slides instead of {slide_count}. Try generating again.",
         )
-    images = {f"img{number}.png": figure.data for number, figure in slide_figures.items()}
-    images.update({f"img{number}.png": png for number, png in drawn.items()})
-    return Deck(latex, content, images, [f"img{number}" for number in sorted(drawn)])
+    images = {f"img{frame_of[n]}.png": figure.data for n, figure in slide_figures.items() if n in frame_of}
+    images.update({f"img{frame_of[n]}.png": png for n, png in drawn.items()})
+    trace.note((7, 0), "7. Final deck", "\n".join([
+        f"{slide_count} slides (title slide included).", "",
+        _slides_markdown(content), "",
+        "<details><summary>Generated LaTeX</summary>", "", _fence_latex(latex), "", "</details>",
+    ]))
+    return Deck(latex, content, images, [f"img{frame_of[n]}" for n in sorted(drawn)],
+                warning=warning, partial=bool(limited), trace=trace)
+
+
+def _fence_latex(latex: str) -> str:
+    return "```latex\n" + latex.rstrip() + "\n```"
 
 
 def _draw_diagrams(
-    wanted: list[tuple[int, dict]], written: dict[int, dict], deck_title: str, call: Callable[..., str]
+    wanted: list[tuple[int, dict]], written: dict[int, dict], deck_title: str,
+    call_for: Callable[[int], Callable[..., str]], trace: Trace | None = None,
 ) -> dict[int, bytes]:
     """PNG diagrams for the planned slides that asked for one; slides whose diagram fails are left out."""
     if not wanted:
@@ -828,12 +1126,16 @@ def _draw_diagrams(
         number, planned = item
         try:
             png, _code = diagrams.generate_diagram(
-                planned["diagram"], diagrams.slide_summary(written.get(number)), deck_title, call
+                planned["diagram"], diagrams.slide_summary(written.get(number)), deck_title, call_for(number)
             )
             return number, png
         except AppError as error:
             logging.getLogger("deck.diagram").warning("Diagram for slide %s failed: %s", number, error.message)
+            if trace:  # each model call above says "ok": the failure is in compiling what it drew
+                trace.note((5, number, 1), f"### Diagram for slide {number} failed",
+                           f"> {error.message}\n\nThe slide falls back to a picture search on its title or image phrase.")
             return number, None
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         return {number: png for number, png in pool.map(draw, wanted) if png}
+

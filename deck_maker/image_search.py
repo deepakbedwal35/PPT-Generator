@@ -94,6 +94,46 @@ def _relevance(page_words: set[str], focus: str) -> float:
     return len(words & page_words) / len(words) if words else 0.0
 
 
+# Files that match the words but make poor slide pictures: a postage stamp of an X-ray machine, a
+# coin, a logo, a scanned book page. Commons often ranks them first, and their categories ("X-ray
+# machines on stamps") match a query fully, so they are left out.
+_POOR_PICTURE_RE = re.compile(
+    r"\b(?:stamps?|postage|philatel\w*|colnect|coins?|banknotes?|postcards?|logos?|coats? of arms|"
+    r"scans from the internet archive|book images|warning signs?|signage)\b",
+    re.IGNORECASE,
+)
+# Weaker matches, ranked lower but kept: street photos (often a building or a truck outside),
+# military press photos (a person at work, with a long caption naming every piece of equipment),
+# files with broken links.
+_WEAK_PICTURE_RE = re.compile(
+    r"geograph\.org\.uk|images from geograph|files with broken file links|"
+    r"\bPD US (?:Military|Navy|Army|Air Force|Marines)\b|\bUS ?(?:Navy|Army|Air Force|Marine Corps)\b|\bUSAF\b",
+    re.IGNORECASE,
+)
+_GOOD_PICTURE_RE = re.compile(r"featured pictures|quality images|valued images", re.IGNORECASE)
+
+
+def _title_words(title: str) -> set[str]:
+    return {_stem(w) for w in re.findall(r"[A-Za-z]+", re.sub(r"^File:", "", title).replace("_", " "))}
+
+
+def _rank(focus: str, score: float, title: str, labels: str) -> float | None:
+    """Ranking score for a result that passed the relevance gate, or None to drop it.
+
+    Many results match every query word somewhere in their categories, so they tie on `score`.
+    The tie is broken by how much of the subject the title itself names, by quality badges, and
+    by pushing weak sources down: otherwise the search engine's own order decides, and it often
+    puts a stamp or a truck with 'Medical Imaging' painted on it first."""
+    if _POOR_PICTURE_RE.search(f"{title} {labels}"):
+        return None
+    rank = score + 0.5 * _relevance(_title_words(title), focus)
+    if _GOOD_PICTURE_RE.search(labels):
+        rank += 0.3
+    if _WEAK_PICTURE_RE.search(f"{title} {labels}"):
+        rank -= 0.4
+    return rank
+
+
 def _min_relevance(focus: str) -> float:
     """Up to two subject words must all match; longer phrases need two thirds of them."""
     return 1.0 if len(_subject_words(focus)) <= 2 else 0.66
@@ -174,7 +214,11 @@ def wikimedia_results(
             continue
         score = _relevance(words, focus)
         if score >= threshold and score > 0:
-            scored.append((-score, page.get("index", 999), Found(thumb, _wikimedia_credit(page))))
+            meta = info.get("extmetadata") or {}
+            labels = " ".join(str((meta.get(k) or {}).get("value", "")) for k in ("Categories", "ObjectName"))
+            rank = _rank(focus, score, page.get("title", ""), labels)
+            if rank is not None:
+                scored.append((-rank, page.get("index", 999), Found(thumb, _wikimedia_credit(page))))
     return [found for _, _, found in sorted(scored, key=lambda item: item[:2])]
 
 
@@ -227,7 +271,9 @@ def openverse_results(
             continue
         score = _relevance(words, focus)
         if score >= threshold and score > 0:
-            scored.append((-score, position, Found(url, _openverse_credit(item))))
+            rank = _rank(focus, score, str(item.get("title") or ""), tags)
+            if rank is not None:
+                scored.append((-rank, position, Found(url, _openverse_credit(item))))
     return [found for _, _, found in sorted(scored, key=lambda item: item[:2])]
 
 

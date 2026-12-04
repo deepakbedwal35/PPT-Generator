@@ -1,10 +1,11 @@
-import { useId, useRef } from 'react';
+import { useId, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import PageHeader from '../components/PageHeader.jsx';
 import { ThemePreview, ThemeSelect } from '../components/ThemePicker.jsx';
 import { input, label, panel, primaryButton, secondaryButton, textLink } from '../components/ui.js';
 import { downloadText } from '../lib/api.js';
-import { base64ToBytes, bytesToBase64, makeZip } from '../lib/zip.js';
+import { openOverleafTab, overleafProject, projectFiles, submitToOverleaf } from '../lib/overleaf.js';
+import { makeZip } from '../lib/zip.js';
 import { useDeck } from '../state/DeckContext.jsx';
 
 const FENCE_RE = /^```(?:latex|tex)?\s*\n([\s\S]*?)\n```$/i;
@@ -12,7 +13,7 @@ const FENCE_RE = /^```(?:latex|tex)?\s*\n([\s\S]*?)\n```$/i;
 export default function SourcePage() {
   const { config, content, latex, latexMode, images, busy, themeId, editLatex, chooseTheme, compile, report } = useDeck();
   const navigate = useNavigate();
-  const overleafField = useRef(null);
+  const [sending, setSending] = useState(false);
   const editorId = useId();
   const hasSource = Boolean(latex.trim());
 
@@ -20,35 +21,55 @@ export default function SourcePage() {
     if (await compile()) navigate('/slides');
   }
 
-  function openInOverleaf(event) {
-    if (!hasSource || busy) {
-      event.preventDefault();
+  const source = () => latex.trim().replace(FENCE_RE, '$1');
+
+  // Send main.tex and every picture as one zip project, so \includegraphics finds its files in Overleaf.
+  async function openInOverleaf() {
+    if (!hasSource || busy || sending) return;
+    const tab = openOverleafTab(); // opened during the click, or popup blockers stop it
+    if (!tab) {
+      report('Your browser blocked the Overleaf tab. Allow pop-ups for this site, or use Download project (.zip).', true);
       return;
     }
-    // Send main.tex and every picture as one zip project, so \includegraphics finds its files in Overleaf.
-    const source = latex.trim().replace(FENCE_RE, '$1');
-    const files = [{ name: 'main.tex', data: new TextEncoder().encode(source) }];
-    for (const [name, data] of Object.entries(images || {})) {
-      files.push({ name, data: base64ToBytes(data) });
+    setSending(true);
+    try {
+      const project = await overleafProject(source(), images);
+      submitToOverleaf(project.uri);
+      const pictures = project.pictures ? ` with ${project.pictures} picture${project.pictures === 1 ? '' : 's'}` : '';
+      if (project.dropped) {
+        report(`The pictures are too large for Overleaf's link, so only main.tex was sent. Use Download project (.zip) and upload it in Overleaf (New project > Upload project) to get the ${project.dropped} picture${project.dropped === 1 ? '' : 's'} too.`, true);
+      } else {
+        report(`Opening the project in Overleaf${pictures}${project.shrunk ? ' (pictures made smaller to fit)' : ''}. Compile it there, download its PDF, then convert it on the Import PDF page.`);
+      }
+    } catch (error) {
+      tab.close();
+      report(`Could not prepare the Overleaf project: ${error.message}`, true);
+    } finally {
+      setSending(false);
     }
-    overleafField.current.value = `data:application/zip;base64,${bytesToBase64(makeZip(files))}`;
-    const pictures = files.length - 1;
-    report(`Opening the project in Overleaf${pictures ? ` with ${pictures} picture${pictures === 1 ? '' : 's'}` : ''}. Compile it there, download its PDF, then convert it on the Import PDF page.`);
+  }
+
+  function downloadProject() {
+    const url = URL.createObjectURL(new Blob([makeZip(projectFiles(source(), images))], { type: 'application/zip' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'beamer-project.zip';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return (
     <>
-      <PageHeader title="Beamer source">
-        The Beamer LaTeX behind your slides, for exporting or opening in Overleaf. You can also paste a Beamer
-        document of your own. To change slide content, use the <Link to="/edit" className={textLink}>Edit</Link> page
-        instead.
+      <PageHeader title="LaTeX">
+        The Beamer source behind the slides. Open it in Overleaf, save it, or paste your own. For normal
+        changes use <Link to="/edit" className={textLink}>Edit</Link>.
       </PageHeader>
 
       {content && (
         <p className="mb-6 rounded-md border border-line bg-accent-soft px-4 py-3 text-sm">
           {latexMode === 'custom'
-            ? 'You have edited this LaTeX by hand. The slides use these edits until you discard them on the Edit page.'
-            : 'This LaTeX is generated from your slide content. Hand edits here replace that content until you discard them on the Edit page.'}
+            ? 'Edited by hand. The slides use this until you discard it on the Edit page.'
+            : 'Made from your slide content. Editing it here takes over from the Edit page.'}
         </p>
       )}
 
@@ -72,14 +93,9 @@ export default function SourcePage() {
                 Build slides
               </button>
             )}
-            <form method="post" action="https://www.overleaf.com/docs" target="_blank" onSubmit={openInOverleaf}>
-              <input type="hidden" name="snip_uri" ref={overleafField} />
-              <input type="hidden" name="engine" value="pdflatex" />
-              <input type="hidden" name="main_document" value="main.tex" />
-              <button type="submit" disabled={busy || !hasSource} className={secondaryButton}>
-                Open in Overleaf
-              </button>
-            </form>
+            <button type="button" onClick={openInOverleaf} disabled={busy || sending || !hasSource} className={secondaryButton}>
+              {sending ? 'Preparing...' : 'Open in Overleaf'}
+            </button>
             <button
               type="button"
               onClick={() => downloadText(latex, 'main.tex')}
@@ -88,6 +104,11 @@ export default function SourcePage() {
             >
               Save .tex
             </button>
+            {Object.keys(images || {}).length > 0 && (
+              <button type="button" onClick={downloadProject} disabled={busy || !hasSource} className={secondaryButton}>
+                Download project (.zip)
+              </button>
+            )}
           </div>
         </section>
 

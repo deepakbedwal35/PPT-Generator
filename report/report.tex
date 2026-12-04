@@ -301,7 +301,7 @@ browser, the Python server with its modules, and the external tools and services
 \centering
 \begin{tikzpicture}[mod/.style={box=#1, text width=2.5cm, minimum height=1.1cm, font=\footnotesize}]
   % Front end pages
-  \foreach \x/\name/\pagename in {0/fe1/Create, 3.1/fe2/Edit, 6.2/fe3/Beamer source, 9.3/fe4/Slides, 12.4/fe5/Import PDF}
+  \foreach \x/\name/\pagename in {0/fe1/New deck, 3.1/fe2/Edit, 6.2/fe3/Slides, 9.3/fe4/LaTeX, 12.4/fe5/PDF to PPT}
     \node[mod=teal] (\name) at (\x,0) {\pagename\\page};
   \node[group, fit=(fe1)(fe5), label={[font=\small\bfseries]above:Front end in the browser (React + Vite + Tailwind CSS)}] (fe) {};
   % Server
@@ -334,10 +334,11 @@ browser, the Python server with its modules, and the external tools and services
 
 \noindent The main parts are:
 \begin{itemize}
-  \item \textbf{Front end:} a single-page React application with five pages: \emph{Create} (topic,
+  \item \textbf{Front end:} a single-page React application with five pages: \emph{New deck} (topic,
         source material, pictures, theme, title slide details), \emph{Edit} (slide editor with live
-        preview), \emph{Beamer source} (view or edit the \LaTeX{}, open in Overleaf),
-        \emph{Slides} (view and download) and \emph{Import PDF} (convert any PDF to PowerPoint).
+        preview), \emph{Slides} (view and download), \emph{LaTeX} (view or edit the Beamer source, open in Overleaf)
+        and \emph{PDF to PPT} (convert any PDF to PowerPoint). The current deck is saved in the browser
+        (IndexedDB), so refreshing the page does not lose the slides or the built files.
   \item \textbf{Back end:} a Python server built on \texttt{http.server}. Each feature is a separate
         module: \texttt{generator}, \texttt{rag}, \texttt{content}, \texttt{image\_search},
         \texttt{diagram}, \texttt{compiler}, \texttt{converter} and \texttt{pptx\_builder}.
@@ -564,19 +565,19 @@ has about 2,100 lines of React code. Table~\ref{tab:modules} lists the main modu
 \end{table}
 
 \section{User Interface}
-Figure~\ref{fig:create} shows the Create page. The user types a topic, optionally chooses a PDF or
+Figure~\ref{fig:create} shows the New deck page. The user types a topic, optionally chooses a PDF or
 pasted text, turns pictures on or off and picks one of six themes (Classic, Teal, Crimson, Academic,
 Minimal, Dark). Title slide details are optional and are never sent to the AI model.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.72\textwidth]{figures/ui-create.png}
-\caption{Create page: topic, source material, pictures and theme}
+\caption{New deck page: topic, own material, pictures and theme}
 \label{fig:create}
 \end{figure}
 
 Figure~\ref{fig:edit} shows the Edit page. On the left is the list of slides, in the middle the
-editor for the selected slide (here, the title slide), and on the right a live preview. Users edit
+editor for the selected slide (here, a bullet list on slide 3), and on the right a live preview. Users edit
 only words, lists, boxes, tables, equations and pictures; they never see \LaTeX{}.
 
 \begin{figure}[H]

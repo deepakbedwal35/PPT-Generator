@@ -2,13 +2,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { base64ToBlob, fileToBase64, MAX_PDF, MB, postJson, PPTX_TYPE, request } from '../lib/api.js';
 import { applyTheme } from '../lib/applyTheme.js';
 import { nextImageName, usedImages } from '../lib/deckContent.js';
+import { clearDraft, clearSaved, loadSaved, save } from '../lib/storage.js';
 import { defaultThemeId, getTheme } from '../lib/themes.js';
 
 const DeckContext = createContext(null);
 
 // builtFrom: the LaTeX the slides were built from. builtContent: the content behind that LaTeX, or null
 // when the LaTeX was written by hand. The Edit page uses it to match previews to slides.
-const EMPTY_DECK = { slides: [], pptxUrl: '', pdfUrl: '', builtFrom: null, builtContent: null };
+// pdf and pptx keep the files themselves, so they can be saved in the browser and restored after a refresh.
+const EMPTY_DECK = { slides: [], pptxUrl: '', pdfUrl: '', pdf: null, pptx: null, builtFrom: null, builtContent: null };
 
 // The deck lives as editable content (see deck_maker/content.py). LaTeX is rendered from it by the
 // server. `latexMode` is 'custom' only after someone edits the LaTeX by hand on the advanced page.
@@ -24,6 +26,10 @@ export function DeckProvider({ children }) {
   const [deck, setDeck] = useState(EMPTY_DECK);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState({ message: '', error: false });
+  const [restored, setRestored] = useState(false);
+  // How the current deck was generated: the step-by-step Markdown log and, if the AI rate limit cut
+  // generation short, the warning saying which slides were made. Null for decks not generated here.
+  const [generation, setGeneration] = useState(null);
   const busyRef = useRef(false);
   const themeRef = useRef(themeId);
   themeRef.current = themeId;
@@ -34,6 +40,44 @@ export function DeckProvider({ children }) {
       .then(setConfig)
       .catch(error => setConfigError(error.message));
   }, []);
+
+  // Bring back the deck from the last visit (content, pictures, previews and built files).
+  useEffect(() => {
+    let cancelled = false;
+    loadSaved().then(saved => {
+      if (cancelled) return;
+      if (saved) {
+        setContent(saved.content ?? null);
+        setAppliedKey(saved.appliedKey ?? '');
+        setLatex(saved.latex ?? '');
+        setLatexMode(saved.latexMode ?? 'content');
+        setImages(saved.images ?? {});
+        if (saved.themeId) setThemeId(saved.themeId);
+        setGeneration(saved.generation ?? null);
+        const built = saved.deck;
+        if (built?.slides?.length && built.pdf && built.pptx) {
+          setDeck({
+            ...EMPTY_DECK,
+            ...built,
+            pdfUrl: URL.createObjectURL(built.pdf),
+            pptxUrl: URL.createObjectURL(built.pptx),
+          });
+        }
+      }
+      setRestored(true);
+    });
+    return () => { cancelled = true; };
+  }, []);
+
+  // Save after every change, once the saved deck has been loaded (so it is never overwritten by the empty start).
+  useEffect(() => {
+    if (!restored) return undefined;
+    const timer = setTimeout(() => {
+      const { pdfUrl, pptxUrl, ...built } = deck;
+      save({ content, appliedKey, latex, latexMode, images, themeId, deck: built, generation });
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [restored, content, appliedKey, latex, latexMode, images, themeId, deck, generation]);
 
   // Object URLs hold the PPTX and PDF in memory; release them when a deck is replaced.
   useEffect(() => () => {
@@ -69,8 +113,16 @@ export function DeckProvider({ children }) {
       body: pdf,
     });
     const result = await response.json();
-    const pptxUrl = URL.createObjectURL(base64ToBlob(result.pptx, PPTX_TYPE));
-    setDeck({ slides: result.slides, pptxUrl, pdfUrl: URL.createObjectURL(pdf), builtFrom, builtContent });
+    const pptx = base64ToBlob(result.pptx, PPTX_TYPE);
+    setDeck({
+      slides: result.slides,
+      pdf,
+      pptx,
+      pdfUrl: URL.createObjectURL(pdf),
+      pptxUrl: URL.createObjectURL(pptx),
+      builtFrom,
+      builtContent,
+    });
     const count = result.slides.length;
     report(`${count} ${count === 1 ? 'slide is' : 'slides are'} ready.`);
   }, [report]);
@@ -109,7 +161,21 @@ export function DeckProvider({ children }) {
         body.sourceName = sourceFile.name;
       }
       if (sourceText) body.sourceText = sourceText;
-      const result = await (await postJson('/api/latex', body)).json();
+      let response;
+      try {
+        response = await postJson('/api/latex', body);
+      } catch (error) {
+        if (error.code !== 'off_topic') throw error;
+        const source = sourceFile ? `"${sourceFile.name}"` : 'your pasted text';
+        const goOn = window.confirm(
+          `${error.message}\n\nThe topic "${brief.trim().slice(0, 80)}" is not covered in ${source}. `
+          + 'Make the deck anyway from general knowledge (not from your document)?',
+        );
+        if (!goOn) throw new Error('Stopped: the topic is not in your source material. Change the topic or the document.');
+        report('Planning the slides from general knowledge, then writing the content...');
+        response = await postJson('/api/latex', { ...body, allowOffTopic: true });
+      }
+      const result = await response.json();
       const themed = applyTheme(result.latex, getTheme(themeRef.current));
       const generatedImages = result.images || {};
       setContent(result.content);
@@ -118,8 +184,15 @@ export function DeckProvider({ children }) {
       setLatexMode('content');
       setImages(generatedImages);
       setDeck(EMPTY_DECK);
+      setGeneration({
+        trace: result.trace || '',
+        traceFile: result.traceFile || 'generation-log.md',
+        warning: result.warning || '',
+      });
       if (config?.compile) await compileSource(themed, generatedImages, result.content);
       else report('The deck is ready to edit. Install a LaTeX compiler on the server to see the slides here.');
+      // A deck cut short by the rate limit is still shown; the status line says what is missing.
+      if (result.warning) report(result.warning, true);
     });
   }, [compileSource, config, report, work]);
 
@@ -131,6 +204,7 @@ export function DeckProvider({ children }) {
   const loadExample = useCallback(() => work('Loading the example deck...', async () => {
     const example = await (await request('/sample-deck.json')).json();
     setImages({});
+    setGeneration(null);
     setDeck(EMPTY_DECK);
     await renderAndBuild(example, {});
   }), [renderAndBuild, work]);
@@ -173,15 +247,31 @@ export function DeckProvider({ children }) {
     }));
   }, [content, images]);
 
+  // Forget the current deck, here and in the browser's storage.
+  const startOver = useCallback(() => {
+    if (busyRef.current) return;
+    setContent(null);
+    setAppliedKey('');
+    setLatex('');
+    setLatexMode('content');
+    setImages({});
+    setDeck(EMPTY_DECK);
+    setGeneration(null);
+    setStatus({ message: '', error: false });
+    clearSaved();
+    clearDraft();
+  }, []);
+
   const dirty = content !== null && JSON.stringify(content) !== appliedKey;
   // A deck built from LaTeX is out of date once that LaTeX changes (for example a new theme).
   const outdated = deck.builtFrom !== null && deck.slides.length > 0 && deck.builtFrom !== latex;
 
   const value = useMemo(() => ({
     config, configError, content, setContent, dirty, latex, latexMode, images, themeId, deck, busy, status,
-    outdated, generate, applyContent, loadExample, chooseTheme, editLatex, discardLatexEdits, compile,
+    generation, restored, startOver, outdated, generate, applyContent, loadExample, chooseTheme, editLatex, discardLatexEdits, compile,
     importPdf, report, setSlideImage,
-  }), [config, configError, content, dirty, latex, latexMode, images, themeId, deck, busy, status, outdated,
+  }), [config, configError, content, dirty, latex, latexMode, images, themeId, deck, busy, status, generation, restored,
+    startOver, outdated,
     generate, applyContent, loadExample, chooseTheme, editLatex, discardLatexEdits, compile, importPdf, report,
     setSlideImage]);
 

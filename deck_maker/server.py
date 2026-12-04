@@ -20,6 +20,7 @@ from deck_maker.converter import convert_pdf
 from deck_maker.exceptions import AppError
 from deck_maker.diagram import diagrams_available, generate_diagram, slide_summary
 from deck_maker.generator import call_gemini, generate_deck
+from deck_maker.trace import Trace
 from deck_maker.image_search import decode_images, encode_images, fetch_slide_images_with_credits, search_images
 
 COMPILE_LOCK = threading.Lock()
@@ -180,6 +181,8 @@ class Handler(SimpleHTTPRequestHandler):
                 grounded = bool(source_pdf or source_text)
                 if grounded and not GROUNDED_LIMIT.acquire(blocking=False):
                     raise AppError(429, "Another deck is being built from source material. Try again shortly.")
+                brief = payload.get("brief")
+                trace = Trace(topic=brief if isinstance(brief, str) else "")
                 try:
                     deck = generate_deck(
                         payload.get("brief"),
@@ -189,7 +192,12 @@ class Handler(SimpleHTTPRequestHandler):
                         source_name=source_name,
                         source_text=source_text,
                         title_page=title_page if isinstance(title_page, dict) else None,
+                        trace=trace,
+                        allow_off_topic=payload.get("allowOffTopic") is True,
                     )
+                except AppError:
+                    trace.save()  # the log shows how far generation got before the error
+                    raise
                 finally:
                     if grounded:
                         GROUNDED_LIMIT.release()
@@ -199,11 +207,24 @@ class Handler(SimpleHTTPRequestHandler):
                     found, credits = fetch_slide_images_with_credits(latex_source, skip=taken)
                     images = {**found, **deck.images}
                     apply_image_credits(deck.content, credits)
+                    wanted = [s["image"]["query"] for s in deck.content["slides"] if s["image"]]
                     clear_missing_images(deck.content, images)
                     latex_source = render_deck(deck.content)
+                    trace.note((6, 0), "6. Pictures", "\n".join(
+                        [f"{len(images)} of {len(wanted)} picture slots filled "
+                         f"({len(deck.images)} from the PDF or drawn diagrams, {len(found)} from web search)."]
+                        + [f"- {name}: {credits.get(name.rsplit('.', 1)[0], 'from the PDF or a drawn diagram')}"
+                           for name in sorted(images)]
+                    ))
                 elif clear_missing_images(deck.content, images):
                     latex_source = render_deck(deck.content)
-                response_data: dict = {"latex": latex_source, "content": deck.content}
+                trace.save()
+                response_data: dict = {"latex": latex_source, "content": deck.content, "trace": trace.render()}
+                if trace.path:
+                    response_data["traceFile"] = trace.path.name
+                if deck.partial:
+                    response_data["partial"] = True
+                    response_data["warning"] = deck.warning
                 if images:
                     response_data["images"] = encode_images(images)
                 self.send_json(HTTPStatus.OK, response_data)
@@ -289,7 +310,10 @@ class Handler(SimpleHTTPRequestHandler):
 
             raise AppError(HTTPStatus.NOT_FOUND, "Page or endpoint not found.")
         except AppError as error:
-            self.send_json(error.status, {"error": error.message})
+            body = {"error": error.message}
+            if error.code:
+                body["code"] = error.code
+            self.send_json(error.status, body)
         except (BrokenPipeError, ConnectionResetError):
             pass
         except Exception:

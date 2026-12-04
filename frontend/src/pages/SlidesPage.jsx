@@ -17,11 +17,9 @@ export default function SlidesPage() {
       <>
         <PageHeader title="Slides" />
         <div className={`${panel} max-w-2xl`}>
-          <h2 className="font-medium text-ink">No slides yet</h2>
-          <p className="mt-1 text-sm text-muted">
-            <Link to="/" className={textLink}>Generate a deck</Link>, open the{' '}
-            <Link to="/edit" className={textLink}>editor</Link>, or{' '}
-            <Link to="/import" className={textLink}>import a PDF</Link>. The slides appear here.
+          <p className="text-muted">
+            No slides yet. <Link to="/" className={textLink}>Make a deck</Link> or{' '}
+            <Link to="/import" className={textLink}>convert a PDF</Link>.
           </p>
         </div>
       </>
@@ -38,9 +36,7 @@ export default function SlidesPage() {
 
   return (
     <>
-      <PageHeader title="Slides">
-        Check each slide, then download the deck. Use the arrow keys to move between slides.
-      </PageHeader>
+      <PageHeader title="Slides">Arrow keys move between slides.</PageHeader>
 
       {outdated && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-line bg-accent-soft px-4 py-3 text-sm">
@@ -88,14 +84,14 @@ export default function SlidesPage() {
 
         <aside className="space-y-6">
           <section className={panel} aria-label="Download">
-            <h2 className="text-sm font-medium text-ink">Download</h2>
+            <h2 className="text-lg text-ink">Download</h2>
             <div className="mt-3 flex flex-col gap-3">
               <a href={deck.pptxUrl} download="deck.pptx" className={primaryButton}>PowerPoint (.pptx)</a>
               <a href={deck.pdfUrl} download="deck.pdf" className={secondaryButton}>PDF</a>
             </div>
             <p className={hint}>
-              Each PowerPoint slide is an image of the PDF page, so the text cannot be edited in PowerPoint. Change
-              the text on the <Link to="/edit" className={textLink}>Edit</Link> page instead.
+              PowerPoint slides are pictures of the PDF pages. To change text, use{' '}
+              <Link to="/edit" className={textLink}>Edit</Link>.
             </p>
           </section>
 
@@ -103,7 +99,7 @@ export default function SlidesPage() {
             <section className={panel} aria-label="Theme">
               <ThemeSelect value={themeId} onChange={chooseTheme} disabled={busy} />
               <p className={hint}>
-                {config?.compile ? 'After choosing a theme, rebuild the slides to see it.' : 'Install a LaTeX compiler to rebuild here.'}
+                {config?.compile ? 'Rebuild after changing the theme.' : 'No LaTeX compiler on the server.'}
               </p>
               {config?.compile && (
                 <button type="button" onClick={compile} disabled={busy || !outdated} className={`${secondaryButton} mt-3 w-full`}>

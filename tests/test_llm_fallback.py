@@ -131,3 +131,23 @@ class ParseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CutOffAnswerTests(FallbackTests):
+    def test_cut_off_or_empty_answer_moves_to_next_model(self):
+        cut = lambda: io.BytesIO(json.dumps({"candidates": [{"content": {"parts": []}, "finishReason": "MAX_TOKENS"}]}).encode())  # noqa: E731
+        empty = lambda: io.BytesIO(json.dumps({"choices": [{"message": {"content": ""}, "finish_reason": "stop"}]}).encode())  # noqa: E731
+        text, calls = self.run_chain({"gemini:main-model": cut, "groq:groq-model": empty, "gemini:small-1": gemini_ok})
+        self.assertEqual(text, "hello")
+        self.assertEqual(calls, ["gemini:main-model", "groq:groq-model", "gemini:small-1"])
+
+
+class ReferencesSlideTests(FallbackTests.__mro__[1]):
+    def test_references_slide(self):
+        self.assertIsNone(generator.references_slide([]))
+        slide = generator.references_slide(["Book A"], "notes.pdf", [3, 4, 5], web_images=True)
+        texts = [item["text"] for item in slide["blocks"][0]["items"]]
+        self.assertEqual(slide["title"], "References")
+        self.assertIn("pp. 3–5", texts[0])
+        self.assertEqual(texts[1], "Book A")
+        self.assertIn("Wikimedia", texts[2])

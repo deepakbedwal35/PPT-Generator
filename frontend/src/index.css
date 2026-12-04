@@ -2,14 +2,15 @@
 
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --color-ink: #1c1f23;
-  --color-muted: #59616b;
-  --color-line: #dcdfe3;
-  --color-canvas: #f6f6f4;
-  --color-accent: #1f6b4f;
-  --color-accent-strong: #17543e;
-  --color-accent-soft: #e8f1ed;
+  --color-ink: #1b1b1b;
+  --color-muted: #5f5f5f;
+  --color-line: #d9d6cf;
+  --color-canvas: #fdfcf9;
+  --color-accent: #1d4e89;
+  --color-accent-strong: #163d6b;
+  --color-accent-soft: #eef2f7;
   --color-danger: #b42318;
   --color-danger-soft: #fdf0ee;
 }
@@ -24,6 +25,9 @@
     margin: 0;
     font-family: var(--font-sans);
     line-height: 1.5;
+  }
+  h1, h2 {
+    font-family: var(--font-serif);
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);

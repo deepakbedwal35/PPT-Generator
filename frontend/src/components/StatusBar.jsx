@@ -1,20 +1,12 @@
 import { useDeck } from '../state/DeckContext.jsx';
 
-// One status line for every page, so progress and errors stay visible while moving around.
+// One status line under the header, so progress and errors stay visible on every page.
 export default function StatusBar() {
-  const { status, busy } = useDeck();
-  const tone = status.error
-    ? 'border-danger/30 bg-danger-soft text-danger'
-    : 'border-line bg-accent-soft text-ink';
+  const { status } = useDeck();
+  if (!status.message) return <div role="status" aria-live="polite" />;
   return (
-    <div role="status" aria-live="polite" className={status.message ? `border-b ${tone}` : ''}>
-      {status.message && (
-        <p className="mx-auto max-w-7xl px-4 py-2.5 text-sm sm:px-6">
-          {busy && <span className="mr-2 font-medium">Working:</span>}
-          {status.error && <span className="mr-2 font-medium">Error:</span>}
-          {status.message}
-        </p>
-      )}
+    <div role="status" aria-live="polite" className={status.error ? 'bg-danger-soft text-danger' : 'bg-accent-soft text-ink'}>
+      <p className="mx-auto max-w-6xl px-4 py-2 text-sm sm:px-6">{status.message}</p>
     </div>
   );
 }

@@ -6,13 +6,14 @@ import TitleSlideEditor from '../components/editor/TitleSlideEditor.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import { ThemeSelect } from '../components/ThemePicker.jsx';
 import { input, label, panel, primaryButton, secondaryButton, smallButton, smallDangerButton, textLink } from '../components/ui.js';
+import { downloadText } from '../lib/api.js';
 import { blankSlide, insertAt, move, removeAt, slideLabel, updateSlide } from '../lib/deckContent.js';
 import { useDeck } from '../state/DeckContext.jsx';
 
 export default function EditPage() {
   const {
     config, content, setContent, dirty, busy, images, deck, themeId, chooseTheme, applyContent, loadExample,
-    latexMode, discardLatexEdits, outdated, setSlideImage,
+    latexMode, discardLatexEdits, outdated, setSlideImage, startOver, generation,
   } = useDeck();
   const [index, setIndex] = useState(0); // 0 is the title slide; n is content.slides[n - 1]
   const pickerId = useId();
@@ -27,10 +28,8 @@ export default function EditPage() {
       <>
         <PageHeader title="Edit slides" />
         <div className={`${panel} max-w-2xl`}>
-          <h2 className="font-medium text-ink">No deck to edit yet</h2>
-          <p className="mt-1 text-sm text-muted">
-            <Link to="/" className={textLink}>Create a deck</Link> from a topic or your own material, or open the
-            example deck to see how editing works.
+          <p className="text-muted">
+            Nothing here yet. <Link to="/" className={textLink}>Make a deck</Link> first, or try the example.
           </p>
           <button type="button" onClick={loadExample} disabled={busy} className={`${secondaryButton} mt-4`}>
             Open the example deck
@@ -64,10 +63,13 @@ export default function EditPage() {
 
   return (
     <>
-      <PageHeader title="Edit slides">
-        Change the words and pictures on any slide. Layout, fonts and spacing are handled for you, and the theme
-        applies to every slide.
-      </PageHeader>
+      <PageHeader title={content.title || 'Edit slides'} />
+
+      {generation?.warning && (
+        <div className="mb-6 rounded-md border border-line bg-danger-soft px-4 py-3 text-sm text-danger" role="note">
+          {generation.warning}
+        </div>
+      )}
 
       {latexMode === 'custom' && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-line bg-accent-soft px-4 py-3 text-sm">
@@ -84,13 +86,23 @@ export default function EditPage() {
         </button>
         <p className="pb-2 text-sm text-muted" aria-live="polite">
           {dirty
-            ? 'You have changes that are not in the slides yet.'
+            ? 'Unsaved changes.'
             : themeChanged
-              ? 'Select Update slides to apply the new theme.'
-              : 'The slides match your content.'}
+              ? 'New theme not applied yet.'
+              : 'Up to date.'}
         </p>
-        <div className="ml-auto w-48">
-          <ThemeSelect value={themeId} onChange={chooseTheme} disabled={busy} />
+        <div className="ml-auto flex items-end gap-3">
+          <div className="w-44">
+            <ThemeSelect value={themeId} onChange={chooseTheme} disabled={busy} />
+          </div>
+          <button
+            type="button"
+            onClick={() => { if (window.confirm('Remove this deck and start again?')) startOver(); }}
+            disabled={busy}
+            className={`${smallDangerButton} mb-1`}
+          >
+            Start over
+          </button>
         </div>
       </div>
 
@@ -156,8 +168,7 @@ export default function EditPage() {
           ) : (
             <>
               <p className="mb-4 text-xs text-muted">
-                Formatting: <code className="font-mono">**bold**</code> for emphasis,{' '}
-                <code className="font-mono">$x^2$</code> for math, <code className="font-mono">\$</code> for a dollar sign.
+                <code className="font-mono">**bold**</code>, <code className="font-mono">$x^2$</code> for math
               </p>
               <SlideEditor
                 key={current}
@@ -176,13 +187,23 @@ export default function EditPage() {
         <section aria-label="Preview" className="lg:sticky lg:top-6 lg:self-start">
           <div className={panel}>
             <SlidePreview index={current} total={total} />
-            <div className="mt-4 flex flex-wrap gap-3 border-t border-line pt-4 text-sm">
-              <Link to="/slides" className={textLink}>Download the deck</Link>
-              <Link to="/source" className={textLink}>Beamer source</Link>
+            <div className="mt-3 flex flex-wrap gap-4 text-sm">
+              <Link to="/slides" className={textLink}>Download</Link>
+              <Link to="/source" className={textLink}>LaTeX</Link>
+              {generation?.trace && (
+                <button
+                  type="button"
+                  onClick={() => downloadText(generation.trace, generation.traceFile)}
+                  className={textLink}
+                  title="Every step: your topic, the plan, what the AI wrote for each batch of slides, and the final deck"
+                >
+                  Generation log (.md)
+                </button>
+              )}
             </div>
           </div>
           {config && !config.compile && (
-            <p className="mt-3 text-sm text-muted">Install a LaTeX compiler on the server to build previews.</p>
+            <p className="mt-3 text-sm text-muted">No LaTeX compiler on the server, so no previews.</p>
           )}
         </section>
       </div>
