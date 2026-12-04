@@ -173,7 +173,8 @@ export function DeckProvider({ children }) {
         );
         if (!goOn) throw new Error('Stopped: the topic is not in your source material. Change the topic or the document.');
         report('Planning the slides from general knowledge, then writing the content...');
-        response = await postJson('/api/latex', { ...body, allowOffTopic: true });
+        // The document is not used now, so it is not uploaded again.
+        response = await postJson('/api/latex', { brief, includeImages, titlePage, allowOffTopic: true });
       }
       const result = await response.json();
       const themed = applyTheme(result.latex, getTheme(themeRef.current));

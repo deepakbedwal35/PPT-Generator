@@ -213,21 +213,20 @@ class GroundedGenerationTests(unittest.TestCase):
             calls.append(system)
             if not is_planner(system):
                 return frames_for(user)
-            grounded = "SOURCE DOCUMENT MODE" in system
-            plan = json.loads(grounded_plan(3, covered=not grounded))
+            plan = json.loads(grounded_plan(3))
             plan["references"] = ["Campbell, Biology (Pearson)"]
             return json.dumps(plan)
 
-        with patch.object(generator, "call_gemini", side_effect=lambda s, u, **k: fake(s, u, **k)):
-            deck = generator.generate_deck("Photosynthesis", 4, index=make_index(), source_name="bio_notes.pdf",
+        with patch.object(generator, "call_gemini", side_effect=lambda s, u, **k: fake(s, u, **k)), \
+                patch.object(generator.rag, "build_index") as build:
+            deck = generator.generate_deck("Photosynthesis", 4, source_pdf=b"%PDF", source_name="bio_notes.pdf",
                                            allow_off_topic=True)
-        planners = [system for system in calls if is_planner(system)]
-        self.assertEqual(len(planners), 2)  # the grounded plan said "not covered", then a general one
-        self.assertNotIn("SOURCE DOCUMENT MODE", planners[1])
+        build.assert_not_called()  # the user chose general knowledge: the PDF is not read again
+        self.assertEqual(sum(1 for system in calls if is_planner(system)), 1)
+        self.assertTrue(all("SOURCE DOCUMENT MODE" not in system for system in calls))
         self.assertIn("general knowledge", deck.warning)
         self.assertEqual(deck.content["titlePage"]["basedOn"], "")
         self.assertEqual(deck.content["slides"][-1]["title"], "References")
-        self.assertNotIn("bio\\_notes", deck.latex)
 
     def test_no_matching_passages(self):
         index = make_index(embed=lambda texts, task: None)

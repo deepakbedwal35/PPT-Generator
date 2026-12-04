@@ -949,28 +949,29 @@ def _generate_deck(
     def call_for(step: tuple, label: str) -> Callable[..., str]:
         return _traced_call(trace, step, label, urlopen_fn, sleep_fn)
 
-    if index is None and source_pdf:
+    # allow_off_topic is sent after the user was told the topic is not in their material and chose
+    # to go on: the deck is written from general knowledge, so the material is not read again.
+    outside = allow_off_topic
+    if outside:
+        source_pdf = source_text = index = None
+        trace.note((2, 1), "### Topic not in the source", "The user was told the topic is not in their "
+                   "material and chose to continue, so the deck is written from general knowledge.")
+    elif index is None and source_pdf:
         index = rag.build_index(source_pdf)
     elif index is None and source_text:
         index = rag.build_text_index(source_text)
 
-    outside = False  # the topic is not in the source and the user chose to go on without it
-
-    def leave_source(reason: str) -> None:
-        nonlocal index, context, outside
-        if not allow_off_topic:
-            raise AppError(HTTPStatus.UNPROCESSABLE_ENTITY, reason, code=OFF_TOPIC)
-        trace.note((2, 1), "### Topic not in the source", f"> {reason}\n\nThe user chose to continue, "
-                   "so the deck is written from general knowledge.")
-        index, context, outside = None, None, True
+    def not_in_source(reason: str) -> AppError:
+        """The browser asks the user, and sends the request again with allow_off_topic if they agree."""
+        return AppError(HTTPStatus.UNPROCESSABLE_ENTITY, reason, code=OFF_TOPIC)
 
     context = None
-    if index and off_topic(brief, index):
-        leave_source("Your source material does not mention this topic.")
+    if index and off_topic(brief, index):  # word check: no model call, answers in about a second
+        raise not_in_source("Your source material does not mention this topic.")
     if index:
         context = planning_context(index, brief, (slide_count or AUTO_PLANNING_ESTIMATE + 1) - 1)
         if not context:
-            leave_source("Nothing in your source material matches this topic.")
+            raise not_in_source("Nothing in your source material matches this topic.")
     figures = index.figures() if index and include_images else []
     if index:
         trace.note((2, 0), "2. Source retrieval", "\n".join([
@@ -981,16 +982,8 @@ def _generate_deck(
         ]))
 
     trace.note((3, 0), "3. Planning", "The topic is expanded into a refined brief and a slide-by-slide outline.")
-    try:
-        plan = plan_deck(brief, slide_count - 1 if slide_count is not None else None, call_for((3, 0), "Planning"),
-                         context, figures)
-    except AppError as error:
-        if error.code != OFF_TOPIC:
-            raise
-        leave_source(error.message)
-        figures = []
-        plan = plan_deck(brief, slide_count - 1 if slide_count is not None else None,
-                         call_for((3, 2), "Planning (general knowledge)"), None, [])
+    plan = plan_deck(brief, slide_count - 1 if slide_count is not None else None, call_for((3, 0), "Planning"),
+                     context, figures)  # raises with code off_topic when the planner finds no coverage
     trace.note((3, 1), "### Plan (parsed and checked)", _plan_markdown(plan))
     slide_count = len(plan["slides"]) + 1
     numbered = list(enumerate(plan["slides"], 2))
