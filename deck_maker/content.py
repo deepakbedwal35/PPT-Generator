@@ -287,6 +287,46 @@ _MATH_ENVIRONMENTS = frozenset(
 )
 _COMMAND = re.compile(r"\\([A-Za-z]+)|\\(.)", re.S)
 _SPACING = set(",;:! {}|\\&%#_$")  # \, \; \{ \| \\ \& ... (symbol commands that always exist)
+_TEXT_COMMANDS = frozenset({"text", "textrm", "textbf", "textit"})
+
+
+def _math_text_ok(math: str) -> bool:
+    """Text arguments inside math cannot contain live scripts or math-only commands.
+
+    For example, \\text{kg\\,m^{2}} passes the command allow-list but fails with
+    'Missing $ inserted'. The valid form is \\text{kg\\,m}^{2}. Invalid expressions
+    are displayed as escaped text, like other math rejected by safe_math.
+    """
+    for match in _COMMAND.finditer(math):
+        if match.group(1) not in _TEXT_COMMANDS:
+            continue
+        pos = match.end()
+        while pos < len(math) and math[pos].isspace():
+            pos += 1
+        if pos == len(math) or math[pos] != "{":
+            return False
+        depth = 1
+        pos += 1
+        while pos < len(math) and depth:
+            command = _COMMAND.match(math, pos)
+            if command:
+                name, symbol = command.groups()
+                if name and name not in _TEXT_COMMANDS | {"quad", "qquad"}:
+                    return False
+                if symbol in {"|", "\\"}:
+                    return False
+                pos = command.end()
+                continue
+            if math[pos] in "^_":
+                return False
+            if math[pos] == "{":
+                depth += 1
+            elif math[pos] == "}":
+                depth -= 1
+            pos += 1
+        if depth:
+            return False
+    return True
 
 
 def _balanced(math: str) -> bool:
@@ -338,7 +378,7 @@ def safe_math(math: str) -> str | None:
     converted = "".join(_unicode_math(ch) if _unicode_math(ch) is not None else ch for ch in math)
     converted = re.sub(r" {2,}", " ", "".join(ch for ch in converted if 0x20 <= ord(ch) < 0x7F))
     # ^^5c is TeX notation for a backslash, which would get past the command check.
-    if not converted.strip() or "^^" in converted or not _math_ok(converted):
+    if not converted.strip() or "^^" in converted or not _math_ok(converted) or not _math_text_ok(converted):
         return None
     if re.search(r"(?<!\\)\$|\\\[|\\\]|\\\(|\\\)", converted):
         return None

@@ -46,7 +46,8 @@ def compiler_message(log_path: Path, fallback: str) -> str:
     # "! Message" in classic mode, "file.tex:12: Message" with -file-line-error (paths wrap in the log).
     match = re.search(r"^(?:!\s+.+|\S*:\d+:\s+.+)$", text, re.M)
     if match:
-        excerpt = text[match.start() :].splitlines()[:10]
+        diagnostic = text[match.start() :].split("Here is how much of TeX's memory you used:", 1)[0]
+        excerpt = diagnostic.rstrip().splitlines()[:10]
         return "Beamer compilation failed:\n" + "\n".join(excerpt)
     return "Beamer compilation failed:\n" + text[-3000:]
 

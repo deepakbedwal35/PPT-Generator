@@ -95,6 +95,18 @@ class InlineTests(unittest.TestCase):
         self.assertEqual(content.inline("café 漢字😀"), "café ")
         self.assertEqual(content.inline("$α → β$"), r"$\alpha \rightarrow \beta$")
 
+    def test_math_text_groups_reject_live_math_but_allow_escaped_text(self):
+        for formula in (r"\text{kg\,m^{2}}", r"\text{cache_size}", r"\textrm{m^2}",
+                        r"\textbf{\alpha}", r"\text{outer \textit{x_2}}", "\\text{m\u00b2}"):
+            with self.subTest(formula=formula):
+                self.assertIsNone(content.safe_math(formula))
+                rendered = content.inline(f"${formula}$")
+                self.assertTrue(rendered.startswith(r"\$") and rendered.endswith(r"\$"))
+        for formula in (r"\text{kg\,m}^{2}", r"K_{\text{rot}}", r"\text{cache\_size}",
+                        r"\text{50\%}", r"\text{outer \textbf{label}}", r"\text{rad/s}^{2}"):
+            with self.subTest(formula=formula):
+                self.assertEqual(content.safe_math(formula), formula)
+
 
 class RenderTests(unittest.TestCase):
     def test_render_blocks(self):
@@ -143,6 +155,20 @@ class RenderTests(unittest.TestCase):
             with self.subTest(name):
                 pdf = compile_latex(content.render_deck(content.normalize_content(data)))
                 self.assertTrue(pdf.startswith(b"%PDF"))
+
+    @unittest.skipUnless(shutil.which("pdflatex"), "pdflatex not installed")
+    def test_flywheel_math_text_regression_compiles(self):
+        data = deck({"title": "Dynamic Example: Flywheel Acceleration", "blocks": [
+            {"type": "bullets", "items": [
+                {"text": r"Original: $I=\tfrac12 mr^{2}=4\,\text{kg\,m^{2}}$"},
+                {"text": r"Corrected: $I=\tfrac12 mr^{2}=4\,\text{kg\,m}^{2}$"},
+                {"text": r"Acceleration: $\alpha=50\,\text{rad/s}^{2}$"},
+            ]},
+            {"type": "equation", "latex": r"I=4\,\text{kg\,m^{2}}"},
+            {"type": "equation", "latex": r"\text{cache_size}"},
+        ]})
+        pdf = compile_latex(content.render_deck(content.normalize_content(data)))
+        self.assertTrue(pdf.startswith(b"%PDF"))
 
 
 class PastedTextTests(unittest.TestCase):
