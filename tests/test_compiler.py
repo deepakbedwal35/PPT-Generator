@@ -61,6 +61,18 @@ class CompilerTests(unittest.TestCase):
         msg = compiler.compiler_message(log_file, "my fallback error")
         self.assertIn("my fallback error", msg)
 
+    def test_compiler_message_omits_memory_statistics(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            log_file = Path(tmpdir) / "main.log"
+            log_file.write_text("main.tex:158: Missing $ inserted.\n"
+                                "<inserted text> $\nl.158 \\end{frame}\n"
+                                "Here is how much of TeX's memory you used:\n21930 strings\n")
+            message = compiler.compiler_message(log_file, "fallback")
+            self.assertIn("Missing $ inserted", message)
+            self.assertIn(r"\end{frame}", message)
+            self.assertNotIn("21930", message)
+            self.assertNotIn("memory", message)
+
 
 if __name__ == "__main__":
     unittest.main()
