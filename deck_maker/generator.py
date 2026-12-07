@@ -15,6 +15,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from http import HTTPStatus
+import hashlib
 import json
 import logging
 import os
@@ -74,26 +75,36 @@ def validate_request(brief: object, slide_count: object) -> str:
 # tried, and a rate-limited provider is skipped until the wait it asked for has passed:
 #   1. GEMINI_MODEL (main model)
 #   2. Groq, when GROQ_API_KEY is set (GROQ_MODEL)
-#   3. Smaller Gemini models (GEMINI_FALLBACK_MODELS, comma-separated), each with its own quota.
+#   3. Alternate Gemini models (GEMINI_FALLBACK_MODELS, comma-separated).
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
-DEFAULT_GEMINI_FALLBACKS = "gemini-3.1-flash-lite,gemini-2.5-flash-lite"
+DEFAULT_GEMINI_FALLBACKS = "gemini-3.5-flash,gemini-3.1-flash-lite"
 GROQ_MAX_TOKENS = 32000  # largest completion Groq's models accept
 DEFAULT_COOLDOWN = 60.0  # seconds to skip a rate-limited provider when it gives no wait time
+UNAVAILABLE_COOLDOWN = 600.0  # avoid requesting a missing model again for every writing batch
 TRANSIENT = (500, 502, 503, 504)
 
 _cooldowns: dict[str, float] = {}
+_unavailable: dict[str, float] = {}
 _cooldown_lock = threading.Lock()
 _answered = threading.local()  # provider and model of this thread's last successful call
 # Callables that receive one dict per provider attempt: provider, model, status ("ok",
-# "rate_limited", "failed"), prompt_tokens, output_tokens. Used by evaluation scripts.
+# "rate_limited", "unavailable"), prompt_tokens, output_tokens. Used by evaluation scripts.
 USAGE_HOOKS: list[Callable[[dict], None]] = []
 
 
 def reset_rate_limits() -> None:
     with _cooldown_lock:
         _cooldowns.clear()
+        _unavailable.clear()
+
+
+def _provider_key(provider: dict) -> str:
+    # Limits and availability belong to the credential as well as the model. A changed key
+    # must not inherit a previous account's cooldown; never include the raw key in diagnostics.
+    credential = hashlib.sha256(provider["key"].encode()).hexdigest()
+    return f"{provider['provider']}:{provider['model']}:{credential}"
 
 
 def _report(**event) -> None:
@@ -200,6 +211,10 @@ class _RateLimited(Exception):
     pass
 
 
+class _ModelUnavailable(Exception):
+    pass
+
+
 def _call_provider(p: dict, system: str, user: str, json_output: bool, max_tokens: int, temperature: float,
                    urlopen: Callable, sleep: Callable) -> str:
     build, parse = (_groq_request, _groq_text) if p["provider"] == "groq" else (_gemini_request, _gemini_text)
@@ -214,11 +229,15 @@ def _call_provider(p: dict, system: str, user: str, json_output: bool, max_token
         except urllib.error.HTTPError as error:
             body = error.read().decode(errors="replace") if error.fp else ""
             error.close()
+            if error.code == 404:
+                with _cooldown_lock:
+                    _unavailable[_provider_key(p)] = time.monotonic() + UNAVAILABLE_COOLDOWN
+                raise _ModelUnavailable(f"{name} {p['model']}: HTTP 404 (model unavailable)") from None
             if error.code in (429, 413):
                 # 413 is Groq's "request larger than your per-minute token limit": also a quota limit.
                 wait = _retry_after(error, body) if error.code == 429 else DEFAULT_COOLDOWN
                 with _cooldown_lock:
-                    _cooldowns[p["provider"] + ":" + p["model"]] = time.monotonic() + wait
+                    _cooldowns[_provider_key(p)] = time.monotonic() + wait
                 raise _RateLimited(f"{name} {p['model']}: HTTP {error.code}") from None
             if error.code in TRANSIENT and attempt < max_attempts - 1:
                 sleep(2 ** (attempt + 1))
@@ -281,20 +300,27 @@ def call_gemini(
     failures = []
     _answered.value, _answered.skipped = ("", ""), failures
     for p in providers:
-        key = p["provider"] + ":" + p["model"]
+        key = _provider_key(p)
         with _cooldown_lock:
+            if _unavailable.get(key, 0) > time.monotonic():
+                failures.append(f"{p['model']} (model unavailable)")
+                continue
             if _cooldowns.get(key, 0) > time.monotonic():
                 failures.append(f"{p['model']} (rate limited)")
                 continue
         try:
             return _call_provider(p, system, user, json_output, max_tokens, temperature, urlopen, sleep)
+        except _ModelUnavailable as reason:
+            _report(provider=p["provider"], model=p["model"], status="unavailable", reason=str(reason))
+            failures.append(str(reason))
         except _RateLimited as reason:
             _report(provider=p["provider"], model=p["model"], status="rate_limited", reason=str(reason))
             failures.append(str(reason))
     raise RateLimitError(
         HTTPStatus.TOO_MANY_REQUESTS,
         "Every AI model is rate limited or unavailable right now (" + "; ".join(failures) + "). "
-        "Wait a minute and try again, or check your API quotas.",
+        "Check your API quotas and configured model names. Per-minute limits need a cooldown; "
+        "daily quotas need a reset or a quota increase. Configure GROQ_API_KEY for a separate provider.",
     )
 
 

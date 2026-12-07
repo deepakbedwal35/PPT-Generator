@@ -95,6 +95,47 @@ class FallbackTests(unittest.TestCase):
         text, calls = self.run_chain(responses)
         self.assertEqual(calls, ["gemini:main-model"] * 3 + ["groq:groq-model"])
 
+    def test_missing_models_do_not_stop_fallback_or_get_repeated(self):
+        text, calls = self.run_chain({
+            "gemini:main-model": http_error(429),
+            "groq:groq-model": http_error(413),
+            "gemini:small-1": http_error(404),
+            "gemini:small-2": gemini_ok,
+        })
+        self.assertEqual(text, "hello")
+        self.assertEqual(calls, ["gemini:main-model", "groq:groq-model", "gemini:small-1", "gemini:small-2"])
+        self.assertEqual(self.events[-2]["status"], "unavailable")
+        # Later writing calls skip the unavailable model as well as the limited providers.
+        text, calls = self.run_chain({"gemini:small-2": gemini_ok})
+        self.assertEqual(calls, ["gemini:small-2"])
+        self.assertIn("small-1 (model unavailable)", generator.skipped_models())
+
+    def test_missing_model_is_checked_again_after_cooldown(self):
+        with patch.object(generator.time, "monotonic", return_value=100):
+            text, calls = self.run_chain({"gemini:main-model": http_error(404), "groq:groq-model": groq_ok})
+        self.assertEqual(calls, ["gemini:main-model", "groq:groq-model"])
+        with patch.object(generator.time, "monotonic", return_value=101 + generator.UNAVAILABLE_COOLDOWN):
+            text, calls = self.run_chain({"gemini:main-model": gemini_ok})
+        self.assertEqual(calls, ["gemini:main-model"])
+
+    def test_new_credential_does_not_inherit_missing_model_state(self):
+        self.run_chain({"gemini:main-model": http_error(404), "groq:groq-model": groq_ok})
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "replacement-key"}):
+            text, calls = self.run_chain({"gemini:main-model": gemini_ok})
+        self.assertEqual(calls, ["gemini:main-model"])
+        self.assertEqual(text, "hello")
+
+    def test_gemini_authentication_error_is_not_hidden_by_fallback(self):
+        calls = []
+
+        def urlopen(request, timeout=None):
+            calls.append(target(request))
+            raise http_error(403)
+
+        with self.assertRaisesRegex(AppError, "HTTP 403"):
+            generator.call_gemini("sys", "user", urlopen_fn=urlopen, sleep_fn=lambda s: None)
+        self.assertEqual(calls, ["gemini:main-model"])
+
     def test_all_limited(self):
         responses = {name: http_error(429) for name in
                      ("gemini:main-model", "groq:groq-model", "gemini:small-1", "gemini:small-2")}
